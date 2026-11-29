@@ -23,6 +23,9 @@ const SliderPage = lazy(() => import('./pages/slider/SliderPage').then(({ Slider
 const ToggleSwitchPage = lazy(() => import('./pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
 const InfoBarPage = lazy(() => import('./pages/info-bar/InfoBarPage').then(({ InfoBarPage }) => ({ default: InfoBarPage })))
 const InfoBadgePage = lazy(() => import('./pages/info-badge/InfoBadgePage').then(({ InfoBadgePage }) => ({ default: InfoBadgePage })))
+const BadgePage = lazy(() => import('./pages/badge/BadgePage').then(({ BadgePage }) => ({ default: BadgePage })))
+const ProgressBarPage = lazy(() => import('./pages/progress-bar/ProgressBarPage').then(({ ProgressBarPage }) => ({ default: ProgressBarPage })))
+const ProgressRingPage = lazy(() => import('./pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
   {
@@ -67,6 +70,9 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     items: [
       { path: '/components/info-bar', label: 'InfoBar', Page: InfoBarPage },
       { path: '/components/info-badge', label: 'InfoBadge', Page: InfoBadgePage },
+      { path: '/components/badge', label: 'Badge', Page: BadgePage },
+      { path: '/components/progress-bar', label: 'ProgressBar', Page: ProgressBarPage },
+      { path: '/components/progress-ring', label: 'ProgressRing', Page: ProgressRingPage },
     ],
   },
   { title: 'Layout', items: [{ path: '/components/accordion', label: 'Accordion', Page: AccordionPage }] },

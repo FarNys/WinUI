@@ -5,19 +5,20 @@ type ButtonGalleryLayoutProps = {
   title: string
   description: string
   source: string
+  sourceLabel?: string
   example: string
   children: ReactNode
 }
 
 const panelStyle = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
 
-export function ButtonGalleryLayout({ title, description, source, example, children }: ButtonGalleryLayoutProps) {
+export function ButtonGalleryLayout({ title, description, source, sourceLabel = 'WinUI Gallery', example, children }: ButtonGalleryLayoutProps) {
   return (
     <div className="space-y-10">
       <header>
         <h1 className="typography-title-large wrap-anywhere">{title}</h1>
         <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">{description}</p>
-        <HyperlinkButton href={source} className="mt-3">WinUI Gallery</HyperlinkButton>
+        <HyperlinkButton href={source} className="mt-3">{sourceLabel}</HyperlinkButton>
       </header>
 
       {children}
