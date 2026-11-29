@@ -10,6 +10,7 @@ const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({
 const HyperlinkButtonPage = lazy(() => import('./pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
 const SplitButtonPage = lazy(() => import('./pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
 const DropDownButtonPage = lazy(() => import('./pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
+const AppBarButtonPage = lazy(() => import('./pages/app-bar-button/AppBarButtonPage').then(({ AppBarButtonPage }) => ({ default: AppBarButtonPage })))
 const MenuBarPage = lazy(() => import('./pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
 const TabPage = lazy(() => import('./pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
 const TreeViewPage = lazy(() => import('./pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
@@ -17,8 +18,11 @@ const AccordionPage = lazy(() => import('./pages/accordion/AccordionPage').then(
 const TypographyPage = lazy(() => import('./pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 const CheckboxPage = lazy(() => import('./pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
 const RadioButtonPage = lazy(() => import('./pages/radio-button/RadioButtonPage').then(({ RadioButtonPage }) => ({ default: RadioButtonPage })))
+const SelectPage = lazy(() => import('./pages/select/SelectPage').then(({ SelectPage }) => ({ default: SelectPage })))
 const SliderPage = lazy(() => import('./pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
 const ToggleSwitchPage = lazy(() => import('./pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
+const InfoBarPage = lazy(() => import('./pages/info-bar/InfoBarPage').then(({ InfoBarPage }) => ({ default: InfoBarPage })))
+const InfoBadgePage = lazy(() => import('./pages/info-badge/InfoBadgePage').then(({ InfoBadgePage }) => ({ default: InfoBadgePage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
   {
@@ -30,6 +34,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
       { path: '/components/checkbox', label: 'Checkbox', Page: CheckboxPage },
       { path: '/components/radio-button', label: 'RadioButton', Page: RadioButtonPage },
+      { path: '/components/select', label: 'Select', Page: SelectPage },
       { path: '/components/slider', label: 'Slider', Page: SliderPage },
       { path: '/components/toggle-switch', label: 'ToggleSwitch', Page: ToggleSwitchPage },
     ],
@@ -49,8 +54,21 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/tree-view', label: 'TreeView', Page: TreeViewPage },
     ],
   },
-  { title: 'Menus & toolbars', items: [{ path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage }] },
+  {
+    title: 'Menus & toolbars',
+    items: [
+      { path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage },
+      { path: '/components/app-bar-button', label: 'AppBarButton', Page: AppBarButtonPage },
+    ],
+  },
   { title: 'Navigation', items: [{ path: '/components/tab', label: 'Tab', Page: TabPage }] },
+  {
+    title: 'Status & notifications',
+    items: [
+      { path: '/components/info-bar', label: 'InfoBar', Page: InfoBarPage },
+      { path: '/components/info-badge', label: 'InfoBadge', Page: InfoBadgePage },
+    ],
+  },
   { title: 'Layout', items: [{ path: '/components/accordion', label: 'Accordion', Page: AccordionPage }] },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
 ]
