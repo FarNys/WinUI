@@ -1,15 +1,15 @@
-import type { SelectorBarItemProps, SelectorBarRootProps } from '../../components/winui/blocks/SelectorBar'
+import type { TabItemProps, TabRootProps } from '../../components/winui/blocks/Tab'
 
-export const selectorBarLayouts = [
+export const tabLayouts = [
   { orientation: 'horizontal', title: 'Horizontal', description: 'Use Left and Right to select a view.' },
   { orientation: 'vertical', title: 'Vertical', description: 'Use Up and Down to select a view.' },
 ] as const satisfies ReadonlyArray<{
-  orientation: NonNullable<SelectorBarRootProps['orientation']>
+  orientation: NonNullable<TabRootProps['orientation']>
   title: string
   description: string
 }>
 
-export const selectorBarViews: ReadonlyArray<{
+export const tabViews: ReadonlyArray<{
   value: string
   title: string
   description: string
@@ -21,9 +21,9 @@ export const selectorBarViews: ReadonlyArray<{
   { value: 'favorites', title: 'Saved', description: 'Files you marked as favorites.' },
 ]
 
-export const selectorBarStates: ReadonlyArray<{
+export const tabStates: ReadonlyArray<{
   label: string
-  preview?: SelectorBarItemProps['data-preview-state']
+  preview?: TabItemProps['data-preview-state']
   selected?: boolean
   disabled?: boolean
 }> = [
@@ -35,26 +35,26 @@ export const selectorBarStates: ReadonlyArray<{
   { label: 'Disabled', disabled: true },
 ]
 
-export const selectorBarSizes = [
+export const tabSizes = [
   { size: 'xsmall', label: '24 px' },
   { size: 'small', label: '28 px' },
   { size: 'medium', label: '32 px' },
   { size: 'large', label: '40 px' },
-] as const satisfies ReadonlyArray<{ size: NonNullable<SelectorBarItemProps['size']>; label: string }>
+] as const satisfies ReadonlyArray<{ size: NonNullable<TabItemProps['size']>; label: string }>
 
-export const selectorBarSources = [
+export const tabSources = [
   { label: 'SelectorBar guidance', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/selector-bar' },
   { label: 'WinUI Gallery', href: 'https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/SelectorBar/SelectorBarPage.xaml' },
   { label: 'NavigationView guidance', href: 'https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview' },
 ]
 
-export const selectorBarExample = `import { SelectorBar } from './components/winui/blocks/SelectorBar'
+export const tabExample = `import { Tab } from './components/winui/blocks/Tab'
 
-<SelectorBar.Root defaultValue="recent" orientation="vertical">
-  <SelectorBar.List aria-label="File views">
-    <SelectorBar.Item value="recent">Recent</SelectorBar.Item>
-    <SelectorBar.Item value="shared">Shared</SelectorBar.Item>
-  </SelectorBar.List>
-  <SelectorBar.Panel value="recent">Recently opened files</SelectorBar.Panel>
-  <SelectorBar.Panel value="shared">Files shared with you</SelectorBar.Panel>
-</SelectorBar.Root>`
+<Tab.Root defaultValue="recent" orientation="vertical">
+  <Tab.List aria-label="File views">
+    <Tab.Item value="recent">Recent</Tab.Item>
+    <Tab.Item value="shared">Shared</Tab.Item>
+  </Tab.List>
+  <Tab.Panel value="recent">Recently opened files</Tab.Panel>
+  <Tab.Panel value="shared">Files shared with you</Tab.Panel>
+</Tab.Root>`

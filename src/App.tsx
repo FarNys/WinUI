@@ -1,5 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react'
-import { Link, NavLink, Route, Routes } from 'react-router'
+import { Link, Navigate, Route, Routes } from 'react-router'
+import { ListViewLink } from './components/winui/blocks/ListView/ListViewLink'
 import { ButtonPage } from './pages/button/ButtonPage'
 import { PasswordBoxPage } from './pages/password-box/PasswordBoxPage'
 import { TextBoxPage } from './pages/text-box/TextBoxPage'
@@ -7,7 +8,7 @@ import { TextareaBoxPage } from './pages/textarea-box/TextareaBoxPage'
 
 const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
 const MenuBarPage = lazy(() => import('./pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
-const SelectorBarPage = lazy(() => import('./pages/selector-bar/SelectorBarPage').then(({ SelectorBarPage }) => ({ default: SelectorBarPage })))
+const TabPage = lazy(() => import('./pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
 const TypographyPage = lazy(() => import('./pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
@@ -22,11 +23,10 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
   },
   { title: 'Collections', items: [{ path: '/components/list-view', label: 'ListView', Page: ListViewPage }] },
   { title: 'Menus & toolbars', items: [{ path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage }] },
-  { title: 'Navigation', items: [{ path: '/components/selector-bar', label: 'SelectorBar', Page: SelectorBarPage }] },
+  { title: 'Navigation', items: [{ path: '/components/tab', label: 'Tab', Page: TabPage }] },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
 ]
 const galleryPages = navigationGroups.flatMap(({ items }) => items)
-const navigationLink = 'block rounded-sm px-3 py-2 hover:bg-SubtleFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter aria-[current=page]:bg-SubtleFillColorSecondary aria-[current=page]:font-semibold'
 const landingLink = 'inline-block rounded-sm border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault px-4 py-3 text-sm font-semibold text-AccentTextFillColorPrimary hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 
 function GalleryLanding({ title }: { title: string }) {
@@ -45,18 +45,18 @@ function GalleryLanding({ title }: { title: string }) {
 function App() {
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[14rem_minmax(0,1fr)]">
-      <aside className="border-b border-DividerStrokeColorDefault px-4 pt-5 pb-4 md:border-r md:border-b-0 md:px-5 md:pt-8">
-        <Link to="/" className="inline-block rounded-sm text-xl font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
+      <aside className="border-b border-DividerStrokeColorDefault px-4 pt-5 pb-4 md:sticky md:top-0 md:h-dvh md:self-start md:overflow-y-auto md:border-r md:border-b-0 md:pt-8">
+        <Link to="/" className="mx-4 inline-block rounded-sm typography-subtitle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
           WinUI Gallery
         </Link>
-        <nav aria-label="Components" className="mt-4 space-y-4 md:mt-9">
+        <nav aria-label="Gallery" className="mt-4 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-1 md:gap-4">
           {navigationGroups.map(({ title, items }) => (
-            <div key={title}>
-              <p className="mb-1 px-3 text-xs font-semibold text-TextFillColorSecondary">{title}</p>
-              <ul className="text-sm">
+            <div key={title} className="min-w-0">
+              <p className="mb-1 px-4 typography-caption wrap-anywhere text-TextFillColorSecondary">{title}</p>
+              <ul className="grid gap-0.5">
                 {items.map(({ path, label }) => (
                   <li key={path}>
-                    <NavLink to={path} end className={navigationLink}>{label}</NavLink>
+                    <ListViewLink to={path} end>{label}</ListViewLink>
                   </li>
                 ))}
               </ul>
@@ -71,6 +71,7 @@ function App() {
             <Routes>
               <Route path="/" element={<GalleryLanding title="Components" />} />
               {galleryPages.map(({ path, Page }) => <Route key={path} path={path} element={<Page />} />)}
+              <Route path="/components/selector-bar" element={<Navigate to="/components/tab" replace />} />
               <Route path="*" element={<GalleryLanding title="Page not found" />} />
             </Routes>
           </Suspense>

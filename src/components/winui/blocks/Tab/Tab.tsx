@@ -3,9 +3,9 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import type { ReactNode } from 'react'
 
-type SelectorBarValue = string | number
+type TabValue = string | number
 
-export type SelectorBarRootProps<Value extends SelectorBarValue = SelectorBarValue> = Omit<
+export type TabRootProps<Value extends TabValue = TabValue> = Omit<
   Tabs.Root.Props,
   'className' | 'render' | 'value' | 'defaultValue' | 'onValueChange'
 > & {
@@ -15,7 +15,7 @@ export type SelectorBarRootProps<Value extends SelectorBarValue = SelectorBarVal
   onValueChange?: (value: Value | null, details: Tabs.Root.ChangeEventDetails) => void
 }
 
-export type SelectorBarListProps = Omit<Tabs.List.Props, 'className' | 'render'> & {
+export type TabListProps = Omit<Tabs.List.Props, 'className' | 'render'> & {
   className?: string
 }
 
@@ -23,11 +23,11 @@ const itemStyles = cva(
   [
     'group/item flex min-w-0 shrink-0 items-center justify-center gap-2 rounded-sm px-3 py-1 text-TextFillColorPrimary',
     'data-[orientation=vertical]:justify-start data-[orientation=vertical]:ps-4 data-[orientation=vertical]:text-start',
-    'bg-(--selector-item-fill) [--selector-item-fill:var(--color-SubtleFillColorTransparent)]',
-    'data-[orientation=vertical]:data-active:[--selector-item-fill:var(--color-SubtleFillColorSecondary)]',
-    '[&:not([data-disabled]):is(:hover,[data-preview-state=hover])]:[--selector-item-fill:var(--color-SubtleFillColorSecondary)]',
-    '[&:not([data-disabled]):is(:active,[data-preview-state=pressed])]:[--selector-item-fill:var(--color-SubtleFillColorTertiary)]',
-    '[&[data-orientation=vertical][data-active]:not([data-disabled]):is(:hover,[data-preview-state=hover])]:[--selector-item-fill:var(--color-SubtleFillColorTertiary)]',
+    'bg-(--tab-item-fill) [--tab-item-fill:var(--color-SubtleFillColorTransparent)]',
+    'data-[orientation=vertical]:data-active:[--tab-item-fill:var(--color-SubtleFillColorSecondary)]',
+    '[&:not([data-disabled]):is(:hover,[data-preview-state=hover])]:[--tab-item-fill:var(--color-SubtleFillColorSecondary)]',
+    '[&:not([data-disabled]):is(:active,[data-preview-state=pressed])]:[--tab-item-fill:var(--color-SubtleFillColorTertiary)]',
+    '[&[data-orientation=vertical][data-active]:not([data-disabled]):is(:hover,[data-preview-state=hover])]:[--tab-item-fill:var(--color-SubtleFillColorTertiary)]',
     'data-disabled:text-TextFillColorDisabled',
     '[&:is(:focus-visible,[data-preview-state=focus])]:outline-2 outline-offset-[-2px] outline-FocusStrokeColorOuter',
   ],
@@ -44,20 +44,20 @@ const itemStyles = cva(
   },
 )
 
-export type SelectorBarItemProps = Omit<Tabs.Tab.Props, 'className' | 'render' | 'nativeButton' | 'value'> &
+export type TabItemProps = Omit<Tabs.Tab.Props, 'className' | 'render' | 'nativeButton' | 'value'> &
   VariantProps<typeof itemStyles> & {
     className?: string
-    value: SelectorBarValue
+    value: TabValue
     startIcon?: ReactNode
     'data-preview-state'?: 'hover' | 'pressed' | 'focus'
   }
 
-export type SelectorBarPanelProps = Omit<Tabs.Panel.Props, 'className' | 'render' | 'value'> & {
+export type TabPanelProps = Omit<Tabs.Panel.Props, 'className' | 'render' | 'value'> & {
   className?: string
-  value: SelectorBarValue
+  value: TabValue
 }
 
-export function SelectorBarRoot<Value extends SelectorBarValue = SelectorBarValue>({ className, ...props }: SelectorBarRootProps<Value>) {
+export function TabRoot<Value extends TabValue = TabValue>({ className, ...props }: TabRootProps<Value>) {
   return (
     <Tabs.Root
       {...props}
@@ -66,7 +66,7 @@ export function SelectorBarRoot<Value extends SelectorBarValue = SelectorBarValu
   )
 }
 
-export function SelectorBarList({ className, children, activateOnFocus = true, ...props }: SelectorBarListProps) {
+export function TabList({ className, children, activateOnFocus = true, ...props }: TabListProps) {
   return (
     <Tabs.List
       {...props}
@@ -93,7 +93,7 @@ export function SelectorBarList({ className, children, activateOnFocus = true, .
   )
 }
 
-export function SelectorBarItem({ children, className, size, startIcon, ...props }: SelectorBarItemProps) {
+export function TabItem({ children, className, size, startIcon, ...props }: TabItemProps) {
   return (
     <Tabs.Tab {...props} className={cn(itemStyles({ size: size ?? undefined }), className)}>
       {startIcon != null && <span aria-hidden="true" className="inline-flex size-4 shrink-0 [&>*]:size-full">{startIcon}</span>}
@@ -102,7 +102,7 @@ export function SelectorBarItem({ children, className, size, startIcon, ...props
   )
 }
 
-export function SelectorBarPanel({ className, ...props }: SelectorBarPanelProps) {
+export function TabPanel({ className, ...props }: TabPanelProps) {
   return (
     <Tabs.Panel
       {...props}
