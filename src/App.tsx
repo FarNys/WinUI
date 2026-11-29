@@ -1,10 +1,14 @@
+import { lazy, Suspense, type ComponentType } from 'react'
 import { Link, NavLink, Route, Routes } from 'react-router'
 import { ButtonPage } from './pages/button/ButtonPage'
 import { PasswordBoxPage } from './pages/password-box/PasswordBoxPage'
 import { TextBoxPage } from './pages/text-box/TextBoxPage'
 import { TextareaBoxPage } from './pages/textarea-box/TextareaBoxPage'
 
-const navigationGroups = [
+const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
+const MenuBarPage = lazy(() => import('./pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
+
+const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
   { title: 'Basic input', items: [{ path: '/components/button', label: 'Button', Page: ButtonPage }] },
   {
     title: 'Text input',
@@ -14,6 +18,8 @@ const navigationGroups = [
       { path: '/components/textarea-box', label: 'TextareaBox', Page: TextareaBoxPage },
     ],
   },
+  { title: 'Collections', items: [{ path: '/components/list-view', label: 'ListView', Page: ListViewPage }] },
+  { title: 'Menus & toolbars', items: [{ path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage }] },
 ]
 const galleryPages = navigationGroups.flatMap(({ items }) => items)
 const navigationLink = 'block rounded-sm px-3 py-2 hover:bg-SubtleFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter aria-[current=page]:bg-SubtleFillColorSecondary aria-[current=page]:font-semibold'
@@ -57,11 +63,13 @@ function App() {
 
       <main className="min-w-0 bg-SolidBackgroundFillColorTertiary px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:px-14">
         <div className="mx-auto max-w-5xl">
-          <Routes>
-            <Route path="/" element={<GalleryLanding title="Components" />} />
-            {galleryPages.map(({ path, Page }) => <Route key={path} path={path} element={<Page />} />)}
-            <Route path="*" element={<GalleryLanding title="Page not found" />} />
-          </Routes>
+          <Suspense fallback={<p role="status">Loading component…</p>}>
+            <Routes>
+              <Route path="/" element={<GalleryLanding title="Components" />} />
+              {galleryPages.map(({ path, Page }) => <Route key={path} path={path} element={<Page />} />)}
+              <Route path="*" element={<GalleryLanding title="Page not found" />} />
+            </Routes>
+          </Suspense>
         </div>
       </main>
     </div>
