@@ -1,9 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
-import type { ComponentPropsWithRef } from 'react'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 
 const baseStyles = [
   'relative inline-flex max-w-full items-center justify-center rounded-sm border border-transparent text-center font-normal wrap-anywhere',
+  '[&>[data-slot=button-icon]]:size-4',
   'bg-[color:var(--button-fill)] text-[color:var(--button-text)]',
   'enabled:hover:[&:not(:active)]:[--button-fill:var(--button-hover-fill)]',
   'enabled:data-[preview-state=hover]:[--button-fill:var(--button-hover-fill)]',
@@ -24,7 +25,7 @@ const baseStyles = [
 const buttonVariants = cva(baseStyles, {
   variants: {
     size: {
-      xsmall: 'min-h-control-xsmall gap-1 px-2 py-[3px] text-xs',
+      xsmall: 'min-h-control-xsmall gap-1 px-2 py-[3px] text-xs [&>[data-slot=button-icon]]:size-3',
       small: 'min-h-control-small gap-2 px-2 py-[3px] text-sm',
       medium: 'min-h-control-medium gap-2 px-3 py-[5px] text-sm',
       large: 'min-h-control-large gap-2 px-4 py-[9px] text-sm',
@@ -35,7 +36,7 @@ const buttonVariants = cva(baseStyles, {
         '[--button-hover-fill:var(--color-ControlFillColorSecondary)] [--button-pressed-fill:var(--color-ControlFillColorTertiary)]',
         '[--button-disabled-fill:var(--color-ControlFillColorDisabled)] [--button-disabled-text:var(--color-TextFillColorDisabled)]',
         '[--button-pressed-text:var(--color-TextFillColorSecondary)]',
-        '[--button-stroke:var(--background-image-ControlElevationBorderBrush)]',
+        '[--button-stroke:var(--button-standard-stroke,var(--background-image-ControlElevationBorderBrush))]',
         '[--button-pressed-stroke:var(--color-ControlStrokeColorDefault)] [--button-disabled-stroke:var(--color-ControlStrokeColorDefault)]',
       ],
       accent: [
@@ -54,13 +55,24 @@ const buttonVariants = cva(baseStyles, {
       ],
     },
   },
+  compoundVariants: [
+    {
+      size: 'small',
+      variant: 'standard',
+      class: '[@media(prefers-color-scheme:light)]:[--button-standard-stroke:linear-gradient(to_top_in_srgb,var(--color-ControlStrokeColorSecondary),var(--color-ControlStrokeColorDefault)_1px)]',
+    },
+  ],
   defaultVariants: {
     size: 'medium',
     variant: 'standard',
   },
 })
 
+const iconStyles = 'inline-flex shrink-0 [&>*]:size-full'
+
 export type ButtonProps = ComponentPropsWithRef<'button'> & VariantProps<typeof buttonVariants> & {
+  startIcon?: ReactNode
+  endIcon?: ReactNode
   'data-preview-state'?: 'hover' | 'pressed' | 'focus'
 }
 
@@ -69,6 +81,9 @@ export function Button({
   variant,
   type = 'button',
   className,
+  children,
+  startIcon,
+  endIcon,
   ...props
 }: ButtonProps) {
   return (
@@ -76,6 +91,18 @@ export function Button({
       {...props}
       type={type}
       className={cn(buttonVariants({ size: size ?? undefined, variant: variant ?? undefined }), className)}
-    />
+    >
+      {startIcon ? (
+        <span data-slot="button-icon" aria-hidden="true" className={iconStyles}>
+          {startIcon}
+        </span>
+      ) : null}
+      {children}
+      {endIcon ? (
+        <span data-slot="button-icon" aria-hidden="true" className={iconStyles}>
+          {endIcon}
+        </span>
+      ) : null}
+    </button>
   )
 }

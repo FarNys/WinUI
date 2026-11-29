@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { CheckIcon } from '../../components/icons/CheckIcon'
 import { Button } from '../../components/winui/Button'
-import { buttonExample, buttonSizes, buttonSources, buttonStates, buttonVariants } from './buttonPageData'
+import { buttonExample, buttonIconPlacements, buttonSizes, buttonSources, buttonStates, buttonVariants } from './buttonPageData'
 
 const linkStyle = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 const panelStyle = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
@@ -66,6 +67,24 @@ export function ButtonPage() {
               </ul>
             </article>
           ))}
+          <article aria-labelledby="button-icon-placement" className={`${panelStyle} p-3 sm:p-4`}>
+            <h3 id="button-icon-placement" className="mb-3 text-sm font-semibold">Icon placement</h3>
+            <ul className="grid grid-cols-2 gap-2">
+              {buttonIconPlacements.map(({ prop, label }) => (
+                <li key={prop} className={sampleStyle}>
+                  <span className={captionStyle}>{label}</span>
+                  <Button
+                    {...{ [prop]: <CheckIcon /> }}
+                    onClick={activateVariant}
+                    aria-label={`Confirm, ${label.toLowerCase()}`}
+                    className="w-30"
+                  >
+                    Confirm
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
         <p role="status" className="mt-2 text-xs text-TextFillColorSecondary">
           {variantActivations > 0 ? `Activations: ${variantActivations}` : ''}
@@ -83,7 +102,7 @@ export function ButtonPage() {
               <li key={value} className={sampleStyle}>
                 <span className={captionStyle}>{label} · {height} px</span>
                 <div className="grid min-h-control-large w-full min-w-0 place-items-center">
-                  <Button size={value} onClick={activateSize} aria-label={`Button, ${label} size`} className="w-30">
+                  <Button size={value} startIcon={<CheckIcon />} onClick={activateSize} aria-label={`Button, ${label} size`} className="w-30">
                     Button
                   </Button>
                 </div>

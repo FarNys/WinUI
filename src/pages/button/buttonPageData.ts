@@ -33,13 +33,26 @@ export const buttonSizes = [
   height: number
 }>
 
+export const buttonIconPlacements = [
+  { prop: 'startIcon', label: 'Icon before text' },
+  { prop: 'endIcon', label: 'Icon after text' },
+] as const satisfies ReadonlyArray<{
+  prop: keyof Pick<ButtonProps, 'startIcon' | 'endIcon'>
+  label: string
+}>
+
 export const buttonSources = [
   { label: 'WinUI Gallery', href: 'https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/Button/ButtonPage.xaml' },
   { label: 'Figma UI kit', href: 'https://www.figma.com/design/L4IYV5LANKg3xjBby239O5/Windows-UI-kit--Community-?node-id=72491-280391' },
 ]
 
-export const buttonExample = `import { Button } from './components/winui/Button'
+export const buttonExample = `import { CheckIcon } from './components/icons/CheckIcon'
+import { Button } from './components/winui/Button'
 
-<Button variant="accent" size="medium" type="submit">
+<Button variant="accent" size="medium" type="submit" startIcon={<CheckIcon />}>
   Save changes
+</Button>
+
+<Button endIcon={<CheckIcon />}>
+  Confirm
 </Button>`
