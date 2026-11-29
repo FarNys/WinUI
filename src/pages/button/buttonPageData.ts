@@ -22,6 +22,15 @@ export const buttonStates: ReadonlyArray<{
   { label: 'Focus', preview: 'focus' },
 ]
 
+export const buttonMenuVariants: ReadonlyArray<{
+  label: string
+  variant?: ButtonProps['variant']
+  disabled?: boolean
+}> = [
+  ...buttonVariants.map(({ label, value }) => ({ label, variant: value })),
+  { label: 'Disabled', disabled: true },
+]
+
 export const buttonSizes = [
   { value: 'xsmall', label: 'Extra small', height: 24 },
   { value: 'small', label: 'Small', height: 28 },
@@ -55,4 +64,6 @@ import { Button } from './components/winui/Button'
 
 <Button endIcon={<CheckIcon />}>
   Confirm
-</Button>`
+</Button>
+
+<Button icon={<CheckIcon />} size="small" aria-label="Confirm" />`

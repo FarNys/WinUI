@@ -1,15 +1,19 @@
 import { Tabs } from '@base-ui/react/tabs'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
-import type { ReactNode } from 'react'
+import { MotionConfigContext } from 'motion/react'
+import { createContext, useContext, useState, type ComponentPropsWithRef, type ReactNode } from 'react'
 
 type TabValue = string | number
+const TabPanelAnimationContext = createContext<'none' | 'enter' | 'slide'>('none')
 
 export type TabRootProps<Value extends TabValue = TabValue> = Omit<
   Tabs.Root.Props,
   'className' | 'render' | 'value' | 'defaultValue' | 'onValueChange'
 > & {
   className?: string
+  /** Slide between panels. Wrap them in Tab.Panels to animate both panels together. */
+  animatePanels?: boolean
   value?: NoInfer<Value> | null
   defaultValue?: NoInfer<Value> | null
   onValueChange?: (value: Value | null, details: Tabs.Root.ChangeEventDetails) => void
@@ -57,12 +61,25 @@ export type TabPanelProps = Omit<Tabs.Panel.Props, 'className' | 'render' | 'val
   value: TabValue
 }
 
-export function TabRoot<Value extends TabValue = TabValue>({ className, ...props }: TabRootProps<Value>) {
+export type TabPanelsProps = ComponentPropsWithRef<'div'>
+
+const slideOffsets = {
+  left: '[--tab-panel-enter:calc(-1*var(--tab-slide-distance))_0] [--tab-panel-exit:var(--tab-slide-distance)_0]',
+  right: '[--tab-panel-enter:var(--tab-slide-distance)_0] [--tab-panel-exit:calc(-1*var(--tab-slide-distance))_0]',
+  up: '[--tab-panel-enter:0_calc(-1*var(--tab-slide-distance))] [--tab-panel-exit:0_var(--tab-slide-distance)]',
+  down: '[--tab-panel-enter:0_var(--tab-slide-distance)] [--tab-panel-exit:0_calc(-1*var(--tab-slide-distance))]',
+}
+
+export function TabRoot<Value extends TabValue = TabValue>({ className, animatePanels = false, ...props }: TabRootProps<Value>) {
+  const { reducedMotion } = useContext(MotionConfigContext)
+
   return (
-    <Tabs.Root
-      {...props}
-      className={cn('flex min-w-0 flex-col gap-3 data-[orientation=vertical]:flex-row data-[orientation=vertical]:items-start', className)}
-    />
+    <TabPanelAnimationContext.Provider value={animatePanels && reducedMotion !== 'always' ? 'enter' : 'none'}>
+      <Tabs.Root
+        {...props}
+        className={cn('flex min-w-0 flex-col gap-3 data-[orientation=vertical]:flex-row data-[orientation=vertical]:items-start', className)}
+      />
+    </TabPanelAnimationContext.Provider>
   )
 }
 
@@ -102,11 +119,57 @@ export function TabItem({ children, className, size, startIcon, ...props }: TabI
   )
 }
 
-export function TabPanel({ className, ...props }: TabPanelProps) {
+export function TabPanels({ className, ...props }: TabPanelsProps) {
+  const animated = useContext(TabPanelAnimationContext) !== 'none'
+
+  return (
+    <TabPanelAnimationContext.Provider value={animated ? 'slide' : 'none'}>
+      <div {...props} className={cn('min-w-0 flex-1', animated && 'relative overflow-clip', className)} />
+    </TabPanelAnimationContext.Provider>
+  )
+}
+
+function TabPanelSurface({ panelState, className, inert, ...props }: TabPanelsProps & { panelState: Tabs.Panel.State }) {
+  const animation = useContext(TabPanelAnimationContext)
+  const { tabActivationDirection, transitionStatus } = panelState
+  const exiting = Boolean(inert && transitionStatus === 'ending')
+  const [exitDirection, setExitDirection] = useState<typeof tabActivationDirection | null>(null)
+  // Later selections can change Base UI's direction while this panel is still exiting.
+  const nextExitDirection = exiting ? exitDirection ?? tabActivationDirection : null
+  if (nextExitDirection !== exitDirection) {
+    setExitDirection(nextExitDirection)
+  }
+  const direction = nextExitDirection ?? tabActivationDirection
+  const canSlide = animation !== 'none' && direction !== 'none'
+
+  return (
+    <div
+      {...props}
+      inert={inert}
+      data-exiting={exiting ? '' : undefined}
+      className={cn(
+        'min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-FocusStrokeColorOuter',
+        animation === 'slide' && 'focus-visible:-outline-offset-2',
+        canSlide && [
+          slideOffsets[direction],
+          '[--tab-slide-distance:1.5rem]',
+          'motion-safe:transition-[translate,opacity] motion-safe:duration-[250ms] motion-safe:ease-[cubic-bezier(0,0,0,1)]',
+          'motion-safe:data-starting-style:[translate:var(--tab-panel-enter)] motion-safe:data-starting-style:opacity-0',
+        ],
+        exiting && (canSlide && animation === 'slide'
+          ? 'data-exiting:absolute data-exiting:inset-0 motion-reduce:data-exiting:hidden motion-safe:data-exiting:[translate:var(--tab-panel-exit)] motion-safe:data-exiting:opacity-0'
+          : 'data-exiting:hidden'),
+        className,
+      )}
+    />
+  )
+}
+
+export function TabPanel(props: TabPanelProps) {
   return (
     <Tabs.Panel
       {...props}
-      className={cn('min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-FocusStrokeColorOuter', className)}
+      render={(panelProps, panelState) => <TabPanelSurface {...panelProps} panelState={panelState} />}
     />
   )
 }

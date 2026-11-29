@@ -8,6 +8,7 @@ const baseStyles = [
   'bg-[color:var(--button-fill)] text-[color:var(--button-text)]',
   'enabled:hover:[&:not(:active)]:[--button-fill:var(--button-hover-fill)]',
   'enabled:data-[preview-state=hover]:[--button-fill:var(--button-hover-fill)]',
+  'enabled:data-popup-open:[--button-fill:var(--button-hover-fill)]',
   '[&:enabled:is(:active,[data-preview-state=pressed])]:[--button-fill:var(--button-pressed-fill)]',
   '[&:enabled:is(:active,[data-preview-state=pressed])]:[--button-text:var(--button-pressed-text)]',
   '[&:enabled:is(:active,[data-preview-state=pressed])]:[--button-stroke:var(--button-pressed-stroke,transparent)]',
@@ -20,15 +21,16 @@ const baseStyles = [
   '[&:is(:focus-visible,[data-preview-state=focus])]:shadow-[0_0_0_1px_var(--color-FocusStrokeColorInner)]',
   'forced-colors:border-SystemColorButtonTextColor forced-colors:disabled:border-SystemColorGrayTextColor',
   'forced-colors:[--button-focus-stroke:var(--color-SystemColorHighlightColor)]',
+  'data-[icon-only]:shrink-0 data-[icon-only]:p-0',
 ]
 
 const buttonVariants = cva(baseStyles, {
   variants: {
     size: {
-      xsmall: 'min-h-control-xsmall gap-1 px-2 py-[3px] text-xs [&>[data-slot=button-icon]]:size-3',
-      small: 'min-h-control-small gap-2 px-2 py-[3px] text-sm',
-      medium: 'min-h-control-medium gap-2 px-3 py-[5px] text-sm',
-      large: 'min-h-control-large gap-2 px-4 py-[9px] text-sm',
+      xsmall: 'min-h-control-xsmall gap-1 px-2 py-[3px] text-xs [&>[data-slot=button-icon]]:size-3 data-[icon-only]:size-control-xsmall',
+      small: 'min-h-control-small gap-2 px-2 py-[3px] text-sm data-[icon-only]:size-control-small',
+      medium: 'min-h-control-medium gap-2 px-3 py-[5px] text-sm data-[icon-only]:size-control-medium',
+      large: 'min-h-control-large gap-2 px-4 py-[9px] text-sm data-[icon-only]:size-control-large',
     },
     variant: {
       standard: [
@@ -70,11 +72,25 @@ const buttonVariants = cva(baseStyles, {
 
 const iconStyles = 'inline-flex shrink-0 [&>*]:size-full'
 
-export type ButtonProps = ComponentPropsWithRef<'button'> & VariantProps<typeof buttonVariants> & {
+export type ButtonAccessibleName = { 'aria-label': string } | { 'aria-labelledby': string }
+
+type TextButtonContent = {
+  icon?: never
+  children?: ReactNode
   startIcon?: ReactNode
   endIcon?: ReactNode
-  'data-preview-state'?: 'hover' | 'pressed' | 'focus'
 }
+
+type IconButtonContent = ButtonAccessibleName & {
+  icon: NonNullable<ReactNode>
+  children?: never
+  startIcon?: never
+  endIcon?: never
+}
+
+export type ButtonProps = ComponentPropsWithRef<'button'> & VariantProps<typeof buttonVariants> & {
+  'data-preview-state'?: 'hover' | 'pressed' | 'focus'
+} & (TextButtonContent | IconButtonContent)
 
 export function Button({
   size,
@@ -82,6 +98,7 @@ export function Button({
   type = 'button',
   className,
   children,
+  icon,
   startIcon,
   endIcon,
   ...props
@@ -90,11 +107,12 @@ export function Button({
     <button
       {...props}
       type={type}
+      data-icon-only={icon !== undefined ? '' : undefined}
       className={cn(buttonVariants({ size: size ?? undefined, variant: variant ?? undefined }), className)}
     >
-      {startIcon ? (
+      {icon !== undefined || startIcon ? (
         <span data-slot="button-icon" aria-hidden="true" className={iconStyles}>
-          {startIcon}
+          {icon ?? startIcon}
         </span>
       ) : null}
       {children}

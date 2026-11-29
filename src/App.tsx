@@ -7,12 +7,25 @@ import { TextBoxPage } from './pages/text-box/TextBoxPage'
 import { TextareaBoxPage } from './pages/textarea-box/TextareaBoxPage'
 
 const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
+const HyperlinkButtonPage = lazy(() => import('./pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
+const SplitButtonPage = lazy(() => import('./pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
+const DropDownButtonPage = lazy(() => import('./pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
 const MenuBarPage = lazy(() => import('./pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
 const TabPage = lazy(() => import('./pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
+const TreeViewPage = lazy(() => import('./pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
+const AccordionPage = lazy(() => import('./pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
 const TypographyPage = lazy(() => import('./pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
-  { title: 'Basic input', items: [{ path: '/components/button', label: 'Button', Page: ButtonPage }] },
+  {
+    title: 'Basic input',
+    items: [
+      { path: '/components/button', label: 'Button', Page: ButtonPage },
+      { path: '/components/hyperlink-button', label: 'HyperlinkButton', Page: HyperlinkButtonPage },
+      { path: '/components/split-button', label: 'SplitButton', Page: SplitButtonPage },
+      { path: '/components/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
+    ],
+  },
   {
     title: 'Text input',
     items: [
@@ -21,9 +34,16 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/textarea-box', label: 'TextareaBox', Page: TextareaBoxPage },
     ],
   },
-  { title: 'Collections', items: [{ path: '/components/list-view', label: 'ListView', Page: ListViewPage }] },
+  {
+    title: 'Collections',
+    items: [
+      { path: '/components/list-view', label: 'ListView', Page: ListViewPage },
+      { path: '/components/tree-view', label: 'TreeView', Page: TreeViewPage },
+    ],
+  },
   { title: 'Menus & toolbars', items: [{ path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage }] },
   { title: 'Navigation', items: [{ path: '/components/tab', label: 'Tab', Page: TabPage }] },
+  { title: 'Layout', items: [{ path: '/components/accordion', label: 'Accordion', Page: AccordionPage }] },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
 ]
 const galleryPages = navigationGroups.flatMap(({ items }) => items)

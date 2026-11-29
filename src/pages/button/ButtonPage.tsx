@@ -11,6 +11,7 @@ const captionStyle = 'text-center text-xs text-TextFillColorSecondary'
 export function ButtonPage() {
   const [variantActivations, setVariantActivations] = useState(0)
   const [sizeActivations, setSizeActivations] = useState(0)
+  const [iconActivations, setIconActivations] = useState(0)
 
   function activateVariant() {
     setVariantActivations((count) => count + 1)
@@ -111,6 +112,33 @@ export function ButtonPage() {
           </ul>
           <p role="status" className="mt-2 text-xs text-TextFillColorSecondary">
             {sizeActivations > 0 ? `Activations: ${sizeActivations}` : ''}
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="button-icon-only-title">
+        <h2 id="button-icon-only-title" className="text-xl font-semibold">Icon-only buttons</h2>
+        <p className="mt-1 mb-4 text-sm text-TextFillColorSecondary">
+          Pass an icon and give the button an accessible name that describes its action.
+        </p>
+        <div className={`${panelStyle} p-3 sm:p-4`}>
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {buttonSizes.map(({ value, label, height }) => (
+              <li key={value} className={sampleStyle}>
+                <span className={captionStyle}>{label} · {height} × {height} px</span>
+                <div className="grid min-h-control-large place-items-center">
+                  <Button
+                    size={value}
+                    icon={<CheckIcon />}
+                    aria-label={`Confirm, ${label.toLowerCase()} size`}
+                    onClick={() => setIconActivations((count) => count + 1)}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p role="status" className="mt-2 text-xs text-TextFillColorSecondary">
+            {iconActivations > 0 ? `Activations: ${iconActivations}` : ''}
           </p>
         </div>
       </section>
