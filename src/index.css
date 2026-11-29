@@ -3,6 +3,7 @@
 
 @theme {
   --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --spacing-control-xsmall: 24px;
   --spacing-control-small: 28px;
   --spacing-control-medium: 32px;
   --spacing-control-large: 40px;

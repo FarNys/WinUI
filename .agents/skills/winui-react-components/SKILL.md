@@ -36,7 +36,7 @@ When choosing a visual treatment, interaction, layout, or UI copy for a componen
 - Use `TextOnAccentFillColor*` for text on accent-colored controls and fills. Use `Primary` for rest and hover, `Secondary` only while pressed, `Disabled` for disabled controls, and `SelectedText` for highlighted text in text inputs.
 - Map component props and states to complete Tailwind class names, such as `text-TextFillColorPrimary` and `hover:bg-ControlFillColorSecondary`. Share class names where they express the same styling rule. See [Tailwind theme variables](https://tailwindcss.com/docs/theme) and [class detection](https://tailwindcss.com/docs/detecting-classes-in-source-files#dynamic-class-names).
 - Where applicable, expose separate typed props for `variant` (visual treatment such as `outline`, `solid`, or `flat`) and `color` (semantic role such as `warning` or `success`). Use the options approved for that component. Use shadcn/ui or ReUU for reference when their variant patterns fit.
-- Give reusable components a typed `size` prop with `SMALL`, `MEDIUM`, and `LARGE`. Use shared size tokens so controls intended to sit together at the same size have the same outer height, such as a `SMALL` input and button. Compound parts can inherit size from their root.
+- Give reusable components a typed `size` prop with lowercase values such as `xsmall`, `small`, `medium`, and `large`. Use shared size tokens so controls intended to sit together at the same size have the same outer height, such as a `small` input and button. Compound parts can inherit size from their root.
 
 ## Component implementation
 
