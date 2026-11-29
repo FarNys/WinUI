@@ -15,6 +15,10 @@ const TabPage = lazy(() => import('./pages/tab/TabPage').then(({ TabPage }) => (
 const TreeViewPage = lazy(() => import('./pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
 const AccordionPage = lazy(() => import('./pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
 const TypographyPage = lazy(() => import('./pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
+const CheckboxPage = lazy(() => import('./pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
+const RadioButtonPage = lazy(() => import('./pages/radio-button/RadioButtonPage').then(({ RadioButtonPage }) => ({ default: RadioButtonPage })))
+const SliderPage = lazy(() => import('./pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
+const ToggleSwitchPage = lazy(() => import('./pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
   {
@@ -24,6 +28,10 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/hyperlink-button', label: 'HyperlinkButton', Page: HyperlinkButtonPage },
       { path: '/components/split-button', label: 'SplitButton', Page: SplitButtonPage },
       { path: '/components/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
+      { path: '/components/checkbox', label: 'Checkbox', Page: CheckboxPage },
+      { path: '/components/radio-button', label: 'RadioButton', Page: RadioButtonPage },
+      { path: '/components/slider', label: 'Slider', Page: SliderPage },
+      { path: '/components/toggle-switch', label: 'ToggleSwitch', Page: ToggleSwitchPage },
     ],
   },
   {
