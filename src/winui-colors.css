@@ -11,7 +11,10 @@
   --color-TextFillColorTertiary: #00000072;
   --color-TextFillColorDisabled: #0000005C;
 
-  /* Accent Text */
+  /* Accent Text uses the fixed blue palette shown in the WinUI Gallery reference. */
+  --color-AccentTextFillColorPrimary: #003E92;
+  --color-AccentTextFillColorSecondary: #001A68;
+  --color-AccentTextFillColorTertiary: #0067C0;
   --color-AccentTextFillColorDisabled: #0000005C;
 
   /* Text On Accent */
@@ -125,6 +128,9 @@
     --color-TextFillColorDisabled: #FFFFFF5D;
 
     /* Accent Text */
+    --color-AccentTextFillColorPrimary: #99EBFF;
+    --color-AccentTextFillColorSecondary: #99EBFF;
+    --color-AccentTextFillColorTertiary: #4CC2FF;
     --color-AccentTextFillColorDisabled: #FFFFFF5D;
 
     /* Text On Accent */
