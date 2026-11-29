@@ -1,5 +1,5 @@
 function App() {
-  return null
+  return <div>Hi World</div>;
 }
 
-export default App
+export default App;
