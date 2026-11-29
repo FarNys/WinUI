@@ -13,7 +13,7 @@ const itemStyles = cva(
     "[&[data-checked]:not([data-disabled]):is(:hover,[data-preview-state=hover]):not(:active,[data-preview-state=pressed])]:[--list-item-fill:var(--color-SubtleFillColorTertiary)]",
     "data-disabled:text-TextFillColorDisabled",
     "before:pointer-events-none before:absolute before:start-0 before:h-4 before:w-[3px] before:rounded-full",
-    "data-checked:before:bg-AccentFillColorDefault data-[checked]:data-disabled:before:bg-AccentFillColorDisabled",
+    "data-checked:before:bg-AccentFillColorDefault data-[checked]:data-disabled:before:bg-AccentFillColorDisabled data-checked:before:duration-300 data-checked:before:min-h-0 data-checked:before:h-2/5",
     "[&:not([data-disabled]):is(:focus-visible,[data-preview-state=focus])]:z-1",
     "[&:not([data-disabled]):is(:focus-visible,[data-preview-state=focus])]:outline-2",
     "[&:not([data-disabled]):is(:focus-visible,[data-preview-state=focus])]:outline-FocusStrokeColorOuter",
