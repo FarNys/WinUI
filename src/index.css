@@ -9,6 +9,65 @@
   --spacing-control-large: 40px;
 }
 
+@utility typography-caption {
+  font-family: "Segoe UI Variable Small", var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+@utility typography-body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+@utility typography-body-strong {
+  @apply typography-body;
+  font-weight: 600;
+}
+
+@utility typography-body-large {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+
+@utility typography-body-large-strong {
+  @apply typography-body-large;
+  font-weight: 600;
+}
+
+@utility typography-subtitle {
+  font-family: "Segoe UI Variable Display", var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+@utility typography-title {
+  font-family: "Segoe UI Variable Display", var(--font-sans);
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+}
+
+@utility typography-title-large {
+  font-family: "Segoe UI Variable Display", var(--font-sans);
+  font-size: 2.5rem;
+  line-height: 3.25rem;
+  font-weight: 600;
+}
+
+@utility typography-display {
+  font-family: "Segoe UI Variable Display", var(--font-sans);
+  font-size: 4.25rem;
+  line-height: 5.75rem;
+  font-weight: 600;
+}
+
 @layer base {
   :root {
     color-scheme: light dark;

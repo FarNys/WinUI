@@ -7,6 +7,8 @@ import { TextareaBoxPage } from './pages/textarea-box/TextareaBoxPage'
 
 const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
 const MenuBarPage = lazy(() => import('./pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
+const SelectorBarPage = lazy(() => import('./pages/selector-bar/SelectorBarPage').then(({ SelectorBarPage }) => ({ default: SelectorBarPage })))
+const TypographyPage = lazy(() => import('./pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
   { title: 'Basic input', items: [{ path: '/components/button', label: 'Button', Page: ButtonPage }] },
@@ -20,6 +22,8 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
   },
   { title: 'Collections', items: [{ path: '/components/list-view', label: 'ListView', Page: ListViewPage }] },
   { title: 'Menus & toolbars', items: [{ path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage }] },
+  { title: 'Navigation', items: [{ path: '/components/selector-bar', label: 'SelectorBar', Page: SelectorBarPage }] },
+  { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
 ]
 const galleryPages = navigationGroups.flatMap(({ items }) => items)
 const navigationLink = 'block rounded-sm px-3 py-2 hover:bg-SubtleFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter aria-[current=page]:bg-SubtleFillColorSecondary aria-[current=page]:font-semibold'
