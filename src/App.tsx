@@ -6,6 +6,7 @@ import { PasswordBoxPage } from './pages/password-box/PasswordBoxPage'
 import { TextBoxPage } from './pages/text-box/TextBoxPage'
 import { TextareaBoxPage } from './pages/textarea-box/TextareaBoxPage'
 
+const AutoCompletePage = lazy(() => import('./pages/auto-complete/AutoCompletePage').then(({ AutoCompletePage }) => ({ default: AutoCompletePage })))
 const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
 const HyperlinkButtonPage = lazy(() => import('./pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
 const SplitButtonPage = lazy(() => import('./pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
@@ -22,6 +23,8 @@ const SelectPage = lazy(() => import('./pages/select/SelectPage').then(({ Select
 const SliderPage = lazy(() => import('./pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
 const ToggleSwitchPage = lazy(() => import('./pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
 const InfoBarPage = lazy(() => import('./pages/info-bar/InfoBarPage').then(({ InfoBarPage }) => ({ default: InfoBarPage })))
+const AppNotificationPage = lazy(() => import('./pages/app-notification/AppNotificationPage').then(({ AppNotificationPage }) => ({ default: AppNotificationPage })))
+const ToastPage = lazy(() => import('./pages/toast/ToastPage').then(({ ToastPage }) => ({ default: ToastPage })))
 const InfoBadgePage = lazy(() => import('./pages/info-badge/InfoBadgePage').then(({ InfoBadgePage }) => ({ default: InfoBadgePage })))
 const BadgePage = lazy(() => import('./pages/badge/BadgePage').then(({ BadgePage }) => ({ default: BadgePage })))
 const ProgressBarPage = lazy(() => import('./pages/progress-bar/ProgressBarPage').then(({ ProgressBarPage }) => ({ default: ProgressBarPage })))
@@ -46,6 +49,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Text input',
     items: [
       { path: '/components/text-box', label: 'TextBox', Page: TextBoxPage },
+      { path: '/components/auto-complete', label: 'AutoComplete', Page: AutoCompletePage },
       { path: '/components/password-box', label: 'PasswordBox', Page: PasswordBoxPage },
       { path: '/components/textarea-box', label: 'TextareaBox', Page: TextareaBoxPage },
     ],
@@ -69,6 +73,8 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Status & notifications',
     items: [
       { path: '/components/info-bar', label: 'InfoBar', Page: InfoBarPage },
+      { path: '/components/app-notification', label: 'AppNotification', Page: AppNotificationPage },
+      { path: '/components/toast', label: 'Toast', Page: ToastPage },
       { path: '/components/info-badge', label: 'InfoBadge', Page: InfoBadgePage },
       { path: '/components/badge', label: 'Badge', Page: BadgePage },
       { path: '/components/progress-bar', label: 'ProgressBar', Page: ProgressBarPage },
