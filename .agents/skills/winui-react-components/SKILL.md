@@ -1,6 +1,6 @@
 ---
 name: winui-react-components
-description: Build or revise WinUI-inspired React components, icons, and gallery examples in this repository using the user's designs, Fluent guidance, and the project's XAML-named Tailwind color tokens.
+description: Build or revise WinUI-inspired React components, icons, gallery examples, and gallery navigation in this repository using the user's designs, Fluent guidance, and the project's XAML-named Tailwind color tokens.
 ---
 
 # WinUI React Components
@@ -49,6 +49,7 @@ When choosing a visual treatment, interaction, layout, or UI copy for a componen
 ## Project layout and gallery
 
 - Keep reusable components in `src/components/`, icon components in `src/components/icons/`, and pages in `src/pages/`.
-- The home page has a sidebar linking to every built component. Each link opens that component's own gallery page with interactive examples of its approved variants, colors, sizes, and states as applicable. Use a semantic navigation list with native `ul`, `li`, and `a` elements until the project has its Accordion, Sidebar, and Link components.
+- Use React Router (the `react-router` package) for all application routes and internal page navigation. Derive the current page and active navigation item from the router location.
+- The home page has a sidebar linking to every built component. Give each gallery page its own route and interactive examples of its approved variants, colors, sizes, and states as applicable. Keep the sidebar a semantic navigation list with `ul` and `li`. Use `NavLink` for its route links, `Link` for other internal links, and `useNavigate` for programmatic navigation. Keep custom navigation components wired to React Router.
 - For animated icons, follow the [Motion SVG icon guide](references/animated-icons.md).
 - Follow the supplied icon reference. For Windows system glyphs, use the [Segoe Fluent Icons lookup](references/windows-design-guidelines.md#segoe-fluent-icons) to match the glyph to the requested action. For web SVG icons, consult the [Fluent System Icons for React catalog](references/windows-design-guidelines.md#fluent-system-icons-for-react). Windows-inspired icons can use overlapping shapes in multiple shades of one hue, as in the green Excel icon, or monochrome line art, as in the Windows Wi-Fi and Bluetooth settings icons.
