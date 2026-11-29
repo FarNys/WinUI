@@ -1,0 +1,49 @@
+.winui-button--standard {
+  --button-stroke: var(--background-image-ControlElevationBorderBrush);
+}
+
+.winui-button--accent {
+  --button-stroke: var(--background-image-AccentControlElevationBorderBrush);
+}
+
+.winui-button--standard:is(:active, :disabled) {
+  --button-stroke: var(--color-ControlStrokeColorDefault);
+}
+
+.winui-button--accent:enabled:active {
+  --button-stroke: var(--color-ControlStrokeColorOnAccentTertiary);
+}
+
+.winui-button--accent:disabled {
+  --button-stroke: var(--color-ControlStrokeColorOnAccentDisabled);
+}
+
+.winui-button:not(.winui-button--subtle)::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--button-stroke);
+  mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  content: "";
+}
+
+.winui-button:focus-visible {
+  box-shadow: 0 0 0 1px var(--color-FocusStrokeColorInner);
+}
+
+@media (forced-colors: active) {
+  .winui-button {
+    border-color: ButtonText;
+  }
+
+  .winui-button:disabled {
+    border-color: GrayText;
+  }
+
+  .winui-button:focus-visible {
+    outline-color: Highlight;
+  }
+}

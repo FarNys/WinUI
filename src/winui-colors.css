@@ -1,7 +1,7 @@
 /*
  * WinUI 3 Light and Default (dark) colors, matched to WinUI Gallery.
  * https://github.com/microsoft/microsoft-ui-xaml/blob/8463f45162149de0ec3ad7df752596893fe3e13e/controls/dev/CommonStyles/Common_themeresources_any.xaml
- * https://github.com/microsoft/WinUI-Gallery/blob/14a4a1a2b8ddc527dc4a7d5f7e743d7c2bc97db7/WinUIGallery/Samples/Color/brushes.json
+ * https://github.com/microsoft/WinUI-Gallery/tree/v3.0.4/WinUIGallery/Controls/DesignGuidance/ColorSections
  * XAML #AARRGGBB values use CSS #RRGGBBAA channel order.
  */
 @theme static {
@@ -58,8 +58,13 @@
   --color-ControlOnImageFillColorTertiary: #EBEBEB;
   --color-ControlOnImageFillColorDisabled: #FFFFFF00;
 
-  /* Accent Fill */
+  /* Accent Fill uses the same fixed blue palette as Accent Text. */
+  --color-SystemAccentColor: #0078D4;
+  --color-AccentFillColorDefault: #0067C0;
+  --color-AccentFillColorSecondary: color-mix(in srgb, var(--color-AccentFillColorDefault) 90%, transparent);
+  --color-AccentFillColorTertiary: color-mix(in srgb, var(--color-AccentFillColorDefault) 80%, transparent);
   --color-AccentFillColorDisabled: #00000037;
+  --color-AccentFillColorSelectedTextBackground: var(--color-SystemAccentColor);
 
   /* Card Stroke */
   --color-CardStrokeColorDefault: #0000000F;
@@ -89,9 +94,17 @@
   --color-FocusStrokeColorOuter: #000000E4;
   --color-FocusStrokeColorInner: #FFFFFFB3;
 
+  /* Elevation stroke gradients, including the TextBox theme resources. */
+  --background-image-ControlElevationBorderBrush: linear-gradient(to top in srgb, var(--color-ControlStrokeColorSecondary) 0.99px, var(--color-ControlStrokeColorDefault) 3px);
+  --background-image-CircleElevationBorderBrush: linear-gradient(to bottom in srgb, var(--color-ControlStrokeColorDefault) 50%, var(--color-ControlStrokeColorSecondary) 70%);
+  --background-image-TextControlElevationBorderBrush: linear-gradient(to top in srgb, var(--color-ControlStrongStrokeColorDefault) 1px, var(--color-ControlStrokeColorDefault) 2px);
+  --background-image-TextControlElevationBorderFocusedBrush: linear-gradient(to top in srgb, var(--color-AccentFillColorDefault) 2px, var(--color-ControlStrokeColorDefault) 2px);
+  --background-image-AccentControlElevationBorderBrush: linear-gradient(to top in srgb, var(--color-ControlStrokeColorOnAccentSecondary) 0.99px, var(--color-ControlStrokeColorOnAccentDefault) 3px);
+
   /* Card Background */
   --color-CardBackgroundFillColorDefault: #FFFFFFB3;
   --color-CardBackgroundFillColorSecondary: #F6F6F680;
+  --color-CardBackgroundFillColorTertiary: #FFFFFF;
 
   /* Smoke Background */
   --color-SmokeFillColorDefault: #0000004D;
@@ -117,6 +130,37 @@
   --color-SolidBackgroundFillColorQuarternary: #FFFFFF;
   --color-SolidBackgroundFillColorQuinary: #FDFDFD;
   --color-SolidBackgroundFillColorSenary: #FFFFFF;
+
+  /* Solid fallback colors from the XAML AcrylicBrush resources. */
+  --color-AcrylicBackgroundFillColorDefault: #F9F9F9;
+  --color-AcrylicBackgroundFillColorBase: #EEEEEE;
+  --color-AccentAcrylicBackgroundFillColorDefault: #99EBFF;
+  --color-AccentAcrylicBackgroundFillColorBase: #99EBFF;
+
+  /* Signal */
+  --color-SystemFillColorSuccess: #0F7B0F;
+  --color-SystemFillColorCaution: #9D5D00;
+  --color-SystemFillColorCritical: #C42B1C;
+  --color-SystemFillColorSuccessBackground: #DFF6DD;
+  --color-SystemFillColorCautionBackground: #FFF4CE;
+  --color-SystemFillColorCriticalBackground: #FDE7E9;
+  --color-SystemFillColorAttention: var(--color-SystemAccentColor);
+  --color-SystemFillColorNeutral: #00000072;
+  --color-SystemFillColorSolidNeutral: #8A8A8A;
+  --color-SystemFillColorAttentionBackground: #F6F6F680;
+  --color-SystemFillColorNeutralBackground: #00000006;
+  --color-SystemFillColorSolidAttentionBackground: #F7F7F7;
+  --color-SystemFillColorSolidNeutralBackground: #F3F3F3;
+
+  /* High Contrast roles follow the browser's system palette. */
+  --color-SystemColorWindowColor: Canvas;
+  --color-SystemColorWindowTextColor: CanvasText;
+  --color-SystemColorHighlightColor: Highlight;
+  --color-SystemColorHighlightTextColor: HighlightText;
+  --color-SystemColorButtonFaceColor: ButtonFace;
+  --color-SystemColorButtonTextColor: ButtonText;
+  --color-SystemColorHotlightColor: LinkText;
+  --color-SystemColorGrayTextColor: GrayText;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -169,6 +213,7 @@
     --color-ControlOnImageFillColorDisabled: #1E1E1E;
 
     /* Accent Fill */
+    --color-AccentFillColorDefault: #4CC2FF;
     --color-AccentFillColorDisabled: #FFFFFF28;
 
     /* Card Stroke */
@@ -196,9 +241,13 @@
     --color-FocusStrokeColorOuter: #FFFFFF;
     --color-FocusStrokeColorInner: #000000B3;
 
+    /* The dark control elevation highlight is at the top. */
+    --background-image-ControlElevationBorderBrush: linear-gradient(to bottom in srgb, var(--color-ControlStrokeColorSecondary) 0.99px, var(--color-ControlStrokeColorDefault) 3px);
+
     /* Card Background */
     --color-CardBackgroundFillColorDefault: #FFFFFF0D;
     --color-CardBackgroundFillColorSecondary: #FFFFFF08;
+    --color-CardBackgroundFillColorTertiary: #FFFFFF12;
 
     /* Layer */
     --color-LayerFillColorDefault: #3A3A3A4C;
@@ -221,5 +270,26 @@
     --color-SolidBackgroundFillColorQuarternary: #2C2C2C;
     --color-SolidBackgroundFillColorQuinary: #333333;
     --color-SolidBackgroundFillColorSenary: #373737;
+
+    /* Acrylic fallback colors */
+    --color-AcrylicBackgroundFillColorDefault: #2C2C2C;
+    --color-AcrylicBackgroundFillColorBase: #1C1C1C;
+    --color-AccentAcrylicBackgroundFillColorDefault: #0067C0;
+    --color-AccentAcrylicBackgroundFillColorBase: #003E92;
+
+    /* Signal */
+    --color-SystemFillColorSuccess: #6CCB5F;
+    --color-SystemFillColorCaution: #FCE100;
+    --color-SystemFillColorCritical: #FF99A4;
+    --color-SystemFillColorSuccessBackground: #393D1B;
+    --color-SystemFillColorCautionBackground: #433519;
+    --color-SystemFillColorCriticalBackground: #442726;
+    --color-SystemFillColorAttention: var(--color-AccentFillColorDefault);
+    --color-SystemFillColorNeutral: #FFFFFF8B;
+    --color-SystemFillColorSolidNeutral: #9D9D9D;
+    --color-SystemFillColorAttentionBackground: #FFFFFF08;
+    --color-SystemFillColorNeutralBackground: #FFFFFF08;
+    --color-SystemFillColorSolidAttentionBackground: #2E2E2E;
+    --color-SystemFillColorSolidNeutralBackground: #2E2E2E;
   }
 }
