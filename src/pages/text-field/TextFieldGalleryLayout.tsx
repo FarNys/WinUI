@@ -5,7 +5,7 @@ const panel = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackground
 const link = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 
 type TextFieldGalleryLayoutProps = {
-  name: string
+  name: ReactNode
   description: string
   sampleTitle: string
   source: string

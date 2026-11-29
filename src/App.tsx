@@ -7,6 +7,7 @@ import { TextBoxPage } from './pages/text-box/TextBoxPage'
 import { TextareaBoxPage } from './pages/textarea-box/TextareaBoxPage'
 
 const AutoCompletePage = lazy(() => import('./pages/auto-complete/AutoCompletePage').then(({ AutoCompletePage }) => ({ default: AutoCompletePage })))
+const AsyncAutoCompletePage = lazy(() => import('./pages/async-auto-complete/AsyncAutoCompletePage').then(({ AsyncAutoCompletePage }) => ({ default: AsyncAutoCompletePage })))
 const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
 const HyperlinkButtonPage = lazy(() => import('./pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
 const SplitButtonPage = lazy(() => import('./pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
@@ -50,6 +51,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     items: [
       { path: '/components/text-box', label: 'TextBox', Page: TextBoxPage },
       { path: '/components/auto-complete', label: 'AutoComplete', Page: AutoCompletePage },
+      { path: '/components/async-auto-complete', label: 'AsyncAutoComplete', Page: AsyncAutoCompletePage },
       { path: '/components/password-box', label: 'PasswordBox', Page: PasswordBoxPage },
       { path: '/components/textarea-box', label: 'TextareaBox', Page: TextareaBoxPage },
     ],

@@ -3,16 +3,21 @@ import { cn } from 'cn'
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 import { createContext, useContext, useEffect, useImperativeHandle, useRef, useState, type ComponentPropsWithRef, type RefObject } from 'react'
 import { DismissIcon } from '../../../icons/DismissIcon'
+import { ProgressRing } from '../../ProgressRing'
 import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from '../../textFieldStyles'
 import { useInputFormReset } from '../../useInputFormReset'
 
 export type AutoCompleteItem = { value: string; label: string }
+
+type SuggestionStatus = 'prompt' | 'pending' | null
 
 type InputContext = {
   inputRef: RefObject<HTMLInputElement | null>
   positionerRef: RefObject<HTMLDivElement | null>
   editable: boolean
   discardDraft: () => void
+  openIfEmpty: () => void
+  suggestionStatus: SuggestionStatus | undefined
 }
 
 const AutoCompleteContext = createContext<InputContext | null>(null)
@@ -24,7 +29,28 @@ export type AutoCompleteRootProps = Pick<Combobox.Root.Props<AutoCompleteItem>,
   onValueChange?: (value: AutoCompleteItem | null) => void
 }
 
-export function AutoCompleteRoot({ value, defaultValue = null, onValueChange, disabled, readOnly, form, children, ...props }: AutoCompleteRootProps) {
+export type AsyncAutoCompleteRootProps = Omit<AutoCompleteRootProps, 'items'> & {
+  options: readonly AutoCompleteItem[]
+  isPending?: boolean
+  /** Receives the trimmed query, or an empty string when the search ends. */
+  onQueryChange?: (query: string) => void
+}
+
+const emptyItems: readonly AutoCompleteItem[] = []
+
+export function AutoCompleteRoot(props: AutoCompleteRootProps) {
+  return <AutoCompleteRootBase {...props} />
+}
+
+export function AsyncAutoCompleteRoot({ options, isPending, onQueryChange, ...props }: AsyncAutoCompleteRootProps) {
+  return <AutoCompleteRootBase {...props} items={options} remoteSearch={{ isPending, onQueryChange }} />
+}
+
+type AutoCompleteRootBaseProps = AutoCompleteRootProps & {
+  remoteSearch?: Pick<AsyncAutoCompleteRootProps, 'isPending' | 'onQueryChange'>
+}
+
+function AutoCompleteRootBase({ items, remoteSearch, value, defaultValue = null, onValueChange, disabled, readOnly, form, children, ...props }: AutoCompleteRootBaseProps) {
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
   const [draft, setDraft] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
@@ -33,10 +59,25 @@ export function AutoCompleteRoot({ value, defaultValue = null, onValueChange, di
   const actionsRef = useRef<Combobox.Root.Actions>(null)
   const selected = value === undefined ? uncontrolledValue : value
   const editable = !disabled && !readOnly
+  const inputValue = (editable ? draft : null) ?? selected?.label ?? ''
+  const query = draft?.trim() ?? ''
+  let suggestionStatus: SuggestionStatus | undefined = remoteSearch ? null : undefined
+  if (remoteSearch && !query) suggestionStatus = 'prompt'
+  else if (remoteSearch?.isPending) suggestionStatus = 'pending'
+
+  function updateDraft(next: string | null) {
+    setDraft(next)
+    const nextQuery = next?.trim() ?? ''
+    if (nextQuery !== query) remoteSearch?.onQueryChange?.(nextQuery)
+  }
 
   function discardDraft() {
     actionsRef.current?.close()
-    setDraft(null)
+    updateDraft(null)
+  }
+
+  function openIfEmpty() {
+    if (editable && !inputRef.current?.value.trim()) setOpen(true)
   }
 
   useInputFormReset(inputRef, form, () => {
@@ -46,14 +87,16 @@ export function AutoCompleteRoot({ value, defaultValue = null, onValueChange, di
 
   function commit(next: AutoCompleteItem | null) {
     if (value === undefined) setUncontrolledValue(next)
-    setDraft(null)
+    updateDraft(null)
     if (next?.value !== selected?.value) onValueChange?.(next)
   }
 
   return (
-    <AutoCompleteContext.Provider value={{ inputRef, positionerRef, editable, discardDraft }}>
+    <AutoCompleteContext.Provider value={{ inputRef, positionerRef, editable, discardDraft, openIfEmpty, suggestionStatus }}>
       <Combobox.Root<AutoCompleteItem>
         {...props}
+        items={suggestionStatus ? emptyItems : items}
+        filter={remoteSearch ? null : undefined}
         actionsRef={actionsRef}
         disabled={disabled}
         readOnly={readOnly}
@@ -61,27 +104,28 @@ export function AutoCompleteRoot({ value, defaultValue = null, onValueChange, di
         openOnInputClick={false}
         open={editable && open}
         value={selected}
-        inputValue={(editable ? draft : null) ?? selected?.label ?? ''}
+        inputValue={inputValue}
         isItemEqualToValue={(item, selection) => item.value === selection.value}
         onOpenChange={(nextOpen, details) => {
+          // Clearing a focused field changes its suggestions while keeping the popup open.
+          if (details.reason === 'input-clear' && inputRef.current?.matches(':focus')) {
+            details.cancel()
+            return
+          }
           setOpen(nextOpen && editable)
-          if (details.reason === 'escape-key') setDraft(null)
+          if (details.reason === 'escape-key') updateDraft(null)
         }}
         onValueChange={(next, details) => {
           if (details.reason === 'item-press' || details.reason === 'none') commit(next)
           else details.cancel()
         }}
         onInputValueChange={(next, { reason }) => {
-          if (reason === 'escape-key') setDraft(null)
+          if (reason === 'escape-key') updateDraft(null)
           if (reason !== 'input-change' && reason !== 'clear-press') return
 
-          if (next === '') {
-            actionsRef.current?.close()
-            commit(null)
-          } else {
-            setDraft(next)
-            setOpen(Boolean(next.trim()))
-          }
+          if (next === '') commit(null)
+          else updateDraft(next)
+          if (editable && inputRef.current?.matches(':focus')) setOpen(true)
         }}
       >
         {children}
@@ -94,11 +138,11 @@ export type AutoCompleteInputProps = Omit<ComponentPropsWithRef<typeof Combobox.
   'size' | 'type' | 'render' | 'className' | 'name' | 'form' | 'value' | 'defaultValue' | 'disabled' | 'readOnly' | 'required' | 'autoComplete'
 > & TextFieldStyleProps & { className?: string; clearLabel?: string }
 
-export function AutoCompleteInput({ className, style, size, placeholder, clearLabel = 'Clear text', dir, ref, onFocus, onBlur, 'data-preview-state': previewState, ...props }: AutoCompleteInputProps) {
+export function AutoCompleteInput({ className, style, size, placeholder, clearLabel = 'Clear text', dir, ref, onFocus, onClick, onBlur, 'data-preview-state': previewState, ...props }: AutoCompleteInputProps) {
   const context = useContext(AutoCompleteContext)
   if (!context) throw new Error('AutoComplete.Input must be inside AutoComplete.Root')
 
-  const { inputRef, positionerRef, editable, discardDraft } = context
+  const { inputRef, positionerRef, editable, discardDraft, openIfEmpty } = context
   const groupRef = useRef<HTMLDivElement>(null)
   const [focused, setFocused] = useState(false)
   useImperativeHandle(ref, () => inputRef.current!, [inputRef])
@@ -130,7 +174,12 @@ export function AutoCompleteInput({ className, style, size, placeholder, clearLa
         className={cn(fieldContentStyles, fieldEditorStyles, singleLineEditorStyles)}
         onFocus={(event) => {
           setFocused(true)
+          openIfEmpty()
           onFocus?.(event)
+        }}
+        onClick={(event) => {
+          openIfEmpty()
+          onClick?.(event)
         }}
         onBlur={(event) => {
           setFocused(false)
@@ -157,9 +206,12 @@ export type AutoCompleteContentProps = {
   emptyLabel?: string
 }
 
+const suggestionMessageStyles = 'flex min-h-control-medium items-center gap-2 px-3 typography-body text-TextFillColorSecondary empty:min-h-0 empty:p-0'
+
 export function AutoCompleteContent({ className, emptyLabel = 'No results found' }: AutoCompleteContentProps) {
   const context = useContext(AutoCompleteContext)
   const reduceMotion = useReducedMotion()
+  const status = context?.suggestionStatus
 
   return (
     <Combobox.Portal>
@@ -176,11 +228,25 @@ export function AutoCompleteContent({ className, emptyLabel = 'No results found'
             />
           )}
         >
-          <Combobox.Empty className="flex min-h-control-medium items-center px-3 typography-body text-TextFillColorSecondary empty:min-h-0 empty:p-0" onMouseDown={(event) => event.preventDefault()}>
-            {emptyLabel}
+          <Combobox.Empty className={suggestionMessageStyles} onMouseDown={(event) => event.preventDefault()}>
+            {status ? null : emptyLabel}
           </Combobox.Empty>
-          <Combobox.List>
-            {(item: AutoCompleteItem) => (
+          {status !== undefined && (
+            <Combobox.Status className={suggestionMessageStyles} onMouseDown={(event) => event.preventDefault()}>
+              {status === 'pending' && (
+                <>
+                  <ProgressRing size="xsmall" className="size-4" aria-hidden="true" />
+                  Loading…
+                </>
+              )}
+            </Combobox.Status>
+          )}
+          <Combobox.List aria-busy={status === 'pending' || undefined}>
+            {status === 'prompt' ? (
+              <div role="option" aria-disabled="true" aria-selected="false" className={cn(suggestionMessageStyles, 'cursor-default text-TextFillColorDisabled')} onMouseDown={(event) => event.preventDefault()}>
+                Please type something
+              </div>
+            ) : (item: AutoCompleteItem) => (
               <Combobox.Item
                 key={item.value}
                 value={item}
