@@ -38,19 +38,22 @@ export function InfoBadge({
   value,
   className,
   'aria-label': label,
+  'aria-labelledby': labelledBy,
   'aria-hidden': ariaHidden,
   ...props
 }: InfoBadgeProps) {
   const hasValue = value !== undefined && value >= 0 && Number.isSafeInteger(value)
+  const hasAccessibleName = Boolean(label || labelledBy)
   const variant = hasValue ? 'number' : icon ? 'icon' : 'dot'
 
   return (
     <motion.span
-      role={label ? 'img' : undefined}
+      role={hasAccessibleName ? 'img' : undefined}
       transition={{ layout: { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] } }}
       {...props}
       aria-label={label}
-      aria-hidden={ariaHidden ?? (!label && !hasValue ? true : undefined)}
+      aria-labelledby={labelledBy}
+      aria-hidden={ariaHidden ?? (!hasAccessibleName && !hasValue ? true : undefined)}
       layout={hasValue ? 'size' : false}
       className={cn(infoBadgeVariants({ variant, color }), className)}
     >

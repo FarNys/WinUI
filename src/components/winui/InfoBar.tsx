@@ -89,7 +89,7 @@ export function InfoBar({
           <div role={announcementRole} aria-atomic="true" className="min-w-0 py-1.5 typography-body wrap-anywhere empty:py-0">
             {open && (
               <>
-                {title != null && <span className="font-semibold">{title}</span>}
+                {title != null && <span className={cn('font-semibold', message != null && 'me-2')}>{title}</span>}
                 {title != null && message != null && ' '}
                 {message}
               </>
