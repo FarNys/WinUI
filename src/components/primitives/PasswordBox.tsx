@@ -9,10 +9,10 @@ export type PasswordBoxProps = Omit<ComponentPropsWithRef<'input'>, 'size' | 'ty
 
 export function PasswordBox({
   className, style, size, revealLabel = 'Show password while held',
-  placeholder, disabled, readOnly, ref, dir, onChange, 'data-preview-state': previewState, ...props
+  placeholder, disabled, readOnly, ref, dir, 'data-preview-state': previewState, ...props
 }: PasswordBoxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
-  const [canPeek, setCanPeek] = useState(false)
+  const [hasFocusWithin, setHasFocusWithin] = useState(false)
   const [isPeeking, setIsPeeking] = useState(false)
   useImperativeHandle(ref, () => inputRef.current!, [])
 
@@ -34,7 +34,7 @@ export function PasswordBox({
     }
   }
 
-  const canShowButton = canPeek && !disabled && !readOnly
+  const canShowButton = hasFocusWithin && !disabled && !readOnly
 
   return (
     <div
@@ -42,13 +42,11 @@ export function PasswordBox({
       style={style}
       dir={dir}
       data-preview-state={previewState}
-      onFocus={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget) && !inputRef.current?.value) setCanPeek(true)
-      }}
+      onFocus={() => setHasFocusWithin(true)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           setIsPeeking(false)
-          setCanPeek(false)
+          setHasFocusWithin(false)
         }
       }}
     >
@@ -64,10 +62,6 @@ export function PasswordBox({
         autoCorrect="off"
         autoCapitalize="none"
         className={cn(fieldContentStyles, fieldEditorStyles, singleLineEditorStyles)}
-        onChange={(event) => {
-          if (!event.currentTarget.value) setCanPeek(true)
-          onChange?.(event)
-        }}
       />
       {canShowButton && (
         <button

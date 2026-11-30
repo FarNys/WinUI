@@ -1,0 +1,251 @@
+import { cva } from 'class-variance-authority'
+import { cn } from 'cn'
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type KeyboardEvent } from 'react'
+import {
+  calendarDate, cellStart, clampDate, getCalendarRows, moveCell, movePeriod, periodStart, toCalendarDate,
+  type CalendarView, type Weekday,
+} from './calendarDates'
+
+const calendarStyles = 'w-full max-w-94 rounded-lg border border-SurfaceStrokeColorFlyout bg-SolidBackgroundFillColorQuinary text-TextFillColorPrimary shadow-sm forced-colors:border-SystemColorWindowTextColor'
+
+const focusStyles = 'focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter forced-colors:focus-visible:outline-SystemColorWindowTextColor'
+const interactionStyles = 'enabled:not-aria-disabled:hover:bg-SubtleFillColorSecondary enabled:not-aria-disabled:active:bg-SubtleFillColorTertiary disabled:text-TextFillColorDisabled aria-disabled:text-TextFillColorDisabled forced-colors:disabled:text-SystemColorGrayTextColor forced-colors:aria-disabled:text-SystemColorGrayTextColor'
+const headerButtonStyles = cn('relative h-11 min-w-0 rounded-sm', focusStyles, interactionStyles)
+const cellStyles = cva(
+  ['relative grid h-full w-full min-w-0 place-items-center border',
+    'text-sm/5 sm:text-lg/6', focusStyles, interactionStyles],
+  {
+    variants: {
+      view: {
+        days: 'rounded-full',
+        months: 'rounded-md',
+        years: 'rounded-md',
+      },
+      outside: { true: 'text-TextFillColorSecondary' },
+      selected: {
+        true: 'border-AccentFillColorDefault font-semibold text-AccentTextFillColorPrimary disabled:border-AccentFillColorDisabled aria-disabled:border-AccentFillColorDisabled forced-colors:border-SystemColorHighlightColor forced-colors:disabled:border-SystemColorGrayTextColor forced-colors:aria-disabled:border-SystemColorGrayTextColor',
+        false: 'border-transparent forced-colors:border-SystemColorWindowColor',
+      },
+    },
+  },
+)
+
+export type CalendarProps = Omit<ComponentPropsWithRef<'div'>, 'children' | 'defaultValue' | 'onChange'> & {
+  /** Selected local date. Pass null to clear a controlled selection. */
+  value?: Date | null
+  defaultValue?: Date
+  onValueChange?: (date: Date) => void
+  /** Initial visible period. Defaults to the selected date, then today. */
+  defaultMonth?: Date
+  defaultView?: CalendarView
+  minDate?: Date
+  maxDate?: Date
+  /** Makes an individual day unavailable while keeping it visible in the grid. */
+  isDateDisabled?: (date: Date) => boolean
+  disabled?: boolean
+  /** Language for labels and accessible names. Dates use the Gregorian calendar. */
+  locale?: string
+  weekStartsOn?: Weekday
+}
+
+const periodNames = { days: 'month', months: 'year', years: 'decade' } as const
+const weekdayReference = calendarDate(2023, 0, 1)
+
+export function Calendar({
+  value, defaultValue, onValueChange, defaultMonth, defaultView = 'days',
+  minDate, maxDate, isDateDisabled, disabled = false, locale = 'en-US', weekStartsOn = 0,
+  className, role, 'aria-label': label, 'aria-labelledby': labelledBy, ...props
+}: CalendarProps) {
+  const headingId = useId()
+  const grid = useRef<HTMLDivElement>(null)
+  const shouldFocusCell = useRef(false)
+  const [today] = useState(() => toCalendarDate(new Date()))
+  const min = minDate ? toCalendarDate(minDate) : calendarDate(1)
+  const max = maxDate ? toCalendarDate(maxDate) : calendarDate(9999, 11, 31)
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
+  const selected = value === undefined ? uncontrolledValue : value
+  const [view, setView] = useState(defaultView)
+  const [cursor, setCursor] = useState(() => toCalendarDate(defaultMonth ?? selected ?? today))
+  const activeDate = clampDate(cursor, min, max)
+  const activeCell = cellStart(view, activeDate).getTime()
+  const selectedDay = selected ? toCalendarDate(selected).getTime() : null
+  const start = periodStart(view, activeDate)
+  const previous = movePeriod(view, start, -1) >= periodStart(view, min)
+  const next = movePeriod(view, start, 1) <= periodStart(view, max)
+  const firstCell = cellStart(view, min)
+  const lastCell = cellStart(view, max)
+  const rows = getCalendarRows(view, activeDate, min, weekStartsOn)
+  const { fullDate, longMonth, shortMonth, yearLabel, dayLabel, formatWeekday, formatShortWeekday } = useMemo(() => {
+    const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, calendar: 'gregory' }).format
+    return {
+      fullDate: format({ dateStyle: 'full' }),
+      longMonth: format({ month: 'long', year: 'numeric' }),
+      shortMonth: format({ month: 'short' }),
+      yearLabel: format({ year: 'numeric' }),
+      dayLabel: format({ day: 'numeric' }),
+      formatWeekday: format({ weekday: 'long' }),
+      formatShortWeekday: format({ weekday: 'short' }),
+    }
+  }, [locale])
+  const decadeFirst = yearLabel(clampDate(start, min, max))
+  const decadeLast = yearLabel(clampDate(calendarDate(start.getFullYear() + 9, 11, 31), min, max))
+  const heading = {
+    days: longMonth(activeDate),
+    months: yearLabel(activeDate),
+    years: decadeFirst === decadeLast ? decadeFirst : `${decadeFirst} – ${decadeLast}`,
+  }[view]
+
+  useLayoutEffect(() => {
+    if (shouldFocusCell.current) {
+      shouldFocusCell.current = false
+      grid.current?.querySelector<HTMLButtonElement>(`[data-calendar-cell="${activeCell}"]`)?.focus()
+    }
+  })
+
+  function focusDate(date: Date, nextView = view) {
+    shouldFocusCell.current = true
+    setView(nextView)
+    setCursor(clampDate(date, min, max))
+  }
+
+  function handleCellKeyDown(event: KeyboardEvent<HTMLButtonElement>, date: Date, row: number) {
+    if (event.altKey || event.metaKey || (event.ctrlKey && event.key !== 'Home' && event.key !== 'End')) return
+    const columns = view === 'days' ? 7 : 4
+    const direction = getComputedStyle(event.currentTarget).direction === 'rtl' ? -1 : 1
+    const boundary = (end: boolean) => {
+      const visibleCells = (event.ctrlKey ? rows.flat() : rows[row])
+        .filter((cell): cell is Date => cell !== null && cell >= firstCell && cell <= lastCell)
+      return end ? visibleCells.at(-1) : visibleCells[0]
+    }
+    let target: Date | undefined
+    switch (event.key) {
+      case 'ArrowLeft': target = moveCell(view, date, -direction); break
+      case 'ArrowRight': target = moveCell(view, date, direction); break
+      case 'ArrowUp': target = moveCell(view, date, -columns); break
+      case 'ArrowDown': target = moveCell(view, date, columns); break
+      case 'Home': target = boundary(false); break
+      case 'End': target = boundary(true); break
+      case 'PageUp': target = movePeriod(view, date, event.shiftKey && view === 'days' ? -12 : -1); break
+      case 'PageDown': target = movePeriod(view, date, event.shiftKey && view === 'days' ? 12 : 1); break
+      default: return
+    }
+    event.preventDefault()
+    if (target) focusDate(target)
+  }
+
+  function selectCell(date: Date) {
+    if (view !== 'days') {
+      focusDate(date.getTime() === activeCell ? activeDate : date, view === 'years' ? 'months' : 'days')
+      return
+    }
+
+    focusDate(date)
+    if (date.getTime() === selectedDay) return
+    if (value === undefined) setUncontrolledValue(date)
+    onValueChange?.(new Date(date))
+  }
+
+  function renderCell(date: Date | null, row: number, column: number) {
+    if (!date || date < firstCell || date > lastCell) return <div key={`empty-${column}`} role="gridcell" />
+
+    const key = date.getTime()
+    const isDay = view === 'days'
+    const unavailable = isDay && isDateDisabled?.(new Date(date))
+    const isSelected = isDay && key === selectedDay
+    const isToday = isDay && key === today.getTime()
+    const outside = periodStart(view, date).getTime() !== start.getTime()
+    const groupLabel = isDay && date.getDate() === 1 ? shortMonth(date)
+      : view === 'months' && date.getMonth() === 0 && outside ? yearLabel(date) : null
+    const label = isDay ? dayLabel(date) : view === 'months' ? shortMonth(date) : yearLabel(date)
+    const accessibleName = isDay ? fullDate(date) : view === 'months' ? longMonth(date) : label
+
+    return (
+      <div key={key} role="gridcell" aria-selected={isDay ? isSelected : undefined} className="min-w-0 p-0.5">
+        <button
+          type="button"
+          data-calendar-cell={key}
+          aria-label={accessibleName}
+          aria-current={isToday ? 'date' : undefined}
+          aria-disabled={unavailable || undefined}
+          disabled={disabled}
+          tabIndex={key === activeCell && !disabled ? 0 : -1}
+          className={cellStyles({ view, selected: isSelected, outside })}
+          onKeyDown={(event) => handleCellKeyDown(event, date, row)}
+          onClick={() => { if (!unavailable) selectCell(date) }}
+        >
+          {groupLabel && (
+            <span className={cn('absolute inset-x-0 truncate px-0.5 text-center typography-caption', isDay ? 'top-0' : 'top-1/2 -translate-y-6')} aria-hidden="true">
+              {groupLabel}
+            </span>
+          )}
+          <span>{label}</span>
+          {isToday && <span className="absolute bottom-1 size-1 rounded-full bg-AccentFillColorDefault forced-colors:bg-SystemColorHighlightColor forced-colors:[forced-color-adjust:none]" />}
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <div
+      {...props}
+      role={role ?? (label || labelledBy ? 'group' : undefined)}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      className={cn(calendarStyles, className)}
+    >
+      <div className="flex items-center gap-1 border-b border-DividerStrokeColorDefault px-2 py-2">
+        {view === 'years' ? (
+          <span id={headingId} className="flex min-h-11 flex-1 items-center px-3 text-TextFillColorSecondary typography-body-large-strong">{heading}</span>
+        ) : (
+          <button
+            type="button"
+            className={cn(headerButtonStyles, 'flex-1 truncate px-3 text-start typography-body-large-strong')}
+            aria-label={`Choose a ${view === 'days' ? 'month' : 'year'}, ${heading}`}
+            disabled={disabled}
+            onClick={() => focusDate(activeDate, view === 'days' ? 'months' : 'years')}
+          >
+            <span id={headingId}>{heading}</span>
+          </button>
+        )}
+        {([
+          { step: -1, available: previous, label: 'Previous', caret: '[clip-path:polygon(50%_0,100%_100%,0_100%)]' },
+          { step: 1, available: next, label: 'Next', caret: '[clip-path:polygon(0_0,100%_0,50%_100%)]' },
+        ] as const).map(({ step, available, label, caret }) => (
+          <button
+            key={step}
+            type="button"
+            className={cn(headerButtonStyles, 'grid w-10 shrink-0 place-items-center text-TextFillColorSecondary sm:w-12')}
+            aria-label={`${label} ${periodNames[view]}`}
+            aria-disabled={!available || undefined}
+            tabIndex={available ? undefined : -1}
+            disabled={disabled}
+            onClick={() => { if (available) setCursor(clampDate(movePeriod(view, activeDate, step), min, max)) }}
+          >
+            <span className={cn('h-2 w-3 bg-current forced-colors:[forced-color-adjust:none]', caret)} aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+      <span className="sr-only" role="status">{heading}</span>
+      <div ref={grid} role="grid" aria-labelledby={headingId} aria-disabled={disabled || undefined} className="h-94 px-0.5">
+        {view === 'days' && (
+          <div role="row" className="grid h-14 grid-cols-7 items-center text-center typography-body-strong">
+            {Array.from({ length: 7 }, (_, index) => {
+              const date = moveCell('days', weekdayReference, weekStartsOn + index)
+              const label = formatWeekday(date)
+              return (
+                <span key={index} role="columnheader" aria-label={label} className="truncate">
+                  {locale === 'en-US' ? label.slice(0, 2) : formatShortWeekday(date)}
+                </span>
+              )
+            })}
+          </div>
+        )}
+        {rows.map((row, index) => (
+          <div key={index} role="row" className={view === 'days' ? 'grid h-13 grid-cols-7' : 'grid h-23 grid-cols-4'}>
+            {row.map((date, column) => renderCell(date, index, column))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
