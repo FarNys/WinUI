@@ -66,7 +66,7 @@ export function ProgressRingPage() {
       <section>
         <h2 className="mb-4 typography-subtitle">Loading button</h2>
         <div className="rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault p-4">
-          <LoadingButton size="xsmall" isLoading progress={60}>Saving…</LoadingButton>
+          <LoadingButton size="xsmall" isLoading>Saving…</LoadingButton>
         </div>
       </section>
     </ButtonGalleryLayout>

@@ -17,4 +17,4 @@ import { ProgressRing } from '@/components/primitives/ProgressRing'
 <ProgressRing aria-label="Signing in" active={isSigningIn} />
 <ProgressRing aria-label="Restoring files" value={3} max={8} size="large" />
 
-<LoadingButton size="xsmall" isLoading progress={60}>Saving…</LoadingButton>`;
+<LoadingButton size="xsmall" isLoading>Saving…</LoadingButton>`;

@@ -21,11 +21,13 @@ export type ProgressRingSize = NonNullable<VariantProps<typeof ringStyles>['size
 export type ProgressRingProps = ProgressValueProps & {
   size?: ProgressRingSize
   active?: boolean
+  /** Also show the background track in indeterminate mode. */
+  showTrack?: boolean
   render?: Progress.Root.Props['render']
 }
 
 export function ProgressRing({
-  min = 0, max = 100, value = null, size, active = true, className, 'aria-hidden': ariaHidden, ...props
+  min = 0, max = 100, value = null, size, active = true, showTrack = false, className, 'aria-hidden': ariaHidden, ...props
 }: ProgressRingProps) {
   const reducedMotion = useReducedMotion()
   const progress = normalizeProgress(value, min, max)
@@ -49,7 +51,7 @@ export function ProgressRing({
           animate={{ rotate: indeterminate && !reducedMotion ? 360 : 0 }}
           transition={indeterminate && !reducedMotion ? { duration: 1.25, ease: 'linear', repeat: Infinity } : { duration: 0 }}
         >
-          {!indeterminate && (
+          {(!indeterminate || showTrack) && (
             <circle cx="16" cy="16" r="14" className="stroke-ControlStrongStrokeColorDefault forced-colors:stroke-SystemColorGrayTextColor" />
           )}
           <circle
