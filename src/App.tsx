@@ -40,6 +40,7 @@ const MultiSelectPage = lazy(() => import('@/pages/multi-select/MultiSelectPage'
 const SliderPage = lazy(() => import('@/pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
 const ToggleSwitchPage = lazy(() => import('@/pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
 const CalendarPage = lazy(() => import('@/pages/calendar/CalendarPage').then(({ CalendarPage }) => ({ default: CalendarPage })))
+const DatePickerPage = lazy(() => import('@/pages/date-picker/DatePickerPage').then(({ DatePickerPage }) => ({ default: DatePickerPage })))
 const DialogPage = lazy(() => import('@/pages/dialog/DialogPage').then(({ DialogPage }) => ({ default: DialogPage })))
 const DrawerPage = lazy(() => import('@/pages/drawer/DrawerPage').then(({ DrawerPage }) => ({ default: DrawerPage })))
 const AlertDialogPage = lazy(() => import('@/pages/alert-dialog/AlertDialogPage').then(({ AlertDialogPage }) => ({ default: AlertDialogPage })))
@@ -88,6 +89,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Date & time',
     items: [
       { path: '/components/calendar', label: 'Calendar', Page: CalendarPage },
+      { path: '/components/date-picker', label: 'DatePicker', Page: DatePickerPage },
     ],
   },
   {

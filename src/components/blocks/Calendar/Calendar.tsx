@@ -70,6 +70,8 @@ export type CalendarProps = Omit<ComponentPropsWithRef<'div'>, 'children' | 'def
   value?: Date | null
   defaultValue?: Date
   onValueChange?: (date: Date) => void
+  /** Called when a day is activated, including the currently selected day. */
+  onDateSelect?: (date: Date) => void
   /** Initial visible period. Defaults to the selected date, then today. */
   defaultMonth?: Date
   defaultView?: CalendarView
@@ -147,7 +149,7 @@ function CalendarGrid({ labelledBy, disabled, change, children }: {
 }
 
 export function Calendar({
-  value, defaultValue, onValueChange, defaultMonth, defaultView = 'days',
+  value, defaultValue, onValueChange, onDateSelect, defaultMonth, defaultView = 'days',
   minDate, maxDate, isDateDisabled, disabled = false, compact = false, locale = 'en-US', weekStartsOn = 0,
   className, role, 'aria-label': label, 'aria-labelledby': labelledBy, ...props
 }: CalendarProps) {
@@ -245,9 +247,11 @@ export function Calendar({
     }
 
     focusDate(date)
-    if (date.getTime() === selectedDay) return
-    if (value === undefined) setUncontrolledValue(date)
-    onValueChange?.(new Date(date))
+    if (date.getTime() !== selectedDay) {
+      if (value === undefined) setUncontrolledValue(date)
+      onValueChange?.(new Date(date))
+    }
+    onDateSelect?.(new Date(date))
   }
 
   function renderCell(date: Date | null, row: number, column: number) {

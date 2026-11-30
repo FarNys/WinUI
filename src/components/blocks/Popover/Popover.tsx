@@ -27,11 +27,12 @@ export type PopoverContentProps = Omit<ComponentPropsWithRef<typeof BasePopover.
     className?: string
     container?: BasePopover.Portal.Props['container']
     viewportRef?: ScrollViewProps['ref']
+    contentClassName?: ScrollViewProps['contentClassName']
   }
 
 export function PopoverContent({
   align = 'start', alignOffset, side = 'bottom', sideOffset = 4, container,
-  children, className, onScroll, viewportRef, ...props
+  children, className, onScroll, viewportRef, contentClassName, ...props
 }: PopoverContentProps) {
   const reduceMotion = useReducedMotion()
 
@@ -50,7 +51,13 @@ export function PopoverContent({
             />
           )}
         >
-          <ScrollView ref={viewportRef} orientation="vertical" viewportClassName="overscroll-contain" contentClassName="p-4" onScroll={onScroll}>
+          <ScrollView
+            ref={viewportRef}
+            orientation="vertical"
+            viewportClassName="overscroll-contain"
+            contentClassName={cn('p-4', contentClassName)}
+            onScroll={onScroll}
+          >
             {children}
           </ScrollView>
         </BasePopover.Popup>
