@@ -1,34 +1,45 @@
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
-import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
+import { motion, useReducedMotion, type HTMLMotionProps, type Transition } from 'motion/react'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { DismissIcon } from '@/components/icons/DismissIcon'
 import { Button, type ButtonProps } from '@/components/primitives/Button'
 import { ScrollView, type ScrollViewProps } from '@/components/primitives/ScrollView'
 
 const panelStyles = cva(
-  'pointer-events-auto absolute inset-y-0 flex min-h-0 max-w-full flex-col overflow-clip border-SurfaceStrokeColorDefault bg-SolidBackgroundFillColorBase text-TextFillColorPrimary shadow-xl outline-none data-closed:pointer-events-none forced-colors:border-SystemColorWindowTextColor',
+  'pointer-events-auto absolute flex min-h-0 max-w-full flex-col overflow-clip border-SurfaceStrokeColorDefault bg-SolidBackgroundFillColorBase text-TextFillColorPrimary shadow-xl outline-none data-closed:pointer-events-none forced-colors:border-SystemColorWindowTextColor',
   {
     variants: {
       side: {
-        left: 'left-0 rounded-r-lg border-r',
-        right: 'right-0 rounded-l-lg border-l',
+        left: 'inset-y-0 left-0 w-(--drawer-size) rounded-r-lg border-r',
+        right: 'inset-y-0 right-0 w-(--drawer-size) rounded-l-lg border-l',
+        bottom: 'inset-x-0 bottom-0 max-h-[min(var(--drawer-size),85dvh)] w-full rounded-t-lg border-t pb-[env(safe-area-inset-bottom)]',
       },
       size: {
-        small: 'w-80',
-        medium: 'w-100',
-        large: 'w-140',
+        small: '[--drawer-size:20rem]',
+        medium: '[--drawer-size:25rem]',
+        large: '[--drawer-size:35rem]',
       },
     },
     defaultVariants: { side: 'right', size: 'small' },
   },
 )
 
+const slideTransition = { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] } satisfies Transition
+
 const panelTransition = {
-  x: { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] },
+  x: slideTransition,
+  y: slideTransition,
   opacity: { type: 'tween', duration: 0.167, ease: 'linear' },
-} satisfies HTMLMotionProps<'div'>['transition']
+} satisfies Transition
+
+const panelOrigin = { x: '0%', y: '0%' }
+const panelOffsets = {
+  left: { ...panelOrigin, x: '-100%' },
+  right: { ...panelOrigin, x: '100%' },
+  bottom: { ...panelOrigin, y: '100%' },
+}
 
 type DrawerVariants = VariantProps<typeof panelStyles>
 
@@ -37,6 +48,7 @@ export type DrawerRootProps<Payload = unknown> = Omit<BaseDialog.Root.Props<Payl
 export type DrawerContentProps = Omit<ComponentPropsWithRef<typeof BaseDialog.Popup>, 'className' | 'render' | 'role' | 'aria-modal'> & {
   className?: string
   side?: NonNullable<DrawerVariants['side']>
+  /** Width for left and right panels. Maximum height for bottom panels. */
   size?: NonNullable<DrawerVariants['size']>
 }
 
@@ -59,13 +71,13 @@ function DrawerPanel({ open, side, ...props }: HTMLMotionProps<'div'> & {
   side: NonNullable<DrawerContentProps['side']>
 }) {
   const reduceMotion = useReducedMotion()
-  const offset = side === 'left' ? '-100%' : '100%'
+  const offset = panelOffsets[side]
 
   return (
     <motion.div
       {...props}
-      initial={!reduceMotion && open ? { x: offset, opacity: 0 } : false}
-      animate={{ x: open || reduceMotion ? '0%' : offset, opacity: open ? 1 : 0 }}
+      initial={!reduceMotion && open ? { ...offset, opacity: 0 } : false}
+      animate={{ ...(open || reduceMotion ? panelOrigin : offset), opacity: open ? 1 : 0 }}
       transition={reduceMotion ? { duration: 0 } : panelTransition}
     />
   )

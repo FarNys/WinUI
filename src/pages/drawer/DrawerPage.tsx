@@ -31,7 +31,7 @@ export function DrawerPage() {
   return (
     <ButtonGalleryLayout
       title="Drawer"
-      description="Show supplemental information in a modal panel that slides in from the left or right edge."
+      description="Show supplemental information in a modal panel that slides in from the left, right, or bottom edge."
       source={drawerSource}
       sourceLabel="WinUI SplitView"
       example={drawerExample}

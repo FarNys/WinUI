@@ -5,6 +5,7 @@ export const drawerSource = 'https://github.com/microsoft/WinUI-Gallery/tree/mai
 export const drawerSides = [
   { label: 'Left', side: 'left' },
   { label: 'Right', side: 'right' },
+  { label: 'Bottom', side: 'bottom' },
 ] as const satisfies readonly { label: string; side: NonNullable<DrawerContentProps['side']> }[]
 
 export const drawerSizes = [
@@ -34,7 +35,7 @@ export function ProjectDrawer() {
   return (
     <Drawer.Root open={open} onOpenChange={setOpen}>
       <Drawer.Trigger render={<Button />}>View activity</Drawer.Trigger>
-      <Drawer.Content side="right" size="medium">
+      <Drawer.Content side="bottom" size="medium">
         <Drawer.Header title="Project activity" />
         <Drawer.Body>
           <p>All changes have been saved.</p>
