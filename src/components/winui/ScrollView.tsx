@@ -11,20 +11,20 @@ const scrollbarStyles = cva('rounded-full', {
       horizontal: 'h-3 px-0.5',
     },
     scrollbarVisibility: {
-      auto: '[--scroll-view-thumb-inset:0.25rem] data-hovering:[--scroll-view-thumb-inset:0.125rem] data-scrolling:[--scroll-view-thumb-inset:0.125rem] group-focus-within/scroll-view:[--scroll-view-thumb-inset:0.125rem] hover:bg-SubtleFillColorSecondary',
-      visible: '[--scroll-view-thumb-inset:0.125rem] bg-SubtleFillColorSecondary',
-      hidden: 'invisible [--scroll-view-thumb-inset:0.25rem]',
+      auto: 'invisible data-hovering:visible data-scrolling:visible group-has-[:focus-visible]/scroll-view:visible',
+      visible: 'bg-SubtleFillColorTertiary',
+      hidden: 'invisible',
     },
   },
 })
 
 const thumbStyles = cva(
-  'relative before:pointer-events-none before:absolute before:rounded-full before:bg-ControlStrongFillColorDefault active:before:bg-TextFillColorPrimary forced-colors:before:bg-SystemColorButtonTextColor forced-colors:before:[forced-color-adjust:none]',
+  'relative before:pointer-events-none before:absolute before:rounded-full before:bg-ControlStrongFillColorDefault/95 active:before:bg-ControlStrongFillColorDefault forced-colors:before:bg-SystemColorButtonTextColor forced-colors:active:before:bg-SystemColorButtonTextColor forced-colors:before:[forced-color-adjust:none]',
   {
     variants: {
       orientation: {
-        vertical: 'w-full before:inset-y-0 before:[inset-inline:var(--scroll-view-thumb-inset)]',
-        horizontal: 'h-full before:inset-x-0 before:[inset-block:var(--scroll-view-thumb-inset)]',
+        vertical: 'w-full before:inset-y-0 before:inset-x-0.75',
+        horizontal: 'h-full before:inset-x-0 before:inset-y-0.75',
       },
     },
   },
@@ -41,7 +41,7 @@ type ScrollbarVisibility = NonNullable<VariantProps<typeof scrollbarStyles>['scr
 export type ScrollViewProps = ComponentPropsWithRef<'div'> & {
   /** Axes the user can scroll. Defaults to vertical. */
   orientation?: keyof typeof overflowByOrientation
-  /** While content overflows, auto uses a compact indicator and visible keeps the track expanded. */
+  /** Auto reveals an overflowing scrollbar on hover, keyboard focus, or active scrolling. */
   scrollbarVisibility?: ScrollbarVisibility
 }
 

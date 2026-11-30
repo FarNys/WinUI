@@ -28,10 +28,10 @@ export function ScrollViewPage() {
       <section aria-labelledby="scroll-view-examples">
         <h2 id="scroll-view-examples" className="typography-subtitle">Scroll directions</h2>
         <p className="mt-1 mb-4 typography-body text-TextFillColorSecondary">
-          Swipe, drag a scrollbar, or focus a viewport and use the arrow keys.
+          Hover over a viewport to reveal its scrollbars. You can also swipe or use the arrow keys while the viewport has focus.
         </p>
 
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
           <div className={`${panelStyle} space-y-3 p-4`}>
             <h3 className="typography-body-strong">Vertical</h3>
             <ScrollView
@@ -62,11 +62,11 @@ export function ScrollViewPage() {
             </ScrollView>
           </div>
 
-          <div className={`${panelStyle} space-y-3 p-4 lg:col-span-2`}>
+          <div className={`${panelStyle} space-y-3 p-4`}>
             <h3 className="typography-body-strong">Both directions</h3>
-            <ScrollView aria-label="Team schedule" orientation="both" scrollbarVisibility="visible" className={`${viewportStyle} h-40`}>
+            <ScrollView aria-label="Team schedule" orientation="both" className={`${viewportStyle} h-36`}>
               <div className="pe-3 pb-3">
-                <table className="w-full min-w-5xl typography-body">
+                <table className="w-full min-w-[60rem] typography-body">
                   <thead className="bg-SolidBackgroundFillColorSecondary">
                     <tr>
                       <th className={cellStyle} scope="col">Team</th>

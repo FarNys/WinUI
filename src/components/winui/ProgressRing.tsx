@@ -7,6 +7,7 @@ import { normalizeProgress, type ProgressValueProps } from './progressValue'
 const ringStyles = cva('inline-flex shrink-0 align-middle text-AccentFillColorDefault forced-colors:forced-color-adjust-none forced-colors:text-SystemColorHighlightColor', {
   variants: {
     size: {
+      xxsmall: 'size-[20px]',
       xsmall: 'size-control-xsmall',
       small: 'size-control-small',
       medium: 'size-control-medium',

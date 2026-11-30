@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button } from '../../components/winui/Button'
 import { ProgressRing } from '../../components/winui/ProgressRing'
 import { Slider } from '../../components/winui/Slider'
 import { ToggleSwitch } from '../../components/winui/ToggleSwitch'
@@ -37,6 +38,16 @@ export function ProgressRingPage() {
         samples={progressRingSizes}
         renderSample={({ label, size }) => <ProgressRing aria-label={`${label} progress`} size={size} value={60} />}
       />
+
+      <section>
+        <h2 className="mb-4 typography-subtitle">Loading button</h2>
+        <div className="rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault p-4">
+          <div className="relative inline-flex items-center">
+            <Button size="xsmall" className="ps-8" aria-busy="true" disabled>Saving…</Button>
+            <ProgressRing size="xxsmall" className="pointer-events-none absolute start-1" aria-hidden="true" />
+          </div>
+        </div>
+      </section>
     </ButtonGalleryLayout>
   )
 }
