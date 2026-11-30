@@ -27,6 +27,7 @@ const CheckboxCardPage = lazy(() => import('@/pages/checkbox-card/CheckboxCardPa
 const RadioButtonPage = lazy(() => import('@/pages/radio-button/RadioButtonPage').then(({ RadioButtonPage }) => ({ default: RadioButtonPage })))
 const RadioCardButtonPage = lazy(() => import('@/pages/radio-card-button/RadioCardButtonPage').then(({ RadioCardButtonPage }) => ({ default: RadioCardButtonPage })))
 const SelectPage = lazy(() => import('@/pages/select/SelectPage').then(({ SelectPage }) => ({ default: SelectPage })))
+const MultiSelectPage = lazy(() => import('@/pages/multi-select/MultiSelectPage').then(({ MultiSelectPage }) => ({ default: MultiSelectPage })))
 const SliderPage = lazy(() => import('@/pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
 const ToggleSwitchPage = lazy(() => import('@/pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
 const DialogPage = lazy(() => import('@/pages/dialog/DialogPage').then(({ DialogPage }) => ({ default: DialogPage })))
@@ -55,6 +56,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/radio-button', label: 'RadioButton', Page: RadioButtonPage },
       { path: '/components/radio-card-button', label: 'RadioCardButton', Page: RadioCardButtonPage },
       { path: '/components/select', label: 'Select', Page: SelectPage },
+      { path: '/components/multi-select', label: 'MultiSelect', Page: MultiSelectPage },
       { path: '/components/slider', label: 'Slider', Page: SliderPage },
       { path: '/components/toggle-switch', label: 'ToggleSwitch', Page: ToggleSwitchPage },
     ],
