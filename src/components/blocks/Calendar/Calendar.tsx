@@ -1,6 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { useId, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type KeyboardEvent } from 'react'
+import { AnimatePresence, motion, useIsPresent, useReducedMotion, type Transition, type Variants } from 'motion/react'
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode } from 'react'
 import {
   calendarDate, cellStart, clampDate, getCalendarRows, moveCell, movePeriod, periodStart, toCalendarDate,
   type CalendarView, type Weekday,
@@ -51,13 +52,72 @@ export type CalendarProps = Omit<ComponentPropsWithRef<'div'>, 'children' | 'def
 const periodNames = { days: 'month', months: 'year', years: 'decade' } as const
 const weekdayReference = calendarDate(2023, 0, 1)
 
+type CalendarTransition = 'none' | 'previous' | 'next' | 'scale'
+const slideOffset = { none: 0, previous: -24, next: 24, scale: 0 }
+const zoomScale = 0.9
+const slideTiming = { type: 'tween', duration: 0.25, ease: [0, 0, 0, 1] } satisfies Transition
+const gridTiming = {
+  none: { duration: 0 },
+  previous: slideTiming,
+  next: slideTiming,
+  scale: { type: 'tween', duration: 0.25, ease: [0.55, 0.55, 0, 1] },
+} satisfies Record<CalendarTransition, Transition>
+
+const gridVariants: Variants = {
+  enter: (change: CalendarTransition) => ({
+    y: slideOffset[change],
+    scale: change === 'scale' ? zoomScale : 1,
+    opacity: 0,
+  }),
+  visible: (change: CalendarTransition) => ({
+    y: 0,
+    scale: 1,
+    opacity: 1,
+    transition: gridTiming[change],
+  }),
+  exit: (change: CalendarTransition) => ({
+    y: -slideOffset[change],
+    scale: change === 'scale' ? zoomScale : 1,
+    opacity: 0,
+    transition: gridTiming[change],
+  }),
+}
+
+function CalendarGrid({ labelledBy, disabled, change, children }: {
+  labelledBy: string
+  disabled: boolean
+  change: CalendarTransition
+  children: ReactNode
+}) {
+  const isPresent = useIsPresent()
+
+  return (
+    <motion.div
+      role="grid"
+      aria-labelledby={labelledBy}
+      aria-disabled={disabled || undefined}
+      aria-hidden={!isPresent || undefined}
+      inert={!isPresent}
+      className={cn('absolute inset-0 px-0.5', isPresent && 'z-10')}
+      custom={change}
+      variants={gridVariants}
+      initial={change === 'none' ? false : 'enter'}
+      animate="visible"
+      exit="exit"
+    >
+      {children}
+    </motion.div>
+  )
+}
+
 export function Calendar({
   value, defaultValue, onValueChange, defaultMonth, defaultView = 'days',
   minDate, maxDate, isDateDisabled, disabled = false, locale = 'en-US', weekStartsOn = 0,
   className, role, 'aria-label': label, 'aria-labelledby': labelledBy, ...props
 }: CalendarProps) {
   const headingId = useId()
-  const grid = useRef<HTMLDivElement>(null)
+  const gridViewport = useRef<HTMLDivElement>(null)
+  const reducedMotion = useReducedMotion()
   const shouldFocusCell = useRef(false)
   const [today] = useState(() => toCalendarDate(new Date()))
   const min = minDate ? toCalendarDate(minDate) : calendarDate(1)
@@ -65,8 +125,10 @@ export function Calendar({
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
   const selected = value === undefined ? uncontrolledValue : value
   const [view, setView] = useState(defaultView)
+  const [transition, setTransition] = useState<CalendarTransition>('none')
   const [cursor, setCursor] = useState(() => toCalendarDate(defaultMonth ?? selected ?? today))
   const activeDate = clampDate(cursor, min, max)
+  const change = reducedMotion || activeDate !== cursor ? 'none' : transition
   const activeCell = cellStart(view, activeDate).getTime()
   const selectedDay = selected ? toCalendarDate(selected).getTime() : null
   const start = periodStart(view, activeDate)
@@ -98,14 +160,20 @@ export function Calendar({
   useLayoutEffect(() => {
     if (shouldFocusCell.current) {
       shouldFocusCell.current = false
-      grid.current?.querySelector<HTMLButtonElement>(`[data-calendar-cell="${activeCell}"]`)?.focus()
+      gridViewport.current?.querySelector<HTMLButtonElement>(`[role="grid"]:not([inert]) [data-calendar-cell="${activeCell}"]`)?.focus()
     }
   })
 
   function focusDate(date: Date, nextView = view) {
     shouldFocusCell.current = true
+    setTransition(nextView === view ? 'none' : 'scale')
     setView(nextView)
     setCursor(clampDate(date, min, max))
+  }
+
+  function navigatePeriod(step: -1 | 1) {
+    setTransition(step < 0 ? 'previous' : 'next')
+    setCursor(clampDate(movePeriod(view, activeDate, step), min, max))
   }
 
   function handleCellKeyDown(event: KeyboardEvent<HTMLButtonElement>, date: Date, row: number) {
@@ -219,32 +287,36 @@ export function Calendar({
             aria-disabled={!available || undefined}
             tabIndex={available ? undefined : -1}
             disabled={disabled}
-            onClick={() => { if (available) setCursor(clampDate(movePeriod(view, activeDate, step), min, max)) }}
+            onClick={() => { if (available) navigatePeriod(step) }}
           >
             <span className={cn('h-2 w-3 bg-current forced-colors:[forced-color-adjust:none]', caret)} aria-hidden="true" />
           </button>
         ))}
       </div>
       <span className="sr-only" role="status">{heading}</span>
-      <div ref={grid} role="grid" aria-labelledby={headingId} aria-disabled={disabled || undefined} className="h-94 px-0.5">
-        {view === 'days' && (
-          <div role="row" className="grid h-14 grid-cols-7 items-center text-center typography-body-strong">
-            {Array.from({ length: 7 }, (_, index) => {
-              const date = moveCell('days', weekdayReference, weekStartsOn + index)
-              const label = formatWeekday(date)
-              return (
-                <span key={index} role="columnheader" aria-label={label} className="truncate">
-                  {locale === 'en-US' ? label.slice(0, 2) : formatShortWeekday(date)}
-                </span>
-              )
-            })}
-          </div>
-        )}
-        {rows.map((row, index) => (
-          <div key={index} role="row" className={view === 'days' ? 'grid h-13 grid-cols-7' : 'grid h-23 grid-cols-4'}>
-            {row.map((date, column) => renderCell(date, index, column))}
-          </div>
-        ))}
+      <div ref={gridViewport} className="relative isolate h-94 overflow-clip">
+        <AnimatePresence initial={false} custom={change}>
+          <CalendarGrid key={`${view}-${start.getTime()}`} labelledBy={headingId} disabled={disabled} change={change}>
+            {view === 'days' && (
+              <div role="row" className="grid h-14 grid-cols-7 items-center text-center typography-body-strong">
+                {Array.from({ length: 7 }, (_, index) => {
+                  const date = moveCell('days', weekdayReference, weekStartsOn + index)
+                  const label = formatWeekday(date)
+                  return (
+                    <span key={index} role="columnheader" aria-label={label} className="truncate">
+                      {locale === 'en-US' ? label.slice(0, 2) : formatShortWeekday(date)}
+                    </span>
+                  )
+                })}
+              </div>
+            )}
+            {rows.map((row, index) => (
+              <div key={index} role="row" className={view === 'days' ? 'grid h-13 grid-cols-7' : 'grid h-23 grid-cols-4'}>
+                {row.map((date, column) => renderCell(date, index, column))}
+              </div>
+            ))}
+          </CalendarGrid>
+        </AnimatePresence>
       </div>
     </div>
   )
