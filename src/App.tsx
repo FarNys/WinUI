@@ -13,6 +13,8 @@ const AsyncAutoCompletePage = lazy(() => import('@/pages/async-auto-complete/Asy
 const TagPickerPage = lazy(() => import('@/pages/tag-picker/TagPickerPage').then(({ TagPickerPage }) => ({ default: TagPickerPage })))
 const ListViewPage = lazy(() => import('@/pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
 const DataGridPage = lazy(() => import('@/pages/data-grid/DataGridPage').then(({ DataGridPage }) => ({ default: DataGridPage })))
+const AvatarPage = lazy(() => import('@/pages/avatar/AvatarPage').then(({ AvatarPage }) => ({ default: AvatarPage })))
+const AvatarGroupPage = lazy(() => import('@/pages/avatar-group/AvatarGroupPage').then(({ AvatarGroupPage }) => ({ default: AvatarGroupPage })))
 const HyperlinkButtonPage = lazy(() => import('@/pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
 const SplitButtonPage = lazy(() => import('@/pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
 const DropDownButtonPage = lazy(() => import('@/pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
@@ -27,6 +29,7 @@ const TreeViewPage = lazy(() => import('@/pages/tree-view/TreeViewPage').then(({
 const AccordionPage = lazy(() => import('@/pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
 const CardPage = lazy(() => import('@/pages/card/CardPage').then(({ CardPage }) => ({ default: CardPage })))
 const ScrollViewPage = lazy(() => import('@/pages/scroll-view/ScrollViewPage').then(({ ScrollViewPage }) => ({ default: ScrollViewPage })))
+const SurfacePage = lazy(() => import('@/pages/surface/SurfacePage').then(({ SurfacePage }) => ({ default: SurfacePage })))
 const TypographyPage = lazy(() => import('@/pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 const CheckboxPage = lazy(() => import('@/pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
 const CheckboxCardPage = lazy(() => import('@/pages/checkbox-card/CheckboxCardPage').then(({ CheckboxCardPage }) => ({ default: CheckboxCardPage })))
@@ -86,6 +89,8 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/list-view', label: 'ListView', Page: ListViewPage },
       { path: '/components/tree-view', label: 'TreeView', Page: TreeViewPage },
       { path: '/components/data-grid', label: 'DataGrid', Page: DataGridPage },
+      { path: '/components/avatar', label: 'Avatar', Page: AvatarPage },
+      { path: '/components/avatar-group', label: 'AvatarGroup', Page: AvatarGroupPage },
     ],
   },
   {
@@ -134,6 +139,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/accordion', label: 'Accordion', Page: AccordionPage },
       { path: '/components/card', label: 'Card', Page: CardPage },
       { path: '/components/scroll-view', label: 'ScrollView', Page: ScrollViewPage },
+      { path: '/components/surface', label: 'Surface', Page: SurfacePage },
     ],
   },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },

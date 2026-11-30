@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 import type { ComponentPropsWithRef } from 'react'
-import { ScrollView } from '@/components/primitives/ScrollView'
+import { ScrollView, type ScrollViewProps } from '@/components/primitives/ScrollView'
 
 const contentStyles = cva([
   'flex w-80 max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) flex-col',
@@ -26,11 +26,12 @@ export type PopoverContentProps = Omit<ComponentPropsWithRef<typeof BasePopover.
   Pick<BasePopover.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
     className?: string
     container?: BasePopover.Portal.Props['container']
+    viewportRef?: ScrollViewProps['ref']
   }
 
 export function PopoverContent({
   align = 'start', alignOffset, side = 'bottom', sideOffset = 4, container,
-  children, className, onScroll, ...props
+  children, className, onScroll, viewportRef, ...props
 }: PopoverContentProps) {
   const reduceMotion = useReducedMotion()
 
@@ -49,7 +50,7 @@ export function PopoverContent({
             />
           )}
         >
-          <ScrollView orientation="vertical" viewportClassName="overscroll-contain" contentClassName="p-4" onScroll={onScroll}>
+          <ScrollView ref={viewportRef} orientation="vertical" viewportClassName="overscroll-contain" contentClassName="p-4" onScroll={onScroll}>
             {children}
           </ScrollView>
         </BasePopover.Popup>
