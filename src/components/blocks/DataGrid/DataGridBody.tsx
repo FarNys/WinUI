@@ -33,10 +33,13 @@ function DataGridRow({ index }: { index: number }) {
 }
 
 export function DataGridBody() {
-  const { rows } = useDataGrid()
+  const { rows, isRefetching } = useDataGrid()
 
   return (
-    <tbody>
+    <tbody
+      inert={isRefetching}
+      className={isRefetching ? 'relative after:absolute after:inset-0 after:z-[1] after:bg-SolidBackgroundFillColorBase/45' : undefined}
+    >
       {rows.map(({ id }, index) => (
         <DataGridRow key={`${typeof id}:${id}`} index={index} />
       ))}

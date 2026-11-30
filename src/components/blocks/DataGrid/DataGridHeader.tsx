@@ -3,7 +3,7 @@ import { DataGridCell } from './DataGridCell'
 import { useDataGrid } from './dataGridContext'
 
 export function DataGridHeader() {
-  const { columns, rows, compact, selectable, allSelected, toggleAll } = useDataGrid()
+  const { columns, rows, compact, selectable, allSelected, toggleAll, isRefetching } = useDataGrid()
 
   return (
     <thead className="sticky top-0 z-10 bg-SolidBackgroundFillColorSecondary typography-body-strong text-TextFillColorSecondary">
@@ -13,7 +13,7 @@ export function DataGridHeader() {
             <Checkbox
               aria-label="Select all rows"
               checked={allSelected}
-              disabled={rows.length === 0}
+              disabled={rows.length === 0 || isRefetching}
               onCheckedChange={toggleAll}
               size={compact ? 'xsmall' : 'small'}
               className="align-middle"

@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { DataGrid, type DataGridColumn, type DataGridRowId } from '@/components/blocks/DataGrid'
+import { DataGrid, useTableCell, type DataGridColumn, type DataGridRowId } from '@/components/blocks/DataGrid'
+import { Dialog } from '@/components/blocks/Dialog'
+import { CheckIcon } from '@/components/icons/CheckIcon'
 import { Badge, type BadgeProps } from '@/components/primitives/Badge'
 import { Button } from '@/components/primitives/Button'
 import { ButtonGalleryLayout } from '@/pages/button/ButtonGalleryLayout'
@@ -11,7 +13,45 @@ const statusColors: Record<WorkItem['status'], BadgeProps['color']> = {
   Done: 'success',
 }
 
-const columns: readonly DataGridColumn<WorkItem>[] = [
+function WorkItemStatus() {
+  const { value: status } = useTableCell<WorkItem['status']>()
+
+  return (
+    <Badge className="whitespace-nowrap" size="xsmall" shape="rounded" variant="tint" color={statusColors[status]}>
+      {status}
+    </Badge>
+  )
+}
+
+function WorkItemActions({ onMarkDone }: { onMarkDone: (id: WorkItem['id']) => void }) {
+  const { row } = useTableCell<undefined, WorkItem>()
+
+  return (
+    <div className="flex items-center justify-end gap-2 whitespace-nowrap">
+      <Button
+        aria-label={`Mark ${row.title} as done`}
+        title="Mark as done"
+        size="xsmall"
+        variant="subtle"
+        icon={<CheckIcon />}
+        disabled={row.status === 'Done'}
+        onClick={() => onMarkDone(row.id)}
+      />
+      <Dialog.Root>
+        <Dialog.Trigger render={<Button size="xsmall" aria-label={`Details for ${row.title}`} />}>
+          Details
+        </Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Body title={row.title} description={`${row.id} · ${row.owner}`}>
+            <p>{row.status} · {row.points} points</p>
+          </Dialog.Body>
+        </Dialog.Content>
+      </Dialog.Root>
+    </div>
+  )
+}
+
+const workItemColumns: readonly DataGridColumn<WorkItem>[] = [
   {
     columnId: 'workItem',
     header: 'Work item',
@@ -26,11 +66,7 @@ const columns: readonly DataGridColumn<WorkItem>[] = [
   {
     columnId: 'status',
     header: 'Status',
-    renderCell: ({ status }) => (
-      <Badge className="whitespace-nowrap" size="xsmall" shape="rounded" variant="tint" color={statusColors[status]}>
-        {status}
-      </Badge>
-    ),
+    renderCell: () => <WorkItemStatus />,
   },
   {
     columnId: 'points',
@@ -45,6 +81,21 @@ type PreviewState = (typeof dataGridStates)[number]['value']
 export function DataGridPage() {
   const [state, setState] = useState<PreviewState>('ready')
   const [selectedIds, setSelectedIds] = useState<DataGridRowId[]>([])
+  const [items, setItems] = useState(workItems)
+
+  function markDone(id: WorkItem['id']) {
+    setItems((current) => current.map((item) => item.id === id ? { ...item, status: 'Done' } : item))
+  }
+
+  const columns = [
+    ...workItemColumns,
+    {
+      columnId: 'actions',
+      header: 'Actions',
+      align: 'end',
+      renderCell: () => <WorkItemActions onMarkDone={markDone} />,
+    },
+  ] satisfies readonly DataGridColumn<WorkItem>[]
 
   return (
     <ButtonGalleryLayout
@@ -71,7 +122,7 @@ export function DataGridPage() {
         </div>
         <DataGrid
           aria-label="Work items"
-          tableData={state === 'empty' ? [] : workItems}
+          tableData={state === 'empty' ? [] : items}
           tableHeader={columns}
           isLoading={state === 'loading'}
           isRefetching={state === 'refetching'}
@@ -88,12 +139,12 @@ export function DataGridPage() {
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2 id="data-grid-selection" className="typography-subtitle">Compact selection</h2>
           <output className="typography-caption text-TextFillColorSecondary">
-            {selectedIds.length} of {workItems.length} selected
+            {selectedIds.length} of {items.length} selected
           </output>
         </div>
         <DataGrid
           aria-label="Selectable work items"
-          tableData={workItems}
+          tableData={items}
           tableHeader={columns}
           mode="selection"
           compact

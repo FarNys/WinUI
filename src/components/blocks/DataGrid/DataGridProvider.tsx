@@ -1,6 +1,7 @@
 import { isValidElement, useState, type ReactNode } from 'react'
 import { DataGridContext } from './dataGridContext'
 import type { DataGridProviderProps, DataGridRowId } from './dataGridTypes'
+import { TableCellContext } from './tableCellContext'
 
 function defaultRowId(row: object, index: number): DataGridRowId {
   if ('id' in row && (typeof row.id === 'string' || typeof row.id === 'number')) return row.id
@@ -65,8 +66,15 @@ export function DataGridProvider<Row extends object>({
 
   function renderCell(rowIndex: number, columnIndex: number) {
     const row = tableData[rowIndex]
-    const column = tableHeader[columnIndex]
-    return column.renderCell ? column.renderCell(row) : defaultCellContent(row[column.columnId as keyof Row])
+    const { columnId, renderCell: render } = tableHeader[columnIndex]
+    const value = row[columnId as keyof Row]
+    const content = render ? render(row) : defaultCellContent(value)
+
+    return (
+      <TableCellContext.Provider value={{ value, row, columnId }}>
+        {content}
+      </TableCellContext.Provider>
+    )
   }
 
   return (

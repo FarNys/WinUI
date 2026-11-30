@@ -23,7 +23,7 @@ export const dataGridStates = [
 
 export const dataGridSource = 'https://www.w3.org/WAI/tutorials/tables/one-header/'
 
-export const dataGridExample = `import { DataGrid, type DataGridColumn } from '@/components/blocks/DataGrid'
+export const dataGridExample = `import { DataGrid, useTableCell, type DataGridColumn } from '@/components/blocks/DataGrid'
 import { Badge } from '@/components/primitives/Badge'
 
 const items = [
@@ -31,12 +31,19 @@ const items = [
   { id: 'UI-122', title: 'Publish release notes', status: 'Done' },
 ]
 
-const columns: DataGridColumn<(typeof items)[number]>[] = [
+type WorkItem = (typeof items)[number]
+
+function Status() {
+  const { value } = useTableCell<WorkItem['status']>()
+  return <Badge variant="tint">{value}</Badge>
+}
+
+const columns: DataGridColumn<WorkItem>[] = [
   { columnId: 'title', header: 'Work item' },
   {
     columnId: 'status',
     header: 'Status',
-    renderCell: (row) => <Badge variant="tint">{row.status}</Badge>,
+    renderCell: () => <Status />,
   },
 ]
 

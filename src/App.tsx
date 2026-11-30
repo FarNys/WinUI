@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router'
-import { ListViewLink } from '@/components/blocks/ListView/ListViewLink'
+import { NavigationView } from '@/components/blocks/NavigationView'
 import { ScrollView } from '@/components/primitives/ScrollView'
 
 const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
@@ -10,6 +10,7 @@ const TextBoxPage = lazy(() => import('@/pages/text-box/TextBoxPage').then(({ Te
 const TextareaBoxPage = lazy(() => import('@/pages/textarea-box/TextareaBoxPage').then(({ TextareaBoxPage }) => ({ default: TextareaBoxPage })))
 const AutoCompletePage = lazy(() => import('@/pages/auto-complete/AutoCompletePage').then(({ AutoCompletePage }) => ({ default: AutoCompletePage })))
 const AsyncAutoCompletePage = lazy(() => import('@/pages/async-auto-complete/AsyncAutoCompletePage').then(({ AsyncAutoCompletePage }) => ({ default: AsyncAutoCompletePage })))
+const TagPickerPage = lazy(() => import('@/pages/tag-picker/TagPickerPage').then(({ TagPickerPage }) => ({ default: TagPickerPage })))
 const ListViewPage = lazy(() => import('@/pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
 const DataGridPage = lazy(() => import('@/pages/data-grid/DataGridPage').then(({ DataGridPage }) => ({ default: DataGridPage })))
 const HyperlinkButtonPage = lazy(() => import('@/pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
@@ -18,6 +19,7 @@ const DropDownButtonPage = lazy(() => import('@/pages/drop-down-button/DropDownB
 const AppBarButtonPage = lazy(() => import('@/pages/app-bar-button/AppBarButtonPage').then(({ AppBarButtonPage }) => ({ default: AppBarButtonPage })))
 const MenuBarPage = lazy(() => import('@/pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
 const TabPage = lazy(() => import('@/pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
+const NavigationViewPage = lazy(() => import('@/pages/navigation-view/NavigationViewPage').then(({ NavigationViewPage }) => ({ default: NavigationViewPage })))
 const TreeViewPage = lazy(() => import('@/pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
 const AccordionPage = lazy(() => import('@/pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
 const CardPage = lazy(() => import('@/pages/card/CardPage').then(({ CardPage }) => ({ default: CardPage })))
@@ -43,7 +45,7 @@ const BadgePage = lazy(() => import('@/pages/badge/BadgePage').then(({ BadgePage
 const ProgressBarPage = lazy(() => import('@/pages/progress-bar/ProgressBarPage').then(({ ProgressBarPage }) => ({ default: ProgressBarPage })))
 const ProgressRingPage = lazy(() => import('@/pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
 
-const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
+const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType; subroutes?: boolean }[] }[] = [
   {
     title: 'Basic input',
     items: [
@@ -68,6 +70,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/text-box', label: 'TextBox', Page: TextBoxPage },
       { path: '/components/auto-complete', label: 'AutoComplete', Page: AutoCompletePage },
       { path: '/components/async-auto-complete', label: 'AsyncAutoComplete', Page: AsyncAutoCompletePage },
+      { path: '/components/tag-picker', label: 'TagPicker', Page: TagPickerPage },
       { path: '/components/password-box', label: 'PasswordBox', Page: PasswordBoxPage },
       { path: '/components/textarea-box', label: 'TextareaBox', Page: TextareaBoxPage },
     ],
@@ -87,7 +90,13 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/app-bar-button', label: 'AppBarButton', Page: AppBarButtonPage },
     ],
   },
-  { title: 'Navigation', items: [{ path: '/components/tab', label: 'Tab', Page: TabPage }] },
+  {
+    title: 'Navigation',
+    items: [
+      { path: '/components/tab', label: 'Tab', Page: TabPage },
+      { path: '/components/navigation-view', label: 'NavigationView', Page: NavigationViewPage, subroutes: true },
+    ],
+  },
   {
     title: 'Dialogs & overlays',
     items: [
@@ -137,46 +146,39 @@ function GalleryLanding({ title }: { title: string }) {
 
 function App() {
   return (
-    <ScrollView
-      aria-label="Gallery page"
-      className="h-dvh overflow-clip"
-      contentClassName="min-h-dvh md:grid md:grid-cols-[14rem_minmax(0,1fr)]"
+    <NavigationView.Root
+      label="Gallery"
+      className="h-dvh"
+      header={
+        <Link to="/" className="rounded-sm typography-subtitle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
+          WinUI Gallery
+        </Link>
+      }
+      navigation={navigationGroups.map(({ title, items }) => (
+        <NavigationView.Group key={title} label={title}>
+          {items.map(({ path, label, subroutes }) => (
+            <NavigationView.Item key={path} to={path} end={!subroutes}>{label}</NavigationView.Item>
+          ))}
+        </NavigationView.Group>
+      ))}
     >
-      <aside className="border-b border-DividerStrokeColorDefault md:sticky md:top-0 md:self-start md:border-r md:border-b-0">
-        <ScrollView aria-label="Gallery sidebar" className="md:h-dvh" contentClassName="px-4 pt-5 pb-4 md:pt-8">
-          <Link to="/" className="mx-4 inline-block rounded-sm typography-subtitle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-            WinUI Gallery
-          </Link>
-          <nav aria-label="Gallery" className="mt-4 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-1 md:gap-4">
-            {navigationGroups.map(({ title, items }) => (
-              <div key={title} className="min-w-0">
-                <p className="mb-1 px-4 typography-caption wrap-anywhere text-TextFillColorSecondary">{title}</p>
-                <ul className="grid gap-0.5">
-                  {items.map(({ path, label }) => (
-                    <li key={path}>
-                      <ListViewLink to={path} end>{label}</ListViewLink>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </ScrollView>
-      </aside>
-
-      <main className="min-w-0 bg-SolidBackgroundFillColorTertiary px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:px-14">
-        <div className="mx-auto max-w-5xl">
-          <Suspense fallback={<p role="status">Loading component…</p>}>
-            <Routes>
-              <Route path="/" element={<GalleryLanding title="Components" />} />
-              {galleryPages.map(({ path, Page }) => <Route key={path} path={path} element={<Page />} />)}
-              <Route path="/components/selector-bar" element={<Navigate to="/components/tab" replace />} />
-              <Route path="*" element={<GalleryLanding title="Page not found" />} />
-            </Routes>
-          </Suspense>
-        </div>
-      </main>
-    </ScrollView>
+      <ScrollView aria-label="Gallery page" orientation="vertical" className="flex-1 bg-SolidBackgroundFillColorTertiary">
+        <main className="min-w-0 px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:px-14">
+          <div className="mx-auto max-w-5xl">
+            <Suspense fallback={<p role="status">Loading component…</p>}>
+              <Routes>
+                <Route path="/" element={<GalleryLanding title="Components" />} />
+                {galleryPages.map(({ path, Page, subroutes }) => (
+                  <Route key={path} path={subroutes ? `${path}/*` : path} element={<Page />} />
+                ))}
+                <Route path="/components/selector-bar" element={<Navigate to="/components/tab" replace />} />
+                <Route path="*" element={<GalleryLanding title="Page not found" />} />
+              </Routes>
+            </Suspense>
+          </div>
+        </main>
+      </ScrollView>
+    </NavigationView.Root>
   )
 }
 
