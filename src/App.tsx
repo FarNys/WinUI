@@ -17,6 +17,7 @@ const MenuBarPage = lazy(() => import('./pages/menu-bar/MenuBarPage').then(({ Me
 const TabPage = lazy(() => import('./pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
 const TreeViewPage = lazy(() => import('./pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
 const AccordionPage = lazy(() => import('./pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
+const ScrollViewPage = lazy(() => import('./pages/scroll-view/ScrollViewPage').then(({ ScrollViewPage }) => ({ default: ScrollViewPage })))
 const TypographyPage = lazy(() => import('./pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 const CheckboxPage = lazy(() => import('./pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
 const RadioButtonPage = lazy(() => import('./pages/radio-button/RadioButtonPage').then(({ RadioButtonPage }) => ({ default: RadioButtonPage })))
@@ -83,7 +84,13 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/progress-ring', label: 'ProgressRing', Page: ProgressRingPage },
     ],
   },
-  { title: 'Layout', items: [{ path: '/components/accordion', label: 'Accordion', Page: AccordionPage }] },
+  {
+    title: 'Layout',
+    items: [
+      { path: '/components/accordion', label: 'Accordion', Page: AccordionPage },
+      { path: '/components/scroll-view', label: 'ScrollView', Page: ScrollViewPage },
+    ],
+  },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
 ]
 const galleryPages = navigationGroups.flatMap(({ items }) => items)
