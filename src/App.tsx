@@ -19,6 +19,8 @@ const DropDownButtonPage = lazy(() => import('@/pages/drop-down-button/DropDownB
 const AppBarButtonPage = lazy(() => import('@/pages/app-bar-button/AppBarButtonPage').then(({ AppBarButtonPage }) => ({ default: AppBarButtonPage })))
 const MenuBarPage = lazy(() => import('@/pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
 const TabPage = lazy(() => import('@/pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
+const PaginationPage = lazy(() => import('@/pages/pagination/PaginationPage').then(({ PaginationPage }) => ({ default: PaginationPage })))
+const BreadcrumbPage = lazy(() => import('@/pages/breadcrumb/BreadcrumbPage').then(({ BreadcrumbPage }) => ({ default: BreadcrumbPage })))
 const NavigationViewPage = lazy(() => import('@/pages/navigation-view/NavigationViewPage').then(({ NavigationViewPage }) => ({ default: NavigationViewPage })))
 const TreeViewPage = lazy(() => import('@/pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
 const AccordionPage = lazy(() => import('@/pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
@@ -34,6 +36,7 @@ const MultiSelectPage = lazy(() => import('@/pages/multi-select/MultiSelectPage'
 const SliderPage = lazy(() => import('@/pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
 const ToggleSwitchPage = lazy(() => import('@/pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
 const DialogPage = lazy(() => import('@/pages/dialog/DialogPage').then(({ DialogPage }) => ({ default: DialogPage })))
+const DrawerPage = lazy(() => import('@/pages/drawer/DrawerPage').then(({ DrawerPage }) => ({ default: DrawerPage })))
 const AlertDialogPage = lazy(() => import('@/pages/alert-dialog/AlertDialogPage').then(({ AlertDialogPage }) => ({ default: AlertDialogPage })))
 const PopoverPage = lazy(() => import('@/pages/popover/PopoverPage').then(({ PopoverPage }) => ({ default: PopoverPage })))
 const TooltipPage = lazy(() => import('@/pages/tooltip/TooltipPage').then(({ TooltipPage }) => ({ default: TooltipPage })))
@@ -44,6 +47,7 @@ const InfoBadgePage = lazy(() => import('@/pages/info-badge/InfoBadgePage').then
 const BadgePage = lazy(() => import('@/pages/badge/BadgePage').then(({ BadgePage }) => ({ default: BadgePage })))
 const ProgressBarPage = lazy(() => import('@/pages/progress-bar/ProgressBarPage').then(({ ProgressBarPage }) => ({ default: ProgressBarPage })))
 const ProgressRingPage = lazy(() => import('@/pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
+const SkeletonPage = lazy(() => import('@/pages/skeleton/SkeletonPage').then(({ SkeletonPage }) => ({ default: SkeletonPage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType; subroutes?: boolean }[] }[] = [
   {
@@ -94,6 +98,8 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Navigation',
     items: [
       { path: '/components/tab', label: 'Tab', Page: TabPage },
+      { path: '/components/pagination', label: 'Pagination', Page: PaginationPage },
+      { path: '/components/breadcrumb', label: 'Breadcrumb', Page: BreadcrumbPage, subroutes: true },
       { path: '/components/navigation-view', label: 'NavigationView', Page: NavigationViewPage, subroutes: true },
     ],
   },
@@ -102,6 +108,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     items: [
       { path: '/components/dialog', label: 'Dialog', Page: DialogPage },
       { path: '/components/alert-dialog', label: 'AlertDialog', Page: AlertDialogPage },
+      { path: '/components/drawer', label: 'Drawer', Page: DrawerPage },
       { path: '/components/popover', label: 'Popover', Page: PopoverPage },
       { path: '/components/tooltip', label: 'Tooltip', Page: TooltipPage },
     ],
@@ -116,6 +123,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/badge', label: 'Badge', Page: BadgePage },
       { path: '/components/progress-bar', label: 'ProgressBar', Page: ProgressBarPage },
       { path: '/components/progress-ring', label: 'ProgressRing', Page: ProgressRingPage },
+      { path: '/components/skeleton', label: 'Skeleton', Page: SkeletonPage },
     ],
   },
   {
