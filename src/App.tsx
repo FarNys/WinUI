@@ -11,6 +11,7 @@ const TextareaBoxPage = lazy(() => import('@/pages/textarea-box/TextareaBoxPage'
 const AutoCompletePage = lazy(() => import('@/pages/auto-complete/AutoCompletePage').then(({ AutoCompletePage }) => ({ default: AutoCompletePage })))
 const AsyncAutoCompletePage = lazy(() => import('@/pages/async-auto-complete/AsyncAutoCompletePage').then(({ AsyncAutoCompletePage }) => ({ default: AsyncAutoCompletePage })))
 const ListViewPage = lazy(() => import('@/pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
+const DataGridPage = lazy(() => import('@/pages/data-grid/DataGridPage').then(({ DataGridPage }) => ({ default: DataGridPage })))
 const HyperlinkButtonPage = lazy(() => import('@/pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
 const SplitButtonPage = lazy(() => import('@/pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
 const DropDownButtonPage = lazy(() => import('@/pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
@@ -76,6 +77,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     items: [
       { path: '/components/list-view', label: 'ListView', Page: ListViewPage },
       { path: '/components/tree-view', label: 'TreeView', Page: TreeViewPage },
+      { path: '/components/data-grid', label: 'DataGrid', Page: DataGridPage },
     ],
   },
   {

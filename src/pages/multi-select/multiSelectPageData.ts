@@ -23,7 +23,7 @@ const languages = [
 ]
 
 export function LanguageSelect() {
-  const [selected, setSelected] = useState(['en'])
+  const [selected, setSelected] = useState(['en', 'fa'])
 
   return (
     <MultiSelect.Root items={languages} value={selected} onValueChange={setSelected}>

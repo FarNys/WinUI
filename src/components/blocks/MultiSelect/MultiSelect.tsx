@@ -1,16 +1,28 @@
+import { createChangeEventDetails } from '@base-ui/react/internals/createBaseUIEventDetails'
 import { Select as BaseSelect } from '@base-ui/react/select'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useImperativeHandle, useRef, type MouseEvent } from 'react'
 import type { SelectItemProps, SelectTriggerProps } from '@/components/blocks/Select'
 import { AnimatedCheckIcon } from '@/components/icons/AnimatedCheckIcon'
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
+import { DismissIcon } from '@/components/icons/DismissIcon'
 import { Button } from '@/components/primitives/Button'
 import { inputControlSizes, selectionIndicator } from '@/components/primitives/inputControlStyles'
 
 type MultiSelectSize = keyof typeof inputControlSizes
 
-const MultiSelectSizeContext = createContext<MultiSelectSize>('medium')
+const MultiSelectContext = createContext<{
+  size: MultiSelectSize
+  clearSelection?: (event: MouseEvent<HTMLButtonElement>) => void
+}>({ size: 'medium' })
+
+const clearButtonPosition = {
+  xsmall: 'end-6',
+  small: 'end-7',
+  medium: 'end-8',
+  large: 'end-9',
+} satisfies Record<MultiSelectSize, string>
 
 const itemStyles = cva([
   'group flex min-w-0 cursor-pointer items-center gap-2 rounded-sm px-3 py-0.5 text-start text-TextFillColorPrimary outline-none',
@@ -30,32 +42,72 @@ export type MultiSelectRootProps<Value> = Omit<BaseSelect.Root.Props<Value, true
   value: readonly Value[]
 }
 
-export function MultiSelectRoot<Value>({ size = 'medium', modal = false, children, ...props }: MultiSelectRootProps<Value>) {
+export function MultiSelectRoot<Value>({ size = 'medium', modal = false, value, onValueChange, children, ...props }: MultiSelectRootProps<Value>) {
+  const clearSelection = value.length > 0 && onValueChange
+    ? (event: MouseEvent<HTMLButtonElement>) => {
+        onValueChange([], createChangeEventDetails('none', event.nativeEvent, event.currentTarget))
+      }
+    : undefined
+
   return (
-    <MultiSelectSizeContext.Provider value={size}>
-      <BaseSelect.Root<Value, true> {...props} modal={modal} multiple>
+    <MultiSelectContext.Provider value={{ size, clearSelection }}>
+      <BaseSelect.Root<Value, true> {...props} value={value} onValueChange={onValueChange} modal={modal} multiple>
         {children}
       </BaseSelect.Root>
-    </MultiSelectSizeContext.Provider>
+    </MultiSelectContext.Provider>
   )
 }
 
-export function MultiSelectTrigger({ className, placeholder, ...props }: SelectTriggerProps) {
-  const size = useContext(MultiSelectSizeContext)
+export type MultiSelectTriggerProps = SelectTriggerProps & {
+  clearLabel?: string
+}
+
+export function MultiSelectTrigger({
+  className, placeholder, clearLabel = 'Clear all selections', ref, ...props
+}: MultiSelectTriggerProps) {
+  const { size, clearSelection } = useContext(MultiSelectContext)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  useImperativeHandle(ref, () => triggerRef.current!, [])
 
   return (
     <BaseSelect.Trigger
       {...props}
-      render={
-        <Button
-          size={size}
-          className={cn('w-full justify-between text-start enabled:data-placeholder:text-TextFillColorSecondary', className)}
-          endIcon={<ChevronDownIcon />}
-        />
-      }
+      ref={triggerRef}
+      render={(triggerProps, { disabled, readOnly }) => {
+        const clear = disabled || readOnly ? undefined : clearSelection
+
+        return (
+          <div className="relative" dir={triggerProps.dir}>
+            <Button
+              {...triggerProps}
+              size={size}
+              className={cn(
+                'w-full justify-between text-start enabled:data-placeholder:text-TextFillColorSecondary',
+                clear && '[&>[data-slot=multi-select-value]]:me-7',
+                className,
+              )}
+              endIcon={<ChevronDownIcon />}
+            />
+            {clear && (
+              <Button
+                size="xsmall"
+                variant="subtle"
+                icon={<DismissIcon />}
+                aria-label={clearLabel}
+                className={cn('absolute top-1/2 -translate-y-1/2', clearButtonPosition[size])}
+                onClick={(event) => {
+                  triggerRef.current?.focus()
+                  clear(event)
+                }}
+              />
+            )}
+          </div>
+        )
+      }}
     >
       <BaseSelect.Value
         placeholder={placeholder}
+        data-slot="multi-select-value"
         className="min-w-0 truncate"
         render={({ children, ...valueProps }, { value }) => (
           <span {...valueProps}>
@@ -68,7 +120,7 @@ export function MultiSelectTrigger({ className, placeholder, ...props }: SelectT
 }
 
 export function MultiSelectItem<Value>({ children, className, ...props }: SelectItemProps<Value>) {
-  const size = useContext(MultiSelectSizeContext)
+  const { size } = useContext(MultiSelectContext)
 
   return (
     <BaseSelect.Item {...props} className={cn(itemStyles({ size }), className)}>

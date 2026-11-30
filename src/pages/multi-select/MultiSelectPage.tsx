@@ -43,7 +43,7 @@ export function MultiSelectPage() {
     >
       <section className="rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault p-4 sm:p-5">
         <div className="w-full max-w-56">
-          <LanguageSelect label="Languages" />
+          <LanguageSelect label="Languages" initialValue={['en', 'fa']} />
         </div>
       </section>
       <ButtonGallerySamples
