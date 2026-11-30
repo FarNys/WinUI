@@ -18,6 +18,7 @@ const SplitButtonPage = lazy(() => import('@/pages/split-button/SplitButtonPage'
 const DropDownButtonPage = lazy(() => import('@/pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
 const AppBarButtonPage = lazy(() => import('@/pages/app-bar-button/AppBarButtonPage').then(({ AppBarButtonPage }) => ({ default: AppBarButtonPage })))
 const MenuBarPage = lazy(() => import('@/pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
+const ContextMenuPage = lazy(() => import('@/pages/context-menu/ContextMenuPage').then(({ ContextMenuPage }) => ({ default: ContextMenuPage })))
 const TabPage = lazy(() => import('@/pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
 const PaginationPage = lazy(() => import('@/pages/pagination/PaginationPage').then(({ PaginationPage }) => ({ default: PaginationPage })))
 const BreadcrumbPage = lazy(() => import('@/pages/breadcrumb/BreadcrumbPage').then(({ BreadcrumbPage }) => ({ default: BreadcrumbPage })))
@@ -91,6 +92,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Menus & toolbars',
     items: [
       { path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage },
+      { path: '/components/context-menu', label: 'ContextMenu', Page: ContextMenuPage },
       { path: '/components/app-bar-button', label: 'AppBarButton', Page: AppBarButtonPage },
     ],
   },
