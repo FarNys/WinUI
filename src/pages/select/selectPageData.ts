@@ -7,7 +7,7 @@ export const selectOptions = [
 
 export const selectSource = 'https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/ComboBox/ComboBoxPage.xaml'
 
-export const selectExample = `import { Select } from './components/winui/blocks/Select'
+export const selectExample = `import { Select } from '@/components/blocks/Select'
 
 const themes = [
   { value: 'system', label: 'System default' },

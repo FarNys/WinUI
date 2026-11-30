@@ -34,7 +34,7 @@ export const scheduleRows: ReadonlyArray<{
   { team: 'Support', days: ['Review feedback', 'Identify gaps', 'Draft answers', 'Check accuracy', 'Share guides'] },
 ] as const
 
-export const scrollViewExample = `import { ScrollView } from './components/winui/ScrollView'
+export const scrollViewExample = `import { ScrollView } from '@/components/primitives/ScrollView'
 
 <ScrollView aria-label="Release notes" className="max-h-48">
   {releaseNotes}

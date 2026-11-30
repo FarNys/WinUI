@@ -1,7 +1,13 @@
-import { HyperlinkButton } from '../../components/winui/HyperlinkButton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '../button/ButtonGalleryLayout'
-import { buttonSizes, buttonStates } from '../button/buttonPageData'
-import { hyperlinkButtonExample, hyperlinkButtonSource } from './hyperlinkButtonPageData'
+import { HyperlinkButton } from "@/components/primitives/HyperlinkButton";
+import {
+  ButtonGalleryLayout,
+  ButtonGallerySamples,
+} from "@/pages/button/ButtonGalleryLayout";
+import { buttonSizes, buttonStates } from "@/pages/button/buttonPageData";
+import {
+  hyperlinkButtonExample,
+  hyperlinkButtonSource,
+} from "./hyperlinkButtonPageData";
 
 export function HyperlinkButtonPage() {
   return (
@@ -15,8 +21,16 @@ export function HyperlinkButtonPage() {
         title="States"
         samples={buttonStates}
         renderSample={({ preview, disabled }) => (
-          <div inert={Boolean(preview)} aria-hidden={preview ? true : undefined} className="max-w-full">
-            <HyperlinkButton to="/components/button" data-preview-state={preview} disabled={disabled}>
+          <div
+            inert={Boolean(preview)}
+            aria-hidden={preview ? true : undefined}
+            className="max-w-full"
+          >
+            <HyperlinkButton
+              to="/components/button"
+              data-preview-state={preview}
+              disabled={disabled}
+            >
               Explore Button
             </HyperlinkButton>
           </div>
@@ -25,8 +39,12 @@ export function HyperlinkButtonPage() {
       <ButtonGallerySamples
         title="Sizes"
         samples={buttonSizes}
-        renderSample={({ value }) => <HyperlinkButton href="https://www.microsoft.com" size={value}>Open Microsoft</HyperlinkButton>}
+        renderSample={({ value }) => (
+          <HyperlinkButton href="https://www.microsoft.com" size={value}>
+            Open Microsoft
+          </HyperlinkButton>
+        )}
       />
     </ButtonGalleryLayout>
-  )
+  );
 }

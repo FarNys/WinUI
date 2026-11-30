@@ -1,5 +1,5 @@
-import { CheckIcon } from "../../components/icons/CheckIcon";
-import { ListView } from "../../components/winui/blocks/ListView";
+import { CheckIcon } from "@/components/icons/CheckIcon";
+import { ListView } from "@/components/blocks/ListView";
 import {
   listViewExample,
   listViewItems,

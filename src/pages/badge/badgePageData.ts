@@ -1,4 +1,4 @@
-import type { BadgeProps } from '../../components/winui/Badge'
+import type { BadgeProps } from '@/components/primitives/Badge'
 
 export const badgeVariants = [
   { label: 'Filled', variant: 'filled' },
@@ -33,8 +33,8 @@ export const badgeShapes = [
 
 export const badgeSource = 'https://www.figma.com/design/j9MRZPx5ppiiiBPrSvv8LO/Microsoft-Fluent-2-Web--Community-?node-id=8911-3186'
 
-export const badgeExample = `import { Badge } from './components/winui/Badge'
-import { CheckIcon } from './components/icons/CheckIcon'
+export const badgeExample = `import { Badge } from '@/components/primitives/Badge'
+import { CheckIcon } from '@/components/icons/CheckIcon'
 
 <Badge>New</Badge>
 <Badge variant="tint" color="success" startIcon={<CheckIcon />}>

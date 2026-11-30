@@ -2,11 +2,11 @@ import { Toast as BaseToast } from '@base-ui/react/toast'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import type { ReactNode } from 'react'
-import { CheckIcon } from '../../../icons/CheckIcon'
-import { DismissIcon } from '../../../icons/DismissIcon'
-import { StatusIcon } from '../../../icons/StatusIcon'
-import { NotificationViewport, type NotificationPlacement } from '../../NotificationViewport'
-import { ProgressBar } from '../../ProgressBar'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { DismissIcon } from '@/components/icons/DismissIcon'
+import { StatusIcon } from '@/components/icons/StatusIcon'
+import { NotificationViewport, type NotificationPlacement } from '@/components/primitives/NotificationViewport'
+import { ProgressBar } from '@/components/primitives/ProgressBar'
 
 const intentStyles = cva('inline-flex size-4 shrink-0 items-center justify-center rounded-full [&>svg]:size-full', {
   variants: {

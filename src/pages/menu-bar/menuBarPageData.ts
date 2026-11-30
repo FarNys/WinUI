@@ -21,7 +21,7 @@ export const menuBarSources = [
   { label: 'Menu bar guidance', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/menus#create-a-menu-bar' },
 ]
 
-export const menuBarExample = `import { MenuBar } from './components/winui/blocks/MenuBar'
+export const menuBarExample = `import { MenuBar } from '@/components/blocks/MenuBar'
 
 <MenuBar.Root aria-label="Document commands">
   <MenuBar.Menu>

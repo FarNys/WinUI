@@ -1,4 +1,4 @@
-import { MenuBarItem, MenuBarSeparator } from '../MenuBar/MenuBarItems'
+import { MenuBarItem, MenuBarSeparator } from '@/components/blocks/MenuBar/MenuBarItems'
 import { SplitButtonContent, SplitButtonPrimary, SplitButtonRoot, SplitButtonTrigger } from './SplitButton'
 
 export type { SplitButtonPrimaryProps, SplitButtonRootProps, SplitButtonTriggerProps } from './SplitButton'

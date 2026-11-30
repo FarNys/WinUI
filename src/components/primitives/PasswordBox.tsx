@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 import { useEffect, useImperativeHandle, useRef, useState, type ComponentPropsWithRef, type KeyboardEvent } from 'react'
-import { EyeIcon } from '../icons/EyeIcon'
+import { EyeIcon } from '@/components/icons/EyeIcon'
 import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
 
 export type PasswordBoxProps = Omit<ComponentPropsWithRef<'input'>, 'size' | 'type' | 'spellCheck' | 'autoCorrect'> & TextFieldStyleProps & {

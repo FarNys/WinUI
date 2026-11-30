@@ -3,7 +3,7 @@ export const alternativeExportFormats = ['PNG', 'SVG', 'CSV'] as const
 
 export const splitButtonSource = 'https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/SplitButton/SplitButtonPage.xaml'
 
-export const splitButtonExample = `import { SplitButton } from './components/winui/blocks/SplitButton'
+export const splitButtonExample = `import { SplitButton } from '@/components/blocks/SplitButton'
 
 <SplitButton.Root variant="accent">
   <SplitButton.Primary onClick={exportPdf}>Export PDF</SplitButton.Primary>

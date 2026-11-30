@@ -1,9 +1,9 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import { useState, type ComponentPropsWithRef, type ReactNode } from 'react'
-import { CheckIcon } from '../icons/CheckIcon'
-import { DismissIcon } from '../icons/DismissIcon'
-import { StatusIcon } from '../icons/StatusIcon'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { DismissIcon } from '@/components/icons/DismissIcon'
+import { StatusIcon } from '@/components/icons/StatusIcon'
 import { Button } from './Button'
 
 const infoBarVariants = cva(

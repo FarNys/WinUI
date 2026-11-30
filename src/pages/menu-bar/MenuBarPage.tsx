@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MenuBar } from '../../components/winui/blocks/MenuBar'
+import { MenuBar } from '@/components/blocks/MenuBar'
 import { fileCommands, menuBarExample, menuBarSources, recentFiles, secondaryMenus } from './menuBarPageData'
 
 const linkStyle = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'

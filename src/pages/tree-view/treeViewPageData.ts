@@ -1,4 +1,4 @@
-import type { TreeViewNode, TreeViewProps } from '../../components/winui/blocks/TreeView'
+import type { TreeViewNode, TreeViewProps } from '@/components/blocks/TreeView'
 
 export const projectFiles: readonly TreeViewNode[] = [
   {
@@ -44,7 +44,7 @@ export const treeViewSources = [
   { label: 'TreeView guidance', href: 'https://learn.microsoft.com/en-us/windows/apps/design/controls/tree-view' },
 ]
 
-export const treeViewExample = `import { TreeView } from './components/winui/blocks/TreeView'
+export const treeViewExample = `import { TreeView } from '@/components/blocks/TreeView'
 
 const nodes = [
   {

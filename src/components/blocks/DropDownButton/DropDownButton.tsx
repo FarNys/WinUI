@@ -1,6 +1,6 @@
 import { Menu } from '@base-ui/react/menu'
-import { ChevronDownIcon } from '../../../icons/ChevronDownIcon'
-import { Button, type ButtonProps } from '../../Button'
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
+import { Button, type ButtonProps } from '@/components/primitives/Button'
 
 export type DropDownButtonTriggerProps = Omit<ButtonProps, 'icon' | 'endIcon' | 'type'>
 

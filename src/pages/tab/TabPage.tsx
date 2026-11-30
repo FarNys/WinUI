@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { CheckIcon } from '../../components/icons/CheckIcon'
-import { Tab } from '../../components/winui/blocks/Tab'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { Tab } from '@/components/blocks/Tab'
 import {
   tabExample,
   tabLayouts,

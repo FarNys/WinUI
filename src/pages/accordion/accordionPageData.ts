@@ -1,4 +1,4 @@
-import type { AccordionRootProps, AccordionTriggerProps } from '../../components/winui/blocks/Accordion'
+import type { AccordionRootProps, AccordionTriggerProps } from '@/components/blocks/Accordion'
 
 export const accordionSections = [
   { value: 'display', title: 'Display', content: 'Adjust the scale and resolution to make text and apps easier to see.' },
@@ -32,7 +32,7 @@ export const accordionSources = [
   { label: 'Expander guidance', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/expander' },
 ]
 
-export const accordionExample = `import { Accordion } from './components/winui/blocks/Accordion'
+export const accordionExample = `import { Accordion } from '@/components/blocks/Accordion'
 
 <Accordion.Root defaultValue={['display']}>
   <Accordion.Item value="display">

@@ -2,7 +2,7 @@ import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import { createContext, useContext, type ReactNode } from 'react'
-import { DisclosureChevron, DisclosurePanel } from '../disclosure'
+import { DisclosureChevron, DisclosurePanel } from '@/components/blocks/disclosure'
 
 const triggerStyles = cva(
   [

@@ -1,4 +1,4 @@
-import type { ListViewItemProps } from '../../components/winui/blocks/ListView'
+import type { ListViewItemProps } from '@/components/blocks/ListView'
 
 export const listViewItems = [
   { value: 'notes', title: 'Meeting notes', description: 'Planning and decisions', modified: 'Today' },
@@ -46,7 +46,7 @@ export const listViewSources = [
   { label: 'Item containers and templates', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/item-containers-templates' },
 ]
 
-export const listViewExample = `import { ListView } from './components/winui/blocks/ListView'
+export const listViewExample = `import { ListView } from '@/components/blocks/ListView'
 
 <ListView.Root aria-label="Documents" defaultValue="brief">
   <ListView.Item value="notes" description="Planning and decisions" endContent="Today">

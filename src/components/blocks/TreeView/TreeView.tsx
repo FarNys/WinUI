@@ -1,8 +1,8 @@
 import { Collapsible } from '@base-ui/react/collapsible'
 import { cn } from 'cn'
 import { useId, useMemo, useRef, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode } from 'react'
-import { DisclosureChevron, DisclosurePanel } from '../disclosure'
-import { listViewItemStyles, type ListViewItemVariants } from '../ListView/listViewItemStyles'
+import { DisclosureChevron, DisclosurePanel } from '@/components/blocks/disclosure'
+import { listViewItemStyles, type ListViewItemVariants } from '@/components/blocks/ListView/listViewItemStyles'
 
 export interface TreeViewNode {
   /** A unique ID within this tree. */

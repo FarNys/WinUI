@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 import { useImperativeHandle, useRef, type ComponentPropsWithRef } from 'react'
-import { DismissIcon } from '../icons/DismissIcon'
+import { DismissIcon } from '@/components/icons/DismissIcon'
 import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
 
 export type TextBoxProps = Omit<ComponentPropsWithRef<'input'>, 'size' | 'type'> & TextFieldStyleProps & {

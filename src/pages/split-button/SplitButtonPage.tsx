@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { SplitButton, type SplitButtonRootProps } from '../../components/winui/blocks/SplitButton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '../button/ButtonGalleryLayout'
-import { buttonMenuVariants, buttonSizes } from '../button/buttonPageData'
+import { SplitButton, type SplitButtonRootProps } from '@/components/blocks/SplitButton'
+import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { buttonMenuVariants, buttonSizes } from '@/pages/button/buttonPageData'
 import { alternativeExportFormats, defaultExportFormat, splitButtonExample, splitButtonSource } from './splitButtonPageData'
 
 type ExportFormat = typeof defaultExportFormat | typeof alternativeExportFormats[number]

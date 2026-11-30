@@ -1,6 +1,6 @@
-import { CheckIcon } from '../../components/icons/CheckIcon'
-import { Badge } from '../../components/winui/Badge'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '../button/ButtonGalleryLayout'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { Badge } from '@/components/primitives/Badge'
+import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
 import { badgeColors, badgeExample, badgeShapes, badgeSizes, badgeSource, badgeVariants } from './badgePageData'
 
 const contentSamples = [

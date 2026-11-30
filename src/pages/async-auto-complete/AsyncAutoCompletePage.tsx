@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { AsyncAutoComplete, type AutoCompleteItem } from '../../components/winui/blocks/AsyncAutoComplete'
-import { frameworks } from '../auto-complete/autoCompletePageData'
-import { TextFieldGalleryLayout } from '../text-field/TextFieldGalleryLayout'
+import { AsyncAutoComplete, type AutoCompleteItem } from '@/components/blocks/AsyncAutoComplete'
+import { frameworks } from '@/pages/auto-complete/autoCompletePageData'
+import { TextFieldGalleryLayout } from '@/pages/text-field/TextFieldGalleryLayout'
 import { asyncAutoCompleteExample } from './asyncAutoCompletePageData'
 
 const emptyOptions: readonly AutoCompleteItem[] = []

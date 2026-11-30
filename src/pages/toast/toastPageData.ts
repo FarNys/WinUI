@@ -1,4 +1,4 @@
-import type { ToastContent } from '../../components/winui/blocks/Toast'
+import type { ToastContent } from '@/components/blocks/Toast'
 
 export const toastFigmaSource = 'https://www.figma.com/design/j9MRZPx5ppiiiBPrSvv8LO/Microsoft-Fluent-2-Web--Community-?node-id=8934-22'
 export const toastSource = 'https://fluent2.microsoft.design/components/web/react/core/toast/usage/'
@@ -15,7 +15,7 @@ export const toastAppearances = [
   { label: 'Inverted', appearance: 'inverted' },
 ] as const satisfies readonly (Pick<ToastContent, 'appearance'> & { label: string })[]
 
-export const toastExample = `import { Toast } from './components/winui/blocks/Toast'
+export const toastExample = `import { Toast } from '@/components/blocks/Toast'
 
 function SaveButton() {
   const { show } = Toast.useManager()

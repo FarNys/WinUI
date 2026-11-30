@@ -3,12 +3,12 @@ import { Toast as BaseToast } from '@base-ui/react/toast'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import type { ReactNode } from 'react'
-import { DismissIcon } from '../../../icons/DismissIcon'
-import { MoreHorizontalIcon } from '../../../icons/MoreHorizontalIcon'
-import { Button } from '../../Button'
-import { NotificationViewport } from '../../NotificationViewport'
-import { ProgressBar } from '../../ProgressBar'
-import { MenuBarContent } from '../MenuBar/MenuBarContent'
+import { DismissIcon } from '@/components/icons/DismissIcon'
+import { MoreHorizontalIcon } from '@/components/icons/MoreHorizontalIcon'
+import { Button } from '@/components/primitives/Button'
+import { NotificationViewport } from '@/components/primitives/NotificationViewport'
+import { ProgressBar } from '@/components/primitives/ProgressBar'
+import { MenuBarContent } from '@/components/blocks/MenuBar/MenuBarContent'
 
 const cardStyles = cva(
   'overflow-hidden rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault text-TextFillColorPrimary shadow-xl forced-colors:border-SystemColorWindowTextColor',

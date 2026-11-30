@@ -1,4 +1,4 @@
-import type { ButtonProps } from '../../components/winui/Button'
+import type { ButtonProps } from '@/components/primitives/Button'
 
 export const buttonVariants = [
   { value: 'standard', label: 'Standard', description: 'Use for actions such as Cancel or Open.' },
@@ -55,8 +55,8 @@ export const buttonSources = [
   { label: 'Figma UI kit', href: 'https://www.figma.com/design/L4IYV5LANKg3xjBby239O5/Windows-UI-kit--Community-?node-id=72491-280391' },
 ]
 
-export const buttonExample = `import { CheckIcon } from './components/icons/CheckIcon'
-import { Button } from './components/winui/Button'
+export const buttonExample = `import { CheckIcon } from '@/components/icons/CheckIcon'
+import { Button } from '@/components/primitives/Button'
 
 <Button variant="accent" size="medium" type="submit" startIcon={<CheckIcon />}>
   Save changes

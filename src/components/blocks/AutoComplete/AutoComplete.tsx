@@ -2,10 +2,10 @@ import { Combobox } from '@base-ui/react/combobox'
 import { cn } from 'cn'
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 import { createContext, useContext, useEffect, useImperativeHandle, useRef, useState, type ComponentPropsWithRef, type RefObject } from 'react'
-import { DismissIcon } from '../../../icons/DismissIcon'
-import { ProgressRing } from '../../ProgressRing'
-import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from '../../textFieldStyles'
-import { useInputFormReset } from '../../useInputFormReset'
+import { DismissIcon } from '@/components/icons/DismissIcon'
+import { ProgressRing } from '@/components/primitives/ProgressRing'
+import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from '@/components/primitives/textFieldStyles'
+import { useInputFormReset } from '@/components/primitives/useInputFormReset'
 
 export type AutoCompleteItem = { value: string; label: string }
 

@@ -1,4 +1,4 @@
-import { TreeView } from '../../components/winui/blocks/TreeView'
+import { TreeView } from '@/components/blocks/TreeView'
 import { projectFiles, sizeNodes, treeViewExample, treeViewSizes, treeViewSources } from './treeViewPageData'
 
 const surface = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'

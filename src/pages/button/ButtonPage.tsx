@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { CheckIcon } from '../../components/icons/CheckIcon'
-import { Button } from '../../components/winui/Button'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { Button } from '@/components/primitives/Button'
 import { buttonExample, buttonIconPlacements, buttonSizes, buttonSources, buttonStates, buttonVariants } from './buttonPageData'
 
 const linkStyle = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'

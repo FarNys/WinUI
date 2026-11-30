@@ -1,36 +1,36 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router'
-import { ListViewLink } from './components/winui/blocks/ListView/ListViewLink'
-import { ButtonPage } from './pages/button/ButtonPage'
-import { PasswordBoxPage } from './pages/password-box/PasswordBoxPage'
-import { TextBoxPage } from './pages/text-box/TextBoxPage'
-import { TextareaBoxPage } from './pages/textarea-box/TextareaBoxPage'
+import { ListViewLink } from '@/components/blocks/ListView/ListViewLink'
+import { ButtonPage } from '@/pages/button/ButtonPage'
+import { PasswordBoxPage } from '@/pages/password-box/PasswordBoxPage'
+import { TextBoxPage } from '@/pages/text-box/TextBoxPage'
+import { TextareaBoxPage } from '@/pages/textarea-box/TextareaBoxPage'
 
-const AutoCompletePage = lazy(() => import('./pages/auto-complete/AutoCompletePage').then(({ AutoCompletePage }) => ({ default: AutoCompletePage })))
-const AsyncAutoCompletePage = lazy(() => import('./pages/async-auto-complete/AsyncAutoCompletePage').then(({ AsyncAutoCompletePage }) => ({ default: AsyncAutoCompletePage })))
-const ListViewPage = lazy(() => import('./pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
-const HyperlinkButtonPage = lazy(() => import('./pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
-const SplitButtonPage = lazy(() => import('./pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
-const DropDownButtonPage = lazy(() => import('./pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
-const AppBarButtonPage = lazy(() => import('./pages/app-bar-button/AppBarButtonPage').then(({ AppBarButtonPage }) => ({ default: AppBarButtonPage })))
-const MenuBarPage = lazy(() => import('./pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
-const TabPage = lazy(() => import('./pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
-const TreeViewPage = lazy(() => import('./pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
-const AccordionPage = lazy(() => import('./pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
-const ScrollViewPage = lazy(() => import('./pages/scroll-view/ScrollViewPage').then(({ ScrollViewPage }) => ({ default: ScrollViewPage })))
-const TypographyPage = lazy(() => import('./pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
-const CheckboxPage = lazy(() => import('./pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
-const RadioButtonPage = lazy(() => import('./pages/radio-button/RadioButtonPage').then(({ RadioButtonPage }) => ({ default: RadioButtonPage })))
-const SelectPage = lazy(() => import('./pages/select/SelectPage').then(({ SelectPage }) => ({ default: SelectPage })))
-const SliderPage = lazy(() => import('./pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
-const ToggleSwitchPage = lazy(() => import('./pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
-const InfoBarPage = lazy(() => import('./pages/info-bar/InfoBarPage').then(({ InfoBarPage }) => ({ default: InfoBarPage })))
-const AppNotificationPage = lazy(() => import('./pages/app-notification/AppNotificationPage').then(({ AppNotificationPage }) => ({ default: AppNotificationPage })))
-const ToastPage = lazy(() => import('./pages/toast/ToastPage').then(({ ToastPage }) => ({ default: ToastPage })))
-const InfoBadgePage = lazy(() => import('./pages/info-badge/InfoBadgePage').then(({ InfoBadgePage }) => ({ default: InfoBadgePage })))
-const BadgePage = lazy(() => import('./pages/badge/BadgePage').then(({ BadgePage }) => ({ default: BadgePage })))
-const ProgressBarPage = lazy(() => import('./pages/progress-bar/ProgressBarPage').then(({ ProgressBarPage }) => ({ default: ProgressBarPage })))
-const ProgressRingPage = lazy(() => import('./pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
+const AutoCompletePage = lazy(() => import('@/pages/auto-complete/AutoCompletePage').then(({ AutoCompletePage }) => ({ default: AutoCompletePage })))
+const AsyncAutoCompletePage = lazy(() => import('@/pages/async-auto-complete/AsyncAutoCompletePage').then(({ AsyncAutoCompletePage }) => ({ default: AsyncAutoCompletePage })))
+const ListViewPage = lazy(() => import('@/pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
+const HyperlinkButtonPage = lazy(() => import('@/pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
+const SplitButtonPage = lazy(() => import('@/pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
+const DropDownButtonPage = lazy(() => import('@/pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
+const AppBarButtonPage = lazy(() => import('@/pages/app-bar-button/AppBarButtonPage').then(({ AppBarButtonPage }) => ({ default: AppBarButtonPage })))
+const MenuBarPage = lazy(() => import('@/pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
+const TabPage = lazy(() => import('@/pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
+const TreeViewPage = lazy(() => import('@/pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
+const AccordionPage = lazy(() => import('@/pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
+const ScrollViewPage = lazy(() => import('@/pages/scroll-view/ScrollViewPage').then(({ ScrollViewPage }) => ({ default: ScrollViewPage })))
+const TypographyPage = lazy(() => import('@/pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
+const CheckboxPage = lazy(() => import('@/pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
+const RadioButtonPage = lazy(() => import('@/pages/radio-button/RadioButtonPage').then(({ RadioButtonPage }) => ({ default: RadioButtonPage })))
+const SelectPage = lazy(() => import('@/pages/select/SelectPage').then(({ SelectPage }) => ({ default: SelectPage })))
+const SliderPage = lazy(() => import('@/pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
+const ToggleSwitchPage = lazy(() => import('@/pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
+const InfoBarPage = lazy(() => import('@/pages/info-bar/InfoBarPage').then(({ InfoBarPage }) => ({ default: InfoBarPage })))
+const AppNotificationPage = lazy(() => import('@/pages/app-notification/AppNotificationPage').then(({ AppNotificationPage }) => ({ default: AppNotificationPage })))
+const ToastPage = lazy(() => import('@/pages/toast/ToastPage').then(({ ToastPage }) => ({ default: ToastPage })))
+const InfoBadgePage = lazy(() => import('@/pages/info-badge/InfoBadgePage').then(({ InfoBadgePage }) => ({ default: InfoBadgePage })))
+const BadgePage = lazy(() => import('@/pages/badge/BadgePage').then(({ BadgePage }) => ({ default: BadgePage })))
+const ProgressBarPage = lazy(() => import('@/pages/progress-bar/ProgressBarPage').then(({ ProgressBarPage }) => ({ default: ProgressBarPage })))
+const ProgressRingPage = lazy(() => import('@/pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
 
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType }[] }[] = [
   {

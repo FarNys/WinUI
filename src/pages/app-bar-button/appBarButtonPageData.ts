@@ -1,4 +1,4 @@
-import type { AppBarButtonProps } from '../../components/winui/AppBarButton'
+import type { AppBarButtonProps } from '@/components/primitives/AppBarButton'
 
 export const appBarButtonPositions = [
   { label: 'Below the icon', value: 'bottom' },
@@ -8,8 +8,8 @@ export const appBarButtonPositions = [
 
 export const appBarButtonSource = 'https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/AppBarButton/AppBarButtonPage.xaml'
 
-export const appBarButtonExample = `import { CheckIcon } from './components/icons/CheckIcon'
-import { AppBarButton } from './components/winui/AppBarButton'
+export const appBarButtonExample = `import { CheckIcon } from '@/components/icons/CheckIcon'
+import { AppBarButton } from '@/components/primitives/AppBarButton'
 
 <AppBarButton icon={<CheckIcon />} label="Confirm" onClick={confirm} />
 <AppBarButton icon={<CheckIcon />} label="Confirm" labelPosition="end" onClick={confirm} />

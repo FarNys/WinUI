@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { motion, useReducedMotion, type MotionStyle } from 'motion/react'
 import type { ComponentPropsWithRef } from 'react'
-import { ChevronDownIcon } from '../../icons/ChevronDownIcon'
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
 
 export function DisclosureChevron({ open, closedAngle = 0, openAngle = 180 }: {
   open: boolean

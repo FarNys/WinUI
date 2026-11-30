@@ -1,4 +1,4 @@
-import type { TabItemProps, TabRootProps } from '../../components/winui/blocks/Tab'
+import type { TabItemProps, TabRootProps } from '@/components/blocks/Tab'
 
 export const tabLayouts = [
   { orientation: 'horizontal', title: 'Horizontal', description: 'Use Left and Right to select a view.' },
@@ -49,7 +49,7 @@ export const tabSources = [
   { label: 'NavigationView guidance', href: 'https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview' },
 ]
 
-export const tabExample = `import { Tab } from './components/winui/blocks/Tab'
+export const tabExample = `import { Tab } from '@/components/blocks/Tab'
 
 <Tab.Root defaultValue="recent" orientation="vertical" animatePanels>
   <Tab.List aria-label="File views">

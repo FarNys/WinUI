@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { DropDownButton, type DropDownButtonTriggerProps } from '../../components/winui/blocks/DropDownButton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '../button/ButtonGalleryLayout'
-import { buttonMenuVariants, buttonSizes } from '../button/buttonPageData'
+import { DropDownButton, type DropDownButtonTriggerProps } from '@/components/blocks/DropDownButton'
+import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { buttonMenuVariants, buttonSizes } from '@/pages/button/buttonPageData'
 import { dropDownButtonActions, dropDownButtonExample, dropDownButtonSource } from './dropDownButtonPageData'
 
 type Action = typeof dropDownButtonActions[number]

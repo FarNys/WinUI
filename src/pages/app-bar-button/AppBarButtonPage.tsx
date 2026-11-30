@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { CheckIcon } from '../../components/icons/CheckIcon'
-import { AppBarButton } from '../../components/winui/AppBarButton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '../button/ButtonGalleryLayout'
-import { buttonStates } from '../button/buttonPageData'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { AppBarButton } from '@/components/primitives/AppBarButton'
+import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { buttonStates } from '@/pages/button/buttonPageData'
 import { appBarButtonExample, appBarButtonPositions, appBarButtonSource } from './appBarButtonPageData'
 
 export function AppBarButtonPage() {

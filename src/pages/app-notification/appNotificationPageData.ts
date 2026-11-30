@@ -1,4 +1,4 @@
-import type { AppNotificationOptions } from '../../components/winui/blocks/AppNotification'
+import type { AppNotificationOptions } from '@/components/blocks/AppNotification'
 import galleryLogo from './assets/gallery-logo.png'
 import harbor from './assets/harbor.jpg'
 import personPicture from './assets/person-picture.png'
@@ -52,7 +52,7 @@ export const satisfactionOptions = [
   { value: '5', label: 'Excellent' },
 ]
 
-export const appNotificationExample = `import { AppNotification } from './components/winui/blocks/AppNotification'
+export const appNotificationExample = `import { AppNotification } from '@/components/blocks/AppNotification'
 
 function ShowNotification() {
   const { show } = AppNotification.useManager()

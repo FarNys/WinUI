@@ -1,11 +1,11 @@
-import type { InputComparisonVariant } from '../input-control/InputControlComparisons'
+import type { InputComparisonVariant } from '@/pages/input-control/InputControlComparisons'
 
 export const radioButtonExample = {
   name: 'RadioButton',
   description: 'Select one option from a group of related choices.',
   sampleTitle: 'Choose an appearance',
   source: 'https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/RadioButton/RadioButtonPage.xaml',
-  example: `import { RadioButton } from './components/winui/RadioButton'
+  example: `import { RadioButton } from '@/components/primitives/RadioButton'
 
 <fieldset>
   <legend>Appearance</legend>

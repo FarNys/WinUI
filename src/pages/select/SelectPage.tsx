@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Select, type SelectRootProps, type SelectTriggerProps } from '../../components/winui/blocks/Select'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '../button/ButtonGalleryLayout'
-import { buttonSizes, buttonStates } from '../button/buttonPageData'
+import { Select, type SelectRootProps, type SelectTriggerProps } from '@/components/blocks/Select'
+import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { buttonSizes, buttonStates } from '@/pages/button/buttonPageData'
 import { selectExample, selectOptions, selectSource } from './selectPageData'
 
 function ThemeSelect({ label, preview, ...props }: SelectRootProps<string> & {

@@ -1,4 +1,4 @@
-import { Accordion } from '../../components/winui/blocks/Accordion'
+import { Accordion } from '@/components/blocks/Accordion'
 import { accordionExample, accordionSections, accordionSizes, accordionSources, accordionStates } from './accordionPageData'
 
 const surface = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'

@@ -1,10 +1,10 @@
 import { Menu } from '@base-ui/react/menu'
 import { cn } from 'cn'
 import { createContext, useContext, type ReactNode } from 'react'
-import { ChevronDownIcon } from '../../../icons/ChevronDownIcon'
-import { Button, type ButtonAccessibleName, type ButtonProps } from '../../Button'
-import { ButtonMenuRoot } from '../ButtonMenuRoot'
-import { MenuBarContent, type MenuBarContentProps } from '../MenuBar/MenuBarContent'
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
+import { Button, type ButtonAccessibleName, type ButtonProps } from '@/components/primitives/Button'
+import { ButtonMenuRoot } from '@/components/blocks/ButtonMenuRoot'
+import { MenuBarContent, type MenuBarContentProps } from '@/components/blocks/MenuBar/MenuBarContent'
 
 type SplitButtonAppearance = Pick<ButtonProps, 'size' | 'variant' | 'disabled'>
 

@@ -3,9 +3,9 @@ import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from 'react'
-import { ChevronDownIcon } from '../../../icons/ChevronDownIcon'
-import { Button, type ButtonProps } from '../../Button'
-import { inputControlSizes } from '../../inputControlStyles'
+import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
+import { Button, type ButtonProps } from '@/components/primitives/Button'
+import { inputControlSizes } from '@/components/primitives/inputControlStyles'
 
 type SelectSize = keyof typeof inputControlSizes
 

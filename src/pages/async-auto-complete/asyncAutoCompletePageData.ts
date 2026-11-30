@@ -3,7 +3,7 @@ export const asyncAutoCompleteExample = {
   description: 'Load suggestions from an external search. Try “re” to find react or “zz” to see the empty state.',
   sampleTitle: 'Search frameworks',
   source: 'https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/AutoSuggestBox/AutoSuggestBoxPage.xaml',
-  example: `import { AsyncAutoComplete } from './components/winui/blocks/AsyncAutoComplete'
+  example: `import { AsyncAutoComplete } from '@/components/blocks/AsyncAutoComplete'
 
 <AsyncAutoComplete.Root
   options={options}

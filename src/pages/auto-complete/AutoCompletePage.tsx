@@ -1,5 +1,5 @@
-import { AutoComplete } from '../../components/winui/blocks/AutoComplete'
-import { TextFieldComparisons, TextFieldGalleryLayout } from '../text-field/TextFieldGalleryLayout'
+import { AutoComplete } from '@/components/blocks/AutoComplete'
+import { TextFieldComparisons, TextFieldGalleryLayout } from '@/pages/text-field/TextFieldGalleryLayout'
 import { autoCompleteExample, frameworks } from './autoCompletePageData'
 
 export function AutoCompletePage() {
