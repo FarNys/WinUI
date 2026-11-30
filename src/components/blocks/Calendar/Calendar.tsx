@@ -7,16 +7,50 @@ import {
   type CalendarView, type Weekday,
 } from './calendarDates'
 
-const calendarStyles = 'w-full max-w-94 rounded-lg border border-SurfaceStrokeColorFlyout bg-SolidBackgroundFillColorQuinary text-TextFillColorPrimary shadow-sm forced-colors:border-SystemColorWindowTextColor'
+const calendarStyles = cva(
+  'w-full rounded-lg border border-SurfaceStrokeColorFlyout bg-SolidBackgroundFillColorQuinary text-TextFillColorPrimary shadow-sm forced-colors:border-SystemColorWindowTextColor',
+  { variants: { compact: { true: 'max-w-72', false: 'max-w-94' } } },
+)
+
+const calendarLayouts = {
+  standard: {
+    header: 'gap-1 px-2 py-2',
+    headerButton: 'h-11',
+    title: 'min-h-11 px-3 typography-body-large-strong',
+    arrowWidth: 'w-10 sm:w-12',
+    viewport: 'h-94',
+    weekdays: 'h-14 typography-body-strong',
+    dayRow: 'h-13',
+    periodRow: 'h-23',
+    cell: 'p-0.5',
+    groupLabel: 'typography-caption',
+    monthLabel: '-translate-y-6',
+    today: 'bottom-1 size-1',
+  },
+  compact: {
+    header: 'gap-0.5 px-1 py-1',
+    headerButton: 'h-control-medium',
+    title: 'min-h-control-medium px-2 typography-body-strong',
+    arrowWidth: 'w-8',
+    viewport: 'h-63',
+    weekdays: 'h-8 text-xs/4 font-semibold',
+    dayRow: 'h-9',
+    periodRow: 'h-15',
+    cell: 'p-px',
+    groupLabel: 'text-[10px]/3',
+    monthLabel: '-translate-y-5',
+    today: 'bottom-0.5 size-0.75',
+  },
+}
 
 const focusStyles = 'focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter forced-colors:focus-visible:outline-SystemColorWindowTextColor'
 const interactionStyles = 'enabled:not-aria-disabled:hover:bg-SubtleFillColorSecondary enabled:not-aria-disabled:active:bg-SubtleFillColorTertiary disabled:text-TextFillColorDisabled aria-disabled:text-TextFillColorDisabled forced-colors:disabled:text-SystemColorGrayTextColor forced-colors:aria-disabled:text-SystemColorGrayTextColor'
-const headerButtonStyles = cn('relative h-11 min-w-0 rounded-sm', focusStyles, interactionStyles)
+const headerButtonStyles = cn('relative min-w-0 rounded-sm', focusStyles, interactionStyles)
 const cellStyles = cva(
-  ['relative grid h-full w-full min-w-0 place-items-center border',
-    'text-sm/5 sm:text-lg/6', focusStyles, interactionStyles],
+  ['relative grid h-full w-full min-w-0 place-items-center border', focusStyles, interactionStyles],
   {
     variants: {
+      compact: { true: 'typography-body', false: 'text-sm/5 sm:text-lg/6' },
       view: {
         days: 'rounded-full',
         months: 'rounded-md',
@@ -44,6 +78,8 @@ export type CalendarProps = Omit<ComponentPropsWithRef<'div'>, 'children' | 'def
   /** Makes an individual day unavailable while keeping it visible in the grid. */
   isDateDisabled?: (date: Date) => boolean
   disabled?: boolean
+  /** Uses a smaller panel and tighter spacing in all calendar views. */
+  compact?: boolean
   /** Language for labels and accessible names. Dates use the Gregorian calendar. */
   locale?: string
   weekStartsOn?: Weekday
@@ -112,9 +148,10 @@ function CalendarGrid({ labelledBy, disabled, change, children }: {
 
 export function Calendar({
   value, defaultValue, onValueChange, defaultMonth, defaultView = 'days',
-  minDate, maxDate, isDateDisabled, disabled = false, locale = 'en-US', weekStartsOn = 0,
+  minDate, maxDate, isDateDisabled, disabled = false, compact = false, locale = 'en-US', weekStartsOn = 0,
   className, role, 'aria-label': label, 'aria-labelledby': labelledBy, ...props
 }: CalendarProps) {
+  const layout = compact ? calendarLayouts.compact : calendarLayouts.standard
   const headingId = useId()
   const gridViewport = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
@@ -228,7 +265,7 @@ export function Calendar({
     const accessibleName = isDay ? fullDate(date) : view === 'months' ? longMonth(date) : label
 
     return (
-      <div key={key} role="gridcell" aria-selected={isDay ? isSelected : undefined} className="min-w-0 p-0.5">
+      <div key={key} role="gridcell" aria-selected={isDay ? isSelected : undefined} className={cn('min-w-0', layout.cell)}>
         <button
           type="button"
           data-calendar-cell={key}
@@ -237,17 +274,20 @@ export function Calendar({
           aria-disabled={unavailable || undefined}
           disabled={disabled}
           tabIndex={key === activeCell && !disabled ? 0 : -1}
-          className={cellStyles({ view, selected: isSelected, outside })}
+          className={cellStyles({ compact, view, selected: isSelected, outside })}
           onKeyDown={(event) => handleCellKeyDown(event, date, row)}
           onClick={() => { if (!unavailable) selectCell(date) }}
         >
           {groupLabel && (
-            <span className={cn('absolute inset-x-0 truncate px-0.5 text-center typography-caption', isDay ? 'top-0' : 'top-1/2 -translate-y-6')} aria-hidden="true">
+            <span
+              className={cn('absolute inset-x-0 truncate px-0.5 text-center', layout.groupLabel, isDay ? 'top-0' : ['top-1/2', layout.monthLabel])}
+              aria-hidden="true"
+            >
               {groupLabel}
             </span>
           )}
           <span>{label}</span>
-          {isToday && <span className="absolute bottom-1 size-1 rounded-full bg-AccentFillColorDefault forced-colors:bg-SystemColorHighlightColor forced-colors:[forced-color-adjust:none]" />}
+          {isToday && <span className={cn('absolute rounded-full bg-AccentFillColorDefault forced-colors:bg-SystemColorHighlightColor forced-colors:[forced-color-adjust:none]', layout.today)} />}
         </button>
       </div>
     )
@@ -259,15 +299,15 @@ export function Calendar({
       role={role ?? (label || labelledBy ? 'group' : undefined)}
       aria-label={label}
       aria-labelledby={labelledBy}
-      className={cn(calendarStyles, className)}
+      className={cn(calendarStyles({ compact }), className)}
     >
-      <div className="flex items-center gap-1 border-b border-DividerStrokeColorDefault px-2 py-2">
+      <div className={cn('flex items-center border-b border-DividerStrokeColorDefault', layout.header)}>
         {view === 'years' ? (
-          <span id={headingId} className="flex min-h-11 flex-1 items-center px-3 text-TextFillColorSecondary typography-body-large-strong">{heading}</span>
+          <span id={headingId} className={cn('flex flex-1 items-center text-TextFillColorSecondary', layout.title)}>{heading}</span>
         ) : (
           <button
             type="button"
-            className={cn(headerButtonStyles, 'flex-1 truncate px-3 text-start typography-body-large-strong')}
+            className={cn(headerButtonStyles, 'flex-1 truncate text-start', layout.headerButton, layout.title)}
             aria-label={`Choose a ${view === 'days' ? 'month' : 'year'}, ${heading}`}
             disabled={disabled}
             onClick={() => focusDate(activeDate, view === 'days' ? 'months' : 'years')}
@@ -282,7 +322,7 @@ export function Calendar({
           <button
             key={step}
             type="button"
-            className={cn(headerButtonStyles, 'grid w-10 shrink-0 place-items-center text-TextFillColorSecondary sm:w-12')}
+            className={cn(headerButtonStyles, 'grid shrink-0 place-items-center text-TextFillColorSecondary', layout.headerButton, layout.arrowWidth)}
             aria-label={`${label} ${periodNames[view]}`}
             aria-disabled={!available || undefined}
             tabIndex={available ? undefined : -1}
@@ -294,11 +334,11 @@ export function Calendar({
         ))}
       </div>
       <span className="sr-only" role="status">{heading}</span>
-      <div ref={gridViewport} className="relative isolate h-94 overflow-clip">
+      <div ref={gridViewport} className={cn('relative isolate overflow-clip', layout.viewport)}>
         <AnimatePresence initial={false} custom={change}>
           <CalendarGrid key={`${view}-${start.getTime()}`} labelledBy={headingId} disabled={disabled} change={change}>
             {view === 'days' && (
-              <div role="row" className="grid h-14 grid-cols-7 items-center text-center typography-body-strong">
+              <div role="row" className={cn('grid grid-cols-7 items-center text-center', layout.weekdays)}>
                 {Array.from({ length: 7 }, (_, index) => {
                   const date = moveCell('days', weekdayReference, weekStartsOn + index)
                   const label = formatWeekday(date)
@@ -311,7 +351,7 @@ export function Calendar({
               </div>
             )}
             {rows.map((row, index) => (
-              <div key={index} role="row" className={view === 'days' ? 'grid h-13 grid-cols-7' : 'grid h-23 grid-cols-4'}>
+              <div key={index} role="row" className={cn('grid', view === 'days' ? ['grid-cols-7', layout.dayRow] : ['grid-cols-4', layout.periodRow])}>
                 {row.map((date, column) => renderCell(date, index, column))}
               </div>
             ))}

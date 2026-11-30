@@ -20,6 +20,7 @@ function AppointmentCalendar() {
 
   return (
     <Calendar
+      compact
       value={date}
       onValueChange={setDate}
       minDate={new Date(2026, 11, 1)}

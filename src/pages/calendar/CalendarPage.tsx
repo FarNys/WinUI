@@ -23,6 +23,13 @@ export function CalendarPage() {
         </div>
       </section>
 
+      <section aria-labelledby="calendar-compact-title">
+        <h2 id="calendar-compact-title" className="mb-3 typography-subtitle">Compact calendar</h2>
+        <div className={panel}>
+          <Calendar compact defaultValue={initialDate} />
+        </div>
+      </section>
+
       <section aria-labelledby="calendar-bounds-title">
         <h2 id="calendar-bounds-title" className="mb-3 typography-subtitle">Limit available dates</h2>
         <div className={panel}>
