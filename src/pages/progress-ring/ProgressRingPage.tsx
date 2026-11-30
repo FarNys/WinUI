@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@/components/primitives/Button";
+import { LoadingButton } from "@/components/primitives/LoadingButton";
 import { ProgressRing } from "@/components/primitives/ProgressRing";
 import { Slider } from "@/components/primitives/Slider";
 import { ToggleSwitch } from "@/components/primitives/ToggleSwitch";
@@ -66,16 +66,7 @@ export function ProgressRingPage() {
       <section>
         <h2 className="mb-4 typography-subtitle">Loading button</h2>
         <div className="rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault p-4">
-          <div className="relative inline-flex items-center">
-            <Button size="xsmall" className="ps-8" aria-busy="true" disabled>
-              Saving…
-            </Button>
-            <ProgressRing
-              size="xxsmall"
-              className="pointer-events-none absolute start-1"
-              aria-hidden="true"
-            />
-          </div>
+          <LoadingButton size="xsmall" isLoading progress={60}>Saving…</LoadingButton>
         </div>
       </section>
     </ButtonGalleryLayout>

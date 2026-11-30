@@ -21,6 +21,7 @@ export type ProgressRingSize = NonNullable<VariantProps<typeof ringStyles>['size
 export type ProgressRingProps = ProgressValueProps & {
   size?: ProgressRingSize
   active?: boolean
+  render?: Progress.Root.Props['render']
 }
 
 export function ProgressRing({

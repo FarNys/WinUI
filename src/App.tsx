@@ -4,6 +4,7 @@ import { ListViewLink } from '@/components/blocks/ListView/ListViewLink'
 import { ScrollView } from '@/components/primitives/ScrollView'
 
 const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
+const LoadingButtonPage = lazy(() => import('@/pages/loading-button/LoadingButtonPage').then(({ LoadingButtonPage }) => ({ default: LoadingButtonPage })))
 const PasswordBoxPage = lazy(() => import('@/pages/password-box/PasswordBoxPage').then(({ PasswordBoxPage }) => ({ default: PasswordBoxPage })))
 const TextBoxPage = lazy(() => import('@/pages/text-box/TextBoxPage').then(({ TextBoxPage }) => ({ default: TextBoxPage })))
 const TextareaBoxPage = lazy(() => import('@/pages/textarea-box/TextareaBoxPage').then(({ TextareaBoxPage }) => ({ default: TextareaBoxPage })))
@@ -18,6 +19,7 @@ const MenuBarPage = lazy(() => import('@/pages/menu-bar/MenuBarPage').then(({ Me
 const TabPage = lazy(() => import('@/pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
 const TreeViewPage = lazy(() => import('@/pages/tree-view/TreeViewPage').then(({ TreeViewPage }) => ({ default: TreeViewPage })))
 const AccordionPage = lazy(() => import('@/pages/accordion/AccordionPage').then(({ AccordionPage }) => ({ default: AccordionPage })))
+const CardPage = lazy(() => import('@/pages/card/CardPage').then(({ CardPage }) => ({ default: CardPage })))
 const ScrollViewPage = lazy(() => import('@/pages/scroll-view/ScrollViewPage').then(({ ScrollViewPage }) => ({ default: ScrollViewPage })))
 const TypographyPage = lazy(() => import('@/pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 const CheckboxPage = lazy(() => import('@/pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
@@ -42,6 +44,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Basic input',
     items: [
       { path: '/components/button', label: 'Button', Page: ButtonPage },
+      { path: '/components/loading-button', label: 'LoadingButton', Page: LoadingButtonPage },
       { path: '/components/hyperlink-button', label: 'HyperlinkButton', Page: HyperlinkButtonPage },
       { path: '/components/split-button', label: 'SplitButton', Page: SplitButtonPage },
       { path: '/components/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
@@ -102,6 +105,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Layout',
     items: [
       { path: '/components/accordion', label: 'Accordion', Page: AccordionPage },
+      { path: '/components/card', label: 'Card', Page: CardPage },
       { path: '/components/scroll-view', label: 'ScrollView', Page: ScrollViewPage },
     ],
   },

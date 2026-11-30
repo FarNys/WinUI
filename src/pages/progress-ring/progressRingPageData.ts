@@ -11,13 +11,10 @@ export const progressRingSizes = [
 export const progressRingSource =
   "https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/ProgressRing/ProgressRingPage.xaml";
 
-export const progressRingExample = `import { Button } from '@/components/primitives/Button'
+export const progressRingExample = `import { LoadingButton } from '@/components/primitives/LoadingButton'
 import { ProgressRing } from '@/components/primitives/ProgressRing'
 
 <ProgressRing aria-label="Signing in" active={isSigningIn} />
 <ProgressRing aria-label="Restoring files" value={3} max={8} size="large" />
 
-<div className="relative inline-flex items-center">
-  <Button size="xsmall" className="ps-8" aria-busy="true" disabled>Saving…</Button>
-  <ProgressRing size="xxsmall" className="pointer-events-none absolute start-1" aria-hidden="true" />
-</div>`;
+<LoadingButton size="xsmall" isLoading progress={60}>Saving…</LoadingButton>`;
