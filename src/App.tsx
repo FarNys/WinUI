@@ -31,6 +31,8 @@ const SliderPage = lazy(() => import('@/pages/slider/SliderPage').then(({ Slider
 const ToggleSwitchPage = lazy(() => import('@/pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
 const DialogPage = lazy(() => import('@/pages/dialog/DialogPage').then(({ DialogPage }) => ({ default: DialogPage })))
 const AlertDialogPage = lazy(() => import('@/pages/alert-dialog/AlertDialogPage').then(({ AlertDialogPage }) => ({ default: AlertDialogPage })))
+const PopoverPage = lazy(() => import('@/pages/popover/PopoverPage').then(({ PopoverPage }) => ({ default: PopoverPage })))
+const TooltipPage = lazy(() => import('@/pages/tooltip/TooltipPage').then(({ TooltipPage }) => ({ default: TooltipPage })))
 const InfoBarPage = lazy(() => import('@/pages/info-bar/InfoBarPage').then(({ InfoBarPage }) => ({ default: InfoBarPage })))
 const AppNotificationPage = lazy(() => import('@/pages/app-notification/AppNotificationPage').then(({ AppNotificationPage }) => ({ default: AppNotificationPage })))
 const ToastPage = lazy(() => import('@/pages/toast/ToastPage').then(({ ToastPage }) => ({ default: ToastPage })))
@@ -83,10 +85,12 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
   },
   { title: 'Navigation', items: [{ path: '/components/tab', label: 'Tab', Page: TabPage }] },
   {
-    title: 'Dialogs',
+    title: 'Dialogs & overlays',
     items: [
       { path: '/components/dialog', label: 'Dialog', Page: DialogPage },
       { path: '/components/alert-dialog', label: 'AlertDialog', Page: AlertDialogPage },
+      { path: '/components/popover', label: 'Popover', Page: PopoverPage },
+      { path: '/components/tooltip', label: 'Tooltip', Page: TooltipPage },
     ],
   },
   {
