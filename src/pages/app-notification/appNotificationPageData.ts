@@ -54,6 +54,7 @@ export const satisfactionOptions = [
 
 export const appNotificationExample = `import { AppNotification } from '@/components/blocks/AppNotification'
 
+// Render this component inside WinUIProvider.
 function ShowNotification() {
   const { show } = AppNotification.useManager()
 
@@ -69,7 +70,4 @@ function ShowNotification() {
   )
 }
 
-<AppNotification.Provider>
-  <ShowNotification />
-  <AppNotification.Viewport />
-</AppNotification.Provider>`
+<ShowNotification />`

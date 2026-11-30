@@ -110,10 +110,6 @@ function AppNotificationCard({
   )
 }
 
-export function AppNotificationProvider({ timeout = 7000, ...props }: Pick<BaseToast.Provider.Props, 'children' | 'timeout'>) {
-  return <BaseToast.Provider {...props} timeout={timeout} limit={1} />
-}
-
 export function AppNotificationViewport({ label = 'App notifications' }: { label?: string }) {
   const { toasts, close } = BaseToast.useToastManager<AppNotificationData>()
 

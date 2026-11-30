@@ -67,6 +67,7 @@ export function NotificationViewport<Data extends object>({
     <BaseToast.Portal>
       <BaseToast.Viewport
         ref={viewportRef}
+        data-slot="notification-viewport"
         className={cn(viewportStyles({ placement }), className)}
         aria-label={label}
         style={{ position: 'fixed' }}

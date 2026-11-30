@@ -12,12 +12,16 @@ import {
   toastSource,
 } from "./toastPageData";
 
-function ToastExamples() {
-  const { show } = Toast.useManager();
+export function ToastPage() {
+  const { show, dismiss } = Toast.useManager();
   const [fileRemoved, setFileRemoved] = useState(false);
   const progressTimer = useRef<number | undefined>(undefined);
 
-  useEffect(() => () => window.clearInterval(progressTimer.current), []);
+  useEffect(() => () => {
+    window.clearInterval(progressTimer.current);
+    dismiss("remove-file");
+    dismiss("download");
+  }, [dismiss]);
 
   function removeFile() {
     setFileRemoved(true);
@@ -159,14 +163,5 @@ function ToastExamples() {
         Fluent 2 Web Figma reference
       </HyperlinkButton>
     </ButtonGalleryLayout>
-  );
-}
-
-export function ToastPage() {
-  return (
-    <Toast.Provider>
-      <ToastExamples />
-      <Toast.Viewport />
-    </Toast.Provider>
   );
 }

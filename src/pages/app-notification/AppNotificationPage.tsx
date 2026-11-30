@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   AppNotification,
   type AppNotificationOptions,
@@ -103,11 +103,13 @@ async function playSound(notes: readonly number[]) {
   }
 }
 
-function AppNotificationExamples() {
-  const { show } = AppNotification.useManager();
+export function AppNotificationPage() {
+  const { show, dismiss } = AppNotification.useManager();
   const [sound, setSound] = useState("default");
   const [surveyResult, setSurveyResult] = useState("");
   const soundTrigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => () => dismiss("gallery-notification"), [dismiss]);
 
   function showExample(
     sample: Omit<AppNotificationOptions, "appName" | "appIcon">,
@@ -217,14 +219,5 @@ function AppNotificationExamples() {
         </NotificationSample>
       </div>
     </ButtonGalleryLayout>
-  );
-}
-
-export function AppNotificationPage() {
-  return (
-    <AppNotification.Provider>
-      <AppNotificationExamples />
-      <AppNotification.Viewport />
-    </AppNotification.Provider>
   );
 }

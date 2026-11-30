@@ -17,6 +17,7 @@ export const toastAppearances = [
 
 export const toastExample = `import { Toast } from '@/components/blocks/Toast'
 
+// Render this component inside WinUIProvider.
 function SaveButton() {
   const { show } = Toast.useManager()
 
@@ -27,7 +28,4 @@ function SaveButton() {
   )
 }
 
-<Toast.Provider>
-  <SaveButton />
-  <Toast.Viewport placement="top-end" />
-</Toast.Provider>`
+<SaveButton />`

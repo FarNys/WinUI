@@ -134,10 +134,6 @@ function ToastSurface({
   )
 }
 
-export function ToastProvider({ timeout = 7000, limit = 4, ...props }: Pick<BaseToast.Provider.Props, 'children' | 'timeout' | 'limit'>) {
-  return <BaseToast.Provider {...props} timeout={timeout} limit={Math.max(1, Math.min(4, limit))} />
-}
-
 export function ToastViewport({ placement = 'top-end', label = 'Toasts' }: { placement?: NotificationPlacement; label?: string }) {
   const { toasts, close } = BaseToast.useToastManager<ToastContent>()
 
