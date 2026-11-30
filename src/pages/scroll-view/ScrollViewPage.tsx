@@ -1,3 +1,4 @@
+import { CodeExample } from "@/pages/CodeExample";
 import { useState } from "react";
 import { ScrollView } from "@/components/primitives/ScrollView";
 import { ToggleSwitch } from "@/components/primitives/ToggleSwitch";
@@ -151,9 +152,7 @@ export function ScrollViewPage() {
         <p className="mx-4 mb-3 text-TextFillColorSecondary">
           Set a height or max height to allow vertical scrolling.
         </p>
-        <pre className="mx-4 mb-4 overflow-x-auto rounded-sm bg-SolidBackgroundFillColorBase p-3 typography-caption">
-          <code>{scrollViewExample}</code>
-        </pre>
+        <CodeExample className="mx-4 mb-4" preClassName="typography-caption">{scrollViewExample}</CodeExample>
       </details>
     </div>
   );

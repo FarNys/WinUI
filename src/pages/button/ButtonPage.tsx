@@ -1,3 +1,4 @@
+import { CodeExample } from '@/pages/CodeExample'
 import { useState } from 'react'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { Button } from '@/components/primitives/Button'
@@ -154,7 +155,7 @@ export function ButtonPage() {
             <li>Use <code className="text-TextFillColorPrimary">disabled</code> when the action is unavailable and <code className="text-TextFillColorPrimary">type="submit"</code> to submit a form.</li>
             <li>Give a button with only an icon an accessible name using <code className="text-TextFillColorPrimary">aria-label</code>.</li>
           </ul>
-          <pre className="overflow-x-auto rounded-sm bg-SolidBackgroundFillColorBase p-3 text-xs/5"><code>{buttonExample}</code></pre>
+          <CodeExample>{buttonExample}</CodeExample>
         </div>
       </details>
     </div>

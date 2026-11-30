@@ -43,6 +43,8 @@ export type ScrollViewProps = ComponentPropsWithRef<'div'> & {
   orientation?: keyof typeof overflowByOrientation
   /** Auto reveals an overflowing scrollbar on hover, keyboard focus, or active scrolling. */
   scrollbarVisibility?: ScrollbarVisibility
+  viewportClassName?: string
+  contentClassName?: string
 }
 
 function Scrollbar({ orientation, scrollbarVisibility }: {
@@ -67,6 +69,8 @@ export function ScrollView({
   dir,
   orientation = 'vertical',
   scrollbarVisibility = 'auto',
+  viewportClassName,
+  contentClassName,
   role,
   'aria-label': label,
   'aria-labelledby': labelledBy,
@@ -87,10 +91,10 @@ export function ScrollView({
           role={role ?? (label || labelledBy ? 'region' : undefined)}
           aria-label={label}
           aria-labelledby={labelledBy}
-          className="min-h-0 min-w-0 flex-auto rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter"
+          className={cn('min-h-0 min-w-0 flex-auto rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter', viewportClassName)}
           style={{ overflow: overflowByOrientation[orientation] }}
         >
-          <ScrollArea.Content style={orientation === 'vertical' ? { minWidth: 0 } : undefined}>
+          <ScrollArea.Content className={contentClassName} style={orientation === 'vertical' ? { minWidth: 0 } : undefined}>
             {children}
           </ScrollArea.Content>
         </ScrollArea.Viewport>

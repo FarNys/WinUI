@@ -1,17 +1,18 @@
 import { Toast as BaseToast, type ToastObject } from '@base-ui/react/toast'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { ScrollView } from './ScrollView'
 
 export type NotificationPlacement = 'top-end' | 'bottom-end'
 
 const viewportStyles = cva(
-  'pointer-events-none fixed end-0 z-40 flex max-h-dvh w-full flex-col gap-4 overflow-y-auto overscroll-contain p-4 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter',
+  'pointer-events-none end-0 z-40 max-h-dvh w-full [&>[data-orientation=vertical]]:pointer-events-auto',
   {
     variants: {
       placement: {
         'top-end': 'top-0',
-        'bottom-end': 'bottom-0 flex-col-reverse',
+        'bottom-end': 'bottom-0',
       },
     },
   },
@@ -41,9 +42,41 @@ export function NotificationViewport<Data extends object>({
   className?: string
   children: (toast: ToastObject<Data>) => ReactNode
 }) {
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const newestToastId = toasts[0]?.id
+
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current
+    if (placement !== 'bottom-end' || !newestToastId || !viewport) return
+
+    // Keep the newest notification in view when the stack or viewport changes size.
+    let bottom = viewport.scrollHeight - viewport.clientHeight
+    viewport.scrollTop = bottom
+
+    const observer = new ResizeObserver(() => {
+      const nextBottom = viewport.scrollHeight - viewport.clientHeight
+      if (viewport.scrollTop >= bottom - 1) viewport.scrollTop = nextBottom
+      bottom = nextBottom
+    })
+    observer.observe(viewport)
+    if (viewport.firstElementChild) observer.observe(viewport.firstElementChild)
+    return () => observer.disconnect()
+  }, [newestToastId, placement])
+
   return (
     <BaseToast.Portal>
-      <BaseToast.Viewport className={cn(viewportStyles({ placement }), className)} aria-label={label}>
+      <BaseToast.Viewport
+        ref={viewportRef}
+        className={cn(viewportStyles({ placement }), className)}
+        aria-label={label}
+        style={{ position: 'fixed' }}
+        render={
+          <ScrollView
+            viewportClassName="overscroll-contain outline-none"
+            contentClassName={cn('flex gap-4 p-4', placement === 'bottom-end' ? 'flex-col-reverse' : 'flex-col')}
+          />
+        }
+      >
         {toasts.map((toast) => (
           <BaseToast.Root
             key={toast.id}

@@ -4,6 +4,7 @@ import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 import { createContext, useContext, useEffect, useImperativeHandle, useRef, useState, type ComponentPropsWithRef, type RefObject } from 'react'
 import { DismissIcon } from '@/components/icons/DismissIcon'
 import { ProgressRing } from '@/components/primitives/ProgressRing'
+import { ScrollView } from '@/components/primitives/ScrollView'
 import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from '@/components/primitives/textFieldStyles'
 import { useInputFormReset } from '@/components/primitives/useInputFormReset'
 
@@ -217,7 +218,7 @@ export function AutoCompleteContent({ className, emptyLabel = 'No results found'
     <Combobox.Portal>
       <Combobox.Positioner ref={context?.positionerRef} sideOffset={4} align="start" className="z-50 w-[min(var(--anchor-width),var(--available-width))] data-closed:pointer-events-none">
         <Combobox.Popup
-          className={cn('max-h-[min(16rem,var(--available-height))] origin-(--transform-origin) overflow-y-auto overscroll-contain rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none forced-colors:border-SystemColorButtonTextColor', className)}
+          className={cn('flex max-h-[min(16rem,var(--available-height))] origin-(--transform-origin) flex-col rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none forced-colors:border-SystemColorButtonTextColor', className)}
           render={(popupProps, { open }) => (
             <motion.div
               {...popupProps as HTMLMotionProps<'div'>}
@@ -228,34 +229,40 @@ export function AutoCompleteContent({ className, emptyLabel = 'No results found'
             />
           )}
         >
-          <Combobox.Empty className={suggestionMessageStyles} onMouseDown={(event) => event.preventDefault()}>
-            {status ? null : emptyLabel}
-          </Combobox.Empty>
-          {status !== undefined && (
-            <Combobox.Status className={suggestionMessageStyles} onMouseDown={(event) => event.preventDefault()}>
-              {status === 'pending' && (
-                <>
-                  <ProgressRing size="xsmall" className="size-4" aria-hidden="true" />
-                  Loading…
-                </>
-              )}
-            </Combobox.Status>
-          )}
-          <Combobox.List aria-busy={status === 'pending' || undefined}>
-            {status === 'prompt' ? (
-              <div role="option" aria-disabled="true" aria-selected="false" className={cn(suggestionMessageStyles, 'cursor-default text-TextFillColorDisabled')} onMouseDown={(event) => event.preventDefault()}>
-                Please type something
-              </div>
-            ) : (item: AutoCompleteItem) => (
-              <Combobox.Item
-                key={item.value}
-                value={item}
-                className="relative flex min-h-control-medium min-w-0 cursor-default items-center rounded-sm px-3 py-1 typography-body text-TextFillColorPrimary outline-none data-highlighted:bg-SubtleFillColorSecondary data-selected:before:absolute data-selected:before:start-0 data-selected:before:h-4 data-selected:before:w-[3px] data-selected:before:rounded-full data-selected:before:bg-AccentFillColorDefault active:bg-SubtleFillColorTertiary active:text-TextFillColorSecondary forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-SystemColorHighlightColor forced-colors:data-selected:before:bg-SystemColorHighlightColor forced-colors:data-selected:before:forced-color-adjust-none"
-              >
-                <span className="min-w-0 wrap-anywhere">{item.label}</span>
-              </Combobox.Item>
+          <ScrollView tabIndex={-1} viewportClassName="overscroll-contain" onMouseDown={(event) => {
+            if (event.target === event.currentTarget || event.target === event.currentTarget.firstElementChild) {
+              event.preventDefault()
+            }
+          }}>
+            <Combobox.Empty className={suggestionMessageStyles} onMouseDown={(event) => event.preventDefault()}>
+              {status ? null : emptyLabel}
+            </Combobox.Empty>
+            {status !== undefined && (
+              <Combobox.Status className={suggestionMessageStyles} onMouseDown={(event) => event.preventDefault()}>
+                {status === 'pending' && (
+                  <>
+                    <ProgressRing size="xsmall" className="size-4" aria-hidden="true" />
+                    Loading…
+                  </>
+                )}
+              </Combobox.Status>
             )}
-          </Combobox.List>
+            <Combobox.List aria-busy={status === 'pending' || undefined}>
+              {status === 'prompt' ? (
+                <div role="option" aria-disabled="true" aria-selected="false" className={cn(suggestionMessageStyles, 'cursor-default text-TextFillColorDisabled')} onMouseDown={(event) => event.preventDefault()}>
+                  Please type something
+                </div>
+              ) : (item: AutoCompleteItem) => (
+                <Combobox.Item
+                  key={item.value}
+                  value={item}
+                  className="relative flex min-h-control-medium min-w-0 cursor-default items-center rounded-sm px-3 py-1 typography-body text-TextFillColorPrimary outline-none data-highlighted:bg-SubtleFillColorSecondary data-selected:before:absolute data-selected:before:start-0 data-selected:before:h-4 data-selected:before:w-[3px] data-selected:before:rounded-full data-selected:before:bg-AccentFillColorDefault active:bg-SubtleFillColorTertiary active:text-TextFillColorSecondary forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-SystemColorHighlightColor forced-colors:data-selected:before:bg-SystemColorHighlightColor forced-colors:data-selected:before:forced-color-adjust-none"
+                >
+                  <span className="min-w-0 wrap-anywhere">{item.label}</span>
+                </Combobox.Item>
+              )}
+            </Combobox.List>
+          </ScrollView>
         </Combobox.Popup>
       </Combobox.Positioner>
     </Combobox.Portal>

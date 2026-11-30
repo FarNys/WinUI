@@ -1,3 +1,4 @@
+import { CodeExample } from '@/pages/CodeExample'
 import { useState } from 'react'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { Tab } from '@/components/blocks/Tab'
@@ -117,9 +118,7 @@ export function TabPage() {
         <summary className="cursor-pointer rounded-lg px-4 py-3 typography-body-strong focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
           React example
         </summary>
-        <pre className="mx-4 mb-4 overflow-x-auto rounded-sm bg-SolidBackgroundFillColorBase p-3 text-xs/5">
-          <code>{tabExample}</code>
-        </pre>
+        <CodeExample className="mx-4 mb-4">{tabExample}</CodeExample>
       </details>
     </div>
   )

@@ -1,11 +1,12 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router'
 import { ListViewLink } from '@/components/blocks/ListView/ListViewLink'
-import { ButtonPage } from '@/pages/button/ButtonPage'
-import { PasswordBoxPage } from '@/pages/password-box/PasswordBoxPage'
-import { TextBoxPage } from '@/pages/text-box/TextBoxPage'
-import { TextareaBoxPage } from '@/pages/textarea-box/TextareaBoxPage'
+import { ScrollView } from '@/components/primitives/ScrollView'
 
+const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
+const PasswordBoxPage = lazy(() => import('@/pages/password-box/PasswordBoxPage').then(({ PasswordBoxPage }) => ({ default: PasswordBoxPage })))
+const TextBoxPage = lazy(() => import('@/pages/text-box/TextBoxPage').then(({ TextBoxPage }) => ({ default: TextBoxPage })))
+const TextareaBoxPage = lazy(() => import('@/pages/textarea-box/TextareaBoxPage').then(({ TextareaBoxPage }) => ({ default: TextareaBoxPage })))
 const AutoCompletePage = lazy(() => import('@/pages/auto-complete/AutoCompletePage').then(({ AutoCompletePage }) => ({ default: AutoCompletePage })))
 const AsyncAutoCompletePage = lazy(() => import('@/pages/async-auto-complete/AsyncAutoCompletePage').then(({ AsyncAutoCompletePage }) => ({ default: AsyncAutoCompletePage })))
 const ListViewPage = lazy(() => import('@/pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
@@ -20,7 +21,9 @@ const AccordionPage = lazy(() => import('@/pages/accordion/AccordionPage').then(
 const ScrollViewPage = lazy(() => import('@/pages/scroll-view/ScrollViewPage').then(({ ScrollViewPage }) => ({ default: ScrollViewPage })))
 const TypographyPage = lazy(() => import('@/pages/typography/TypographyPage').then(({ TypographyPage }) => ({ default: TypographyPage })))
 const CheckboxPage = lazy(() => import('@/pages/checkbox/CheckboxPage').then(({ CheckboxPage }) => ({ default: CheckboxPage })))
+const CheckboxCardPage = lazy(() => import('@/pages/checkbox-card/CheckboxCardPage').then(({ CheckboxCardPage }) => ({ default: CheckboxCardPage })))
 const RadioButtonPage = lazy(() => import('@/pages/radio-button/RadioButtonPage').then(({ RadioButtonPage }) => ({ default: RadioButtonPage })))
+const RadioCardButtonPage = lazy(() => import('@/pages/radio-card-button/RadioCardButtonPage').then(({ RadioCardButtonPage }) => ({ default: RadioCardButtonPage })))
 const SelectPage = lazy(() => import('@/pages/select/SelectPage').then(({ SelectPage }) => ({ default: SelectPage })))
 const SliderPage = lazy(() => import('@/pages/slider/SliderPage').then(({ SliderPage }) => ({ default: SliderPage })))
 const ToggleSwitchPage = lazy(() => import('@/pages/toggle-switch/ToggleSwitchPage').then(({ ToggleSwitchPage }) => ({ default: ToggleSwitchPage })))
@@ -41,7 +44,9 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/split-button', label: 'SplitButton', Page: SplitButtonPage },
       { path: '/components/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
       { path: '/components/checkbox', label: 'Checkbox', Page: CheckboxPage },
+      { path: '/components/checkbox-card', label: 'CheckboxCard', Page: CheckboxCardPage },
       { path: '/components/radio-button', label: 'RadioButton', Page: RadioButtonPage },
+      { path: '/components/radio-card-button', label: 'RadioCardButton', Page: RadioCardButtonPage },
       { path: '/components/select', label: 'Select', Page: SelectPage },
       { path: '/components/slider', label: 'Slider', Page: SliderPage },
       { path: '/components/toggle-switch', label: 'ToggleSwitch', Page: ToggleSwitchPage },
@@ -111,25 +116,31 @@ function GalleryLanding({ title }: { title: string }) {
 
 function App() {
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[14rem_minmax(0,1fr)]">
-      <aside className="border-b border-DividerStrokeColorDefault px-4 pt-5 pb-4 md:sticky md:top-0 md:h-dvh md:self-start md:overflow-y-auto md:border-r md:border-b-0 md:pt-8">
-        <Link to="/" className="mx-4 inline-block rounded-sm typography-subtitle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          WinUI Gallery
-        </Link>
-        <nav aria-label="Gallery" className="mt-4 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-1 md:gap-4">
-          {navigationGroups.map(({ title, items }) => (
-            <div key={title} className="min-w-0">
-              <p className="mb-1 px-4 typography-caption wrap-anywhere text-TextFillColorSecondary">{title}</p>
-              <ul className="grid gap-0.5">
-                {items.map(({ path, label }) => (
-                  <li key={path}>
-                    <ListViewLink to={path} end>{label}</ListViewLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
+    <ScrollView
+      aria-label="Gallery page"
+      className="h-dvh overflow-clip"
+      contentClassName="min-h-dvh md:grid md:grid-cols-[14rem_minmax(0,1fr)]"
+    >
+      <aside className="border-b border-DividerStrokeColorDefault md:sticky md:top-0 md:self-start md:border-r md:border-b-0">
+        <ScrollView aria-label="Gallery sidebar" className="md:h-dvh" contentClassName="px-4 pt-5 pb-4 md:pt-8">
+          <Link to="/" className="mx-4 inline-block rounded-sm typography-subtitle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
+            WinUI Gallery
+          </Link>
+          <nav aria-label="Gallery" className="mt-4 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-1 md:gap-4">
+            {navigationGroups.map(({ title, items }) => (
+              <div key={title} className="min-w-0">
+                <p className="mb-1 px-4 typography-caption wrap-anywhere text-TextFillColorSecondary">{title}</p>
+                <ul className="grid gap-0.5">
+                  {items.map(({ path, label }) => (
+                    <li key={path}>
+                      <ListViewLink to={path} end>{label}</ListViewLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </ScrollView>
       </aside>
 
       <main className="min-w-0 bg-SolidBackgroundFillColorTertiary px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:px-14">
@@ -144,7 +155,7 @@ function App() {
           </Suspense>
         </div>
       </main>
-    </div>
+    </ScrollView>
   )
 }
 

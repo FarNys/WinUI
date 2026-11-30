@@ -3,6 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import { MotionConfigContext } from 'motion/react'
 import { createContext, useContext, useState, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { ScrollView } from '@/components/primitives/ScrollView'
 
 type TabValue = string | number
 const TabPanelAnimationContext = createContext<'none' | 'enter' | 'slide'>('none')
@@ -88,9 +89,14 @@ export function TabList({ className, children, activateOnFocus = true, ...props 
     <Tabs.List
       {...props}
       activateOnFocus={activateOnFocus}
+      render={(listProps, { orientation }) => orientation === 'horizontal' ? (
+        <ScrollView orientation="horizontal" tabIndex={-1} className="max-w-full">
+          <div {...listProps} />
+        </ScrollView>
+      ) : <div {...listProps} />}
       className={cn(
         'group relative flex max-w-full gap-1',
-        'data-[orientation=horizontal]:items-center data-[orientation=horizontal]:overflow-x-auto',
+        'data-[orientation=horizontal]:items-center',
         'data-[orientation=vertical]:max-w-1/2 data-[orientation=vertical]:flex-col',
         className,
       )}

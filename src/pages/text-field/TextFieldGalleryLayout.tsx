@@ -1,3 +1,4 @@
+import { CodeExample } from "@/pages/CodeExample";
 import type { ReactNode } from "react";
 import type { TextFieldStyleProps } from "@/components/primitives/textFieldStyles";
 
@@ -51,9 +52,7 @@ export function TextFieldGalleryLayout({
           React example
         </summary>
         <div className="px-4 pb-4">
-          <pre className="overflow-x-auto rounded-sm bg-SolidBackgroundFillColorBase p-3 text-xs/5">
-            <code>{example}</code>
-          </pre>
+          <CodeExample>{example}</CodeExample>
         </div>
       </details>
     </div>

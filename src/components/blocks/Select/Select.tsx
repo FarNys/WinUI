@@ -5,6 +5,7 @@ import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from 'react'
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
 import { Button, type ButtonProps } from '@/components/primitives/Button'
+import { ScrollView } from '@/components/primitives/ScrollView'
 import { inputControlSizes } from '@/components/primitives/inputControlStyles'
 
 type SelectSize = keyof typeof inputControlSizes
@@ -80,7 +81,7 @@ export type SelectContentProps = Omit<ComponentPropsWithRef<typeof BaseSelect.Po
     container?: BaseSelect.Portal.Props['container']
   }
 
-export function SelectContent({ align = 'start', side, sideOffset = 4, className, container, ...props }: SelectContentProps) {
+export function SelectContent({ align = 'start', side, sideOffset = 4, className, container, children, onScroll, ...props }: SelectContentProps) {
   const reduceMotion = useReducedMotion()
 
   return (
@@ -95,7 +96,7 @@ export function SelectContent({ align = 'start', side, sideOffset = 4, className
         <BaseSelect.Popup
           {...props}
           className={cn(
-            'max-h-[min(16rem,var(--available-height))] origin-(--transform-origin) overflow-y-auto overscroll-contain',
+            'flex max-h-[min(16rem,var(--available-height))] origin-(--transform-origin) flex-col',
             'rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none',
             'forced-colors:border-SystemColorButtonTextColor',
             className,
@@ -108,7 +109,11 @@ export function SelectContent({ align = 'start', side, sideOffset = 4, className
               transition={reduceMotion ? { duration: 0 } : popupTransition}
             />
           )}
-        />
+        >
+          <BaseSelect.List onScroll={onScroll} render={<ScrollView tabIndex={-1} viewportClassName="overscroll-contain" />}>
+            {children}
+          </BaseSelect.List>
+        </BaseSelect.Popup>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>
   )

@@ -2,9 +2,10 @@ import { Menu } from '@base-ui/react/menu'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import { motion, useReducedMotion } from 'motion/react'
+import { ScrollView } from '@/components/primitives/ScrollView'
 
 const contentStyles = cva([
-  'max-h-(--available-height) min-w-[min(10rem,var(--available-width))] origin-(--transform-origin) overflow-y-auto overscroll-contain',
+  'flex max-h-(--available-height) min-w-[min(10rem,var(--available-width))] origin-(--transform-origin) flex-col',
   'rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none',
   'forced-colors:border-SystemColorButtonTextColor',
 ])
@@ -21,6 +22,8 @@ export function MenuBarContent({
   container,
   side,
   sideOffset = 4,
+  children,
+  onScroll,
   ...props
 }: MenuBarContentProps) {
   const reduceMotion = useReducedMotion()
@@ -46,7 +49,11 @@ export function MenuBarContent({
               }}
             />
           }
-        />
+        >
+          <ScrollView tabIndex={-1} onScroll={onScroll} viewportClassName="overscroll-contain">
+            {children}
+          </ScrollView>
+        </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>
   )

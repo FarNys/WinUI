@@ -1,3 +1,4 @@
+import { CodeExample } from '@/pages/CodeExample'
 import { typographyExample, typographyStyles } from './typographyPageData'
 
 export function TypographyPage() {
@@ -34,9 +35,7 @@ export function TypographyPage() {
         <p className="mt-1 mb-4 typography-body text-TextFillColorSecondary">
           Tailwind’s spacing scale uses a 0.25 rem step. At the default root size, <code>gap-2</code> adds an 8 px gap, <code>mt-3</code> adds 12 px of top margin, and <code>p-4</code> adds 16 px of padding.
         </p>
-        <pre className="overflow-x-auto rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault p-4 text-xs/5">
-          <code>{typographyExample}</code>
-        </pre>
+        <CodeExample className="rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault" preClassName="p-4" label="Typography example">{typographyExample}</CodeExample>
       </section>
     </div>
   )

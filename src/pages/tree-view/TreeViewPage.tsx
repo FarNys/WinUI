@@ -1,3 +1,4 @@
+import { CodeExample } from '@/pages/CodeExample'
 import { TreeView } from '@/components/blocks/TreeView'
 import { projectFiles, sizeNodes, treeViewExample, treeViewSizes, treeViewSources } from './treeViewPageData'
 
@@ -48,7 +49,7 @@ export function TreeViewPage() {
 
       <details className={`${surface} typography-body`}>
         <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">React example</summary>
-        <pre className="mx-4 mb-4 overflow-x-auto rounded-sm bg-SolidBackgroundFillColorBase p-3 text-xs/5"><code>{treeViewExample}</code></pre>
+        <CodeExample className="mx-4 mb-4">{treeViewExample}</CodeExample>
       </details>
     </div>
   )
