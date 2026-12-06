@@ -26,7 +26,7 @@ import { ScrollView } from '@/components/primitives/ScrollView'
 export function ReleaseMilestones() {
   return (
     <ScrollView orientation="horizontal" aria-label="Release milestones">
-      <Timeline.Root orientation="horizontal" className="min-w-[30rem] pb-3">
+      <Timeline.Root orientation="horizontal" animated className="min-w-[30rem] pb-3">
         <Timeline.Item status="completed">
           <Timeline.Date dateTime="2026-05-11">May 11</Timeline.Date>
           <Timeline.Title>Build</Timeline.Title>
