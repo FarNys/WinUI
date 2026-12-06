@@ -13,12 +13,15 @@ const AsyncAutoCompletePage = lazy(() => import('@/pages/async-auto-complete/Asy
 const TagPickerPage = lazy(() => import('@/pages/tag-picker/TagPickerPage').then(({ TagPickerPage }) => ({ default: TagPickerPage })))
 const ListViewPage = lazy(() => import('@/pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
 const DataGridPage = lazy(() => import('@/pages/data-grid/DataGridPage').then(({ DataGridPage }) => ({ default: DataGridPage })))
+const TimelinePage = lazy(() => import('@/pages/timeline/TimelinePage').then(({ TimelinePage }) => ({ default: TimelinePage })))
 const AvatarPage = lazy(() => import('@/pages/avatar/AvatarPage').then(({ AvatarPage }) => ({ default: AvatarPage })))
 const AvatarGroupPage = lazy(() => import('@/pages/avatar-group/AvatarGroupPage').then(({ AvatarGroupPage }) => ({ default: AvatarGroupPage })))
 const HyperlinkButtonPage = lazy(() => import('@/pages/hyperlink-button/HyperlinkButtonPage').then(({ HyperlinkButtonPage }) => ({ default: HyperlinkButtonPage })))
 const SplitButtonPage = lazy(() => import('@/pages/split-button/SplitButtonPage').then(({ SplitButtonPage }) => ({ default: SplitButtonPage })))
 const DropDownButtonPage = lazy(() => import('@/pages/drop-down-button/DropDownButtonPage').then(({ DropDownButtonPage }) => ({ default: DropDownButtonPage })))
 const AppBarButtonPage = lazy(() => import('@/pages/app-bar-button/AppBarButtonPage').then(({ AppBarButtonPage }) => ({ default: AppBarButtonPage })))
+const AudioPlayerPage = lazy(() => import('@/pages/audio-player/AudioPlayerPage').then(({ AudioPlayerPage }) => ({ default: AudioPlayerPage })))
+const VideoPlayerPage = lazy(() => import('@/pages/video-player/VideoPlayerPage').then(({ VideoPlayerPage }) => ({ default: VideoPlayerPage })))
 const MenuBarPage = lazy(() => import('@/pages/menu-bar/MenuBarPage').then(({ MenuBarPage }) => ({ default: MenuBarPage })))
 const ContextMenuPage = lazy(() => import('@/pages/context-menu/ContextMenuPage').then(({ ContextMenuPage }) => ({ default: ContextMenuPage })))
 const TabPage = lazy(() => import('@/pages/tab/TabPage').then(({ TabPage }) => ({ default: TabPage })))
@@ -100,6 +103,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/list-view', label: 'ListView', Page: ListViewPage },
       { path: '/components/tree-view', label: 'TreeView', Page: TreeViewPage },
       { path: '/components/data-grid', label: 'DataGrid', Page: DataGridPage },
+      { path: '/components/timeline', label: 'Timeline', Page: TimelinePage },
       { path: '/components/avatar', label: 'Avatar', Page: AvatarPage },
       { path: '/components/avatar-group', label: 'AvatarGroup', Page: AvatarGroupPage },
     ],
@@ -110,6 +114,13 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage },
       { path: '/components/context-menu', label: 'ContextMenu', Page: ContextMenuPage },
       { path: '/components/app-bar-button', label: 'AppBarButton', Page: AppBarButtonPage },
+    ],
+  },
+  {
+    title: 'Media',
+    items: [
+      { path: '/components/audio-player', label: 'AudioPlayer', Page: AudioPlayerPage },
+      { path: '/components/video-player', label: 'VideoPlayer', Page: VideoPlayerPage },
     ],
   },
   {
