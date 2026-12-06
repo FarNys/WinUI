@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
+import { buttonSizeStyles } from './buttonSizing'
 
 const baseStyles = [
   'relative inline-flex max-w-full items-center justify-center rounded-sm border border-transparent text-center font-normal wrap-anywhere',
@@ -27,10 +28,10 @@ const baseStyles = [
 const buttonVariants = cva(baseStyles, {
   variants: {
     size: {
-      xsmall: 'min-h-control-xsmall gap-1 px-2 py-[3px] text-xs [&>[data-slot=button-icon]]:size-3 data-[icon-only]:size-control-xsmall',
-      small: 'min-h-control-small gap-2 px-2 py-[3px] text-sm data-[icon-only]:size-control-small',
-      medium: 'min-h-control-medium gap-2 px-3 py-[5px] text-sm data-[icon-only]:size-control-medium',
-      large: 'min-h-control-large gap-2 px-4 py-[9px] text-sm data-[icon-only]:size-control-large',
+      xsmall: [buttonSizeStyles.xsmall, 'gap-1 [&>[data-slot=button-icon]]:size-3 data-[icon-only]:size-control-xsmall'],
+      small: [buttonSizeStyles.small, 'gap-2 data-[icon-only]:size-control-small'],
+      medium: [buttonSizeStyles.medium, 'gap-2 data-[icon-only]:size-control-medium'],
+      large: [buttonSizeStyles.large, 'gap-2 data-[icon-only]:size-control-large'],
     },
     variant: {
       standard: [

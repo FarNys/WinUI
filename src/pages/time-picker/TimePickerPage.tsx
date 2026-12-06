@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { TimePicker, type TimePickerRootProps, type TimePickerTriggerProps } from '@/components/blocks/TimePicker'
 import { Button } from '@/components/primitives/Button'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonSizes, buttonStates } from '@/pages/button/buttonPageData'
 import { initialTime, timePickerPage } from './timePickerPageData'
 
@@ -25,7 +25,7 @@ export function TimePickerPage() {
   const [time, setTime] = useState<string | null>(null)
 
   return (
-    <ButtonGalleryLayout {...timePickerPage}>
+    <GalleryLayout {...timePickerPage}>
       <section aria-labelledby="time-picker-selection">
         <h2 id="time-picker-selection" className="mb-4 typography-subtitle">Select a time</h2>
         <div className={panel}>
@@ -45,7 +45,7 @@ export function TimePickerPage() {
         </form>
       </section>
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="States"
         samples={buttonStates}
         renderSample={({ preview, disabled }) => (
@@ -55,7 +55,7 @@ export function TimePickerPage() {
         )}
       />
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ label, value }) => (
@@ -64,6 +64,6 @@ export function TimePickerPage() {
           </div>
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

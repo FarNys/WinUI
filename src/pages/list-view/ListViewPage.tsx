@@ -1,4 +1,5 @@
-import { CodeExample } from "@/pages/CodeExample";
+import { GalleryHeader } from '@/pages/GalleryHeader'
+import { GalleryExample } from "@/pages/CodeExample";
 import { CheckIcon } from "@/components/icons/CheckIcon";
 import { ListView } from "@/components/blocks/ListView";
 import {
@@ -9,28 +10,17 @@ import {
   listViewStates,
 } from "./listViewPageData";
 
-const linkStyle =
-  "rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary";
 const panelStyle =
   "rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault";
 
 export function ListViewPage() {
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="text-[40px]/[52px] font-semibold">ListView</h1>
-        <p className="mt-2 max-w-2xl text-lg/6 text-TextFillColorSecondary">
-          Let users choose an item from a vertical list. Each row can show an
-          icon, a description, and end-aligned metadata.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {listViewSources.map(({ label, href }) => (
-            <a key={href} className={linkStyle} href={href}>
-              {label}
-            </a>
-          ))}
-        </div>
-      </header>
+      <GalleryHeader
+        title="ListView"
+        description="Let users choose an item from a vertical list. Each row can show an icon, a description, and end-aligned metadata."
+        sources={listViewSources}
+      />
 
       <section aria-labelledby="list-view-example">
         <h2 id="list-view-example" className="text-xl font-semibold">
@@ -112,12 +102,7 @@ export function ListViewPage() {
         </div>
       </section>
 
-      <details className={`${panelStyle} text-sm`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          React example
-        </summary>
-        <CodeExample className="mx-4 mb-4">{listViewExample}</CodeExample>
-      </details>
+      <GalleryExample>{listViewExample}</GalleryExample>
     </div>
   );
 }

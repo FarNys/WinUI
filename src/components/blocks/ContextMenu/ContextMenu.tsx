@@ -1,7 +1,7 @@
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
+import { PopupMotion } from '@/components/blocks/PopupMotion'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { ScrollView } from '@/components/primitives/ScrollView'
@@ -17,11 +17,6 @@ const rowStyles = cva([
   'forced-colors:data-highlighted:text-SystemColorHighlightTextColor forced-colors:data-disabled:text-SystemColorGrayTextColor',
   'forced-colors:data-disabled:data-highlighted:text-SystemColorGrayTextColor',
 ])
-
-const entrance = {
-  scale: { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] },
-  opacity: { type: 'tween', duration: 0.083, ease: 'linear' },
-} satisfies HTMLMotionProps<'div'>['transition']
 
 type StyledProps<T> = Omit<T, 'className' | 'render'> & { className?: string }
 type ItemSlots = { startIcon?: ReactNode; shortcut?: ReactNode }
@@ -71,8 +66,6 @@ export function ContextMenuTrigger({ onKeyDown, tabIndex = 0, ...props }: Contex
 export function ContextMenuContent({
   align, alignOffset, side, sideOffset, container, className, children, onScroll, onScrollCapture, ...props
 }: ContextMenuContentProps) {
-  const reduceMotion = useReducedMotion()
-
   return (
     <BaseContextMenu.Portal container={container}>
       <BaseContextMenu.Positioner
@@ -90,16 +83,8 @@ export function ContextMenuContent({
             'data-closed:pointer-events-none forced-colors:border-SystemColorWindowTextColor forced-colors:bg-SystemColorWindowColor',
             className,
           )}
-          render={(popupProps, { open, instant }) => (
-            <motion.div
-              {...popupProps as HTMLMotionProps<'div'>}
-              initial={open && !reduceMotion && !instant ? { opacity: 0, scale: 0.96 } : false}
-              animate={{ opacity: open ? 1 : 0, scale: open || reduceMotion || instant ? 1 : 0.96 }}
-              transition={reduceMotion || instant ? { duration: 0 } : open ? entrance : {
-                scale: { ...entrance.scale, duration: 0.083 },
-                opacity: entrance.opacity,
-              }}
-            />
+          render={(elementProps, { open, instant }) => (
+            <PopupMotion elementProps={elementProps} open={open} instant={Boolean(instant)} exitScale={{ duration: 0.083 }} />
           )}
         >
           <ScrollView

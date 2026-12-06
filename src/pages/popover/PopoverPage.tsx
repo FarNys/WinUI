@@ -2,14 +2,14 @@ import { useState } from 'react'
 import { Popover } from '@/components/blocks/Popover'
 import { Button } from '@/components/primitives/Button'
 import { ToggleSwitch } from '@/components/primitives/ToggleSwitch'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { popoverExample, popoverPlacements, popoverSource } from './popoverPageData'
 
 export function PopoverPage() {
   const [preview, setPreview] = useState(true)
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Popover"
       description="Open a WinUI Flyout-inspired panel next to a control to show related content or actions. Press Escape or click outside to dismiss it."
       source={popoverSource}
@@ -36,7 +36,7 @@ export function PopoverPage() {
           <p role="status" className="typography-body text-TextFillColorSecondary">Previews are {preview ? 'on' : 'off'}.</p>
         </div>
       </section>
-      <ButtonGallerySamples
+      <GallerySamples
         title="Placement"
         samples={popoverPlacements}
         renderSample={({ label, side }) => (
@@ -49,6 +49,6 @@ export function PopoverPage() {
           </Popover.Root>
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

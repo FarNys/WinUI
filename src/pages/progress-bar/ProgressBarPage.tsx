@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ProgressBar } from "@/components/primitives/ProgressBar";
 import { Slider } from "@/components/primitives/Slider";
-import { ButtonGalleryLayout } from "@/pages/button/ButtonGalleryLayout";
+import { GalleryLayout } from "@/pages/GalleryLayout";
 import {
   progressBarExample,
   progressBarSource,
@@ -12,7 +12,7 @@ export function ProgressBarPage() {
   const [value, setValue] = useState(60);
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="ProgressBar"
       description="Show how much of a task is complete, or indicate that work is underway when its duration is unknown."
       source={progressBarSource}
@@ -79,6 +79,6 @@ export function ProgressBarPage() {
           />
         </div>
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

@@ -6,7 +6,7 @@ import {
 import { Button } from "@/components/primitives/Button";
 import { Select } from "@/components/blocks/Select";
 import { TextBox } from "@/components/primitives/TextBox";
-import { ButtonGalleryLayout } from "@/pages/button/ButtonGalleryLayout";
+import { GalleryLayout } from "@/pages/GalleryLayout";
 import {
   appNotificationExample,
   appNotificationSource,
@@ -143,7 +143,7 @@ export function AppNotificationPage() {
   }
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="AppNotification"
       description="Show a Windows-style app notification in the web gallery. Press F6 to move focus to a visible notification."
       source={appNotificationSource}
@@ -218,6 +218,6 @@ export function AppNotificationPage() {
           </Button>
         </NotificationSample>
       </div>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

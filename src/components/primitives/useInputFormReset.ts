@@ -1,6 +1,10 @@
 import { useEffectEvent, useLayoutEffect, type RefObject } from 'react'
 
-export function useInputFormReset(inputRef: RefObject<HTMLInputElement | null>, form: string | undefined, restoreValue: () => void) {
+export function useInputFormReset(
+  inputRef: RefObject<HTMLInputElement | HTMLTextAreaElement | null>,
+  form: string | undefined,
+  restoreValue: () => void,
+) {
   const restore = useEffectEvent(restoreValue)
 
   useLayoutEffect(() => {

@@ -1,3 +1,4 @@
+import { GalleryHeader } from '@/pages/GalleryHeader'
 import { Surface } from "@/components/primitives/Surface";
 import { CodeExample } from "@/pages/CodeExample";
 import {
@@ -7,26 +8,15 @@ import {
   surfaceSources,
 } from "./surfacePageData";
 
-const sourceLink =
-  "rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary";
 
 export function SurfacePage() {
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">Surface</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Wrap content in a solid fill, softly shaded Acrylic, or a tinted Mica
-          surface.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 typography-body">
-          {surfaceSources.map(({ label, href }) => (
-            <a key={href} className={sourceLink} href={href}>
-              {label}
-            </a>
-          ))}
-        </div>
-      </header>
+      <GalleryHeader
+        title="Surface"
+        description="Wrap content in a solid fill, softly shaded Acrylic, or a tinted Mica surface."
+        sources={surfaceSources}
+      />
 
       <section aria-labelledby="surface-materials">
         <h2 id="surface-materials" className="mb-4 typography-subtitle">

@@ -3,8 +3,9 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import { motion, useReducedMotion, type HTMLMotionProps, type Transition } from 'motion/react'
 import type { ComponentPropsWithRef, ReactNode } from 'react'
+import { DialogRoot, type DialogRootProps } from '@/components/blocks/Dialog/Dialog'
+import { DialogAction, type DialogActionProps } from '@/components/blocks/Dialog/DialogPopup'
 import { DismissIcon } from '@/components/icons/DismissIcon'
-import { Button, type ButtonProps } from '@/components/primitives/Button'
 import { ScrollView, type ScrollViewProps } from '@/components/primitives/ScrollView'
 
 const panelStyles = cva(
@@ -43,7 +44,7 @@ const panelOffsets = {
 
 type DrawerVariants = VariantProps<typeof panelStyles>
 
-export type DrawerRootProps<Payload = unknown> = Omit<BaseDialog.Root.Props<Payload>, 'modal'>
+export type DrawerRootProps<Payload = unknown> = DialogRootProps<Payload>
 
 export type DrawerContentProps = Omit<ComponentPropsWithRef<typeof BaseDialog.Popup>, 'className' | 'render' | 'role' | 'aria-modal'> & {
   className?: string
@@ -60,11 +61,8 @@ export type DrawerHeaderProps = Omit<ComponentPropsWithRef<'div'>, 'title'> & {
 
 export type DrawerBodyProps = Omit<ScrollViewProps, 'orientation'>
 
-export type DrawerCloseProps = ButtonProps & { type?: never }
-
-export function DrawerRoot<Payload>(props: DrawerRootProps<Payload>) {
-  return <BaseDialog.Root {...props} modal />
-}
+export type DrawerCloseProps = DialogActionProps
+export { DialogRoot as DrawerRoot, DialogAction as DrawerClose }
 
 function DrawerPanel({ open, side, ...props }: HTMLMotionProps<'div'> & {
   open: boolean
@@ -106,7 +104,7 @@ export function DrawerHeader({ title, description, closeLabel = 'Close drawer', 
     <div {...props} className={cn('shrink-0 space-y-2 border-b border-CardStrokeColorDefault px-5 py-4', className)}>
       <div className="flex items-start justify-between gap-3">
         <BaseDialog.Title className="typography-subtitle wrap-anywhere">{title}</BaseDialog.Title>
-        <DrawerClose variant="subtle" size="small" icon={<DismissIcon />} aria-label={closeLabel} />
+        <DialogAction variant="subtle" size="small" icon={<DismissIcon />} aria-label={closeLabel} />
       </div>
       {description != null && (
         <BaseDialog.Description className="typography-body wrap-anywhere text-TextFillColorSecondary">
@@ -134,8 +132,4 @@ export function DrawerFooter({ className, ...props }: ComponentPropsWithRef<'div
   return (
     <div {...props} className={cn('flex shrink-0 flex-wrap justify-end gap-2 border-t border-CardStrokeColorDefault px-5 py-4', className)} />
   )
-}
-
-export function DrawerClose({ disabled, ref, ...props }: DrawerCloseProps) {
-  return <BaseDialog.Close ref={ref} disabled={disabled} render={<Button {...props} />} />
 }

@@ -1,21 +1,17 @@
+import { GalleryHeader } from '@/pages/GalleryHeader'
 import { Card } from '@/components/blocks/Card'
 import { CodeExample } from '@/pages/CodeExample'
 import { cardExample, cardSources, weeklyVisits } from './cardPageData'
 
-const sourceLink = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 
 export function CardPage() {
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">Card</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Group related content under a title. Set <code>padding="none"</code> on <code>Card.Content</code> to let media reach the card edges.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 typography-body">
-          {cardSources.map(({ label, href }) => <a key={href} className={sourceLink} href={href}>{label}</a>)}
-        </div>
-      </header>
+      <GalleryHeader
+        title="Card"
+        description={<>Group related content under a title. Set <code>padding="none"</code> on <code>Card.Content</code> to let media reach the card edges.</>}
+        sources={cardSources}
+      />
 
       <section aria-labelledby="card-examples">
         <h2 id="card-examples" className="mb-4 typography-subtitle">Content padding</h2>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { MultiSelect, type MultiSelectRootProps } from '@/components/blocks/MultiSelect'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonSizes, buttonStates } from '@/pages/button/buttonPageData'
 import { languageOptions, multiSelectExample, multiSelectSource } from './multiSelectPageData'
 
@@ -34,7 +34,7 @@ function LanguageSelect({ label, disabled, size, preview, initialValue = [] }: {
 
 export function MultiSelectPage() {
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="MultiSelect"
       description="Choose one or more values from a list. The list stays open while you change your selection."
       source={multiSelectSource}
@@ -46,7 +46,7 @@ export function MultiSelectPage() {
           <LanguageSelect label="Languages" initialValue={['en', 'fa']} />
         </div>
       </section>
-      <ButtonGallerySamples
+      <GallerySamples
         title="States"
         samples={buttonStates}
         renderSample={({ preview, disabled }) => (
@@ -55,7 +55,7 @@ export function MultiSelectPage() {
           </div>
         )}
       />
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ label, value }) => (
@@ -64,6 +64,6 @@ export function MultiSelectPage() {
           </div>
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

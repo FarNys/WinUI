@@ -4,7 +4,7 @@ import { DismissIcon } from "@/components/icons/DismissIcon";
 import { StatusIcon } from "@/components/icons/StatusIcon";
 import { Button } from "@/components/primitives/Button";
 import { InfoBadge } from "@/components/primitives/InfoBadge";
-import { ButtonGalleryLayout } from "@/pages/button/ButtonGalleryLayout";
+import { GalleryLayout } from "@/pages/GalleryLayout";
 import {
   infoBadgeColors,
   infoBadgeExample,
@@ -24,7 +24,7 @@ export function InfoBadgePage() {
   const unreadDescription = useId();
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="InfoBadge"
       description="Draw attention to new activity with a dot, an icon, or a count."
       source={infoBadgeSource}
@@ -105,6 +105,6 @@ export function InfoBadgePage() {
           </span>
         </div>
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Calendar } from '@/components/blocks/Calendar'
 import { Checkbox } from '@/components/primitives/Checkbox'
-import { ButtonGalleryLayout } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout } from '@/pages/GalleryLayout'
 import { boundedDates, calendarPage, initialDate } from './calendarPageData'
 
 const panel = 'space-y-4 rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault p-3 sm:p-5'
@@ -12,7 +12,7 @@ export function CalendarPage() {
   const [disabled, setDisabled] = useState(false)
 
   return (
-    <ButtonGalleryLayout {...calendarPage}>
+    <GalleryLayout {...calendarPage}>
       <section aria-labelledby="calendar-selection-title">
         <h2 id="calendar-selection-title" className="mb-3 typography-subtitle">Select a date</h2>
         <div className={panel}>
@@ -40,6 +40,6 @@ export function CalendarPage() {
           </Checkbox>
         </div>
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

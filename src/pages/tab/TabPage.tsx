@@ -1,7 +1,9 @@
-import { CodeExample } from '@/pages/CodeExample'
+import { GalleryHeader } from '@/pages/GalleryHeader'
+import { GalleryExample } from '@/pages/CodeExample'
 import { useState } from 'react'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { Tab } from '@/components/blocks/Tab'
+import { Checkbox } from '@/components/primitives/Checkbox'
 import {
   tabExample,
   tabLayouts,
@@ -11,7 +13,6 @@ import {
   tabViews,
 } from './tabPageData'
 
-const linkStyle = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 const cardStyle = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
 
 export function TabPage() {
@@ -19,28 +20,16 @@ export function TabPage() {
 
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">Tab</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Switch between related views using a horizontal tab bar or a vertical list.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 typography-body">
-          {tabSources.map(({ label, href }) => (
-            <a key={href} className={linkStyle} href={href}>{label}</a>
-          ))}
-        </div>
-      </header>
+      <GalleryHeader
+        title="Tab"
+        description="Switch between related views using a horizontal tab bar or a vertical list."
+        sources={tabSources}
+      />
 
       <div className="space-y-4">
-        <label className="flex w-fit items-center gap-2 typography-body">
-          <input
-            type="checkbox"
-            checked={animatePanels}
-            onChange={(event) => setAnimatePanels(event.currentTarget.checked)}
-            className="size-4 accent-AccentFillColorDefault focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter"
-          />
+        <Checkbox className="w-fit" checked={animatePanels} onCheckedChange={(checked) => setAnimatePanels(checked === true)}>
           Animate panels
-        </label>
+        </Checkbox>
         <div className="grid gap-6 xl:grid-cols-2">
           {tabLayouts.map(({ orientation, title, description }) => (
             <section key={orientation} aria-labelledby={`tab-${orientation}`} className="min-w-0">
@@ -114,12 +103,7 @@ export function TabPage() {
         </div>
       </section>
 
-      <details className={`${cardStyle} typography-body`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 typography-body-strong focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          React example
-        </summary>
-        <CodeExample className="mx-4 mb-4">{tabExample}</CodeExample>
-      </details>
+      <GalleryExample>{tabExample}</GalleryExample>
     </div>
   )
 }

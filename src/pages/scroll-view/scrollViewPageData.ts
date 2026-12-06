@@ -36,7 +36,7 @@ export const scheduleRows: ReadonlyArray<{
 
 export const scrollViewExample = `import { ScrollView } from '@/components/primitives/ScrollView'
 
-<ScrollView aria-label="Release notes" className="max-h-48">
+<ScrollView orientation="vertical" aria-label="Release notes" className="max-h-48">
   {releaseNotes}
 </ScrollView>
 

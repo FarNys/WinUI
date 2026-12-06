@@ -73,6 +73,7 @@ export function NotificationViewport<Data extends object>({
         style={{ position: 'fixed' }}
         render={
           <ScrollView
+            orientation="vertical"
             viewportClassName="overscroll-contain outline-none"
             contentClassName={cn('flex gap-4 p-4', placement === 'bottom-end' ? 'flex-col-reverse' : 'flex-col')}
           />

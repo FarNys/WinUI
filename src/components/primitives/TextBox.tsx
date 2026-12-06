@@ -1,7 +1,8 @@
 import { cn } from 'cn'
 import { useImperativeHandle, useRef, type ComponentPropsWithRef } from 'react'
 import { DismissIcon } from '@/components/icons/DismissIcon'
-import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
+import { TextFieldAction } from './TextFieldAction'
+import { fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
 
 export type TextBoxProps = Omit<ComponentPropsWithRef<'input'>, 'size' | 'type'> & TextFieldStyleProps & {
   type?: 'text' | 'email' | 'tel' | 'url' | 'search'
@@ -39,9 +40,7 @@ export function TextBox({
         className={cn(fieldContentStyles, fieldEditorStyles, singleLineEditorStyles)}
       />
       {!disabled && !readOnly && (
-        <button type="button" aria-label={clearLabel} className={fieldActionStyles} onMouseDown={(event) => event.preventDefault()} onClick={clear}>
-          <DismissIcon />
-        </button>
+        <TextFieldAction icon={<DismissIcon />} aria-label={clearLabel} onMouseDown={(event) => event.preventDefault()} onClick={clear} />
       )}
     </div>
   )

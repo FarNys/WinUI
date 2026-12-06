@@ -1,7 +1,7 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
+import { PopupMotion } from '@/components/blocks/PopupMotion'
 import type { ComponentPropsWithRef } from 'react'
 import { ScrollView, type ScrollViewProps } from '@/components/primitives/ScrollView'
 
@@ -11,16 +11,6 @@ const contentStyles = cva([
   'outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter',
   'data-closed:pointer-events-none forced-colors:border-SystemColorWindowTextColor',
 ])
-
-const entrance = {
-  scale: { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] },
-  opacity: { type: 'tween', duration: 0.083, ease: 'linear' },
-} satisfies HTMLMotionProps<'div'>['transition']
-
-const exit = {
-  scale: { type: 'tween', duration: 0.083, ease: [1, 0, 1, 1] },
-  opacity: entrance.opacity,
-} satisfies HTMLMotionProps<'div'>['transition']
 
 export type PopoverContentProps = Omit<ComponentPropsWithRef<typeof BasePopover.Popup>, 'className' | 'render'> &
   Pick<BasePopover.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
@@ -32,23 +22,16 @@ export type PopoverContentProps = Omit<ComponentPropsWithRef<typeof BasePopover.
 
 export function PopoverContent({
   align = 'start', alignOffset, side = 'bottom', sideOffset = 4, container,
-  children, className, onScroll, viewportRef, contentClassName, ...props
+  children, className, onScroll, onScrollCapture, viewportRef, contentClassName, ...props
 }: PopoverContentProps) {
-  const reduceMotion = useReducedMotion()
-
   return (
     <BasePopover.Portal container={container}>
       <BasePopover.Positioner align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset} className="z-50 outline-none">
         <BasePopover.Popup
           {...props}
           className={cn(contentStyles(), className)}
-          render={(popupProps, { open, instant }) => (
-            <motion.div
-              {...popupProps as HTMLMotionProps<'div'>}
-              initial={open && !reduceMotion && !instant ? { opacity: 0, scale: 0.96 } : false}
-              animate={{ opacity: open ? 1 : 0, scale: open || reduceMotion || instant ? 1 : 0.96 }}
-              transition={reduceMotion || instant ? { duration: 0 } : open ? entrance : exit}
-            />
+          render={(elementProps, { open, instant }) => (
+            <PopupMotion elementProps={elementProps} open={open} instant={Boolean(instant)} exitScale={{ duration: 0.083, ease: [1, 0, 1, 1] }} />
           )}
         >
           <ScrollView
@@ -57,6 +40,7 @@ export function PopoverContent({
             viewportClassName="overscroll-contain"
             contentClassName={cn('p-4', contentClassName)}
             onScroll={onScroll}
+            onScrollCapture={onScrollCapture}
           >
             {children}
           </ScrollView>

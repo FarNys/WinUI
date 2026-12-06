@@ -1,3 +1,5 @@
+export const typographySource = "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography#type-ramp"
+
 export const typographyStyles = [
   { label: 'Caption', className: 'typography-caption', size: 12, lineHeight: 16, weight: 400, sample: 'Updated 5 minutes ago' },
   { label: 'Body', className: 'typography-body', size: 14, lineHeight: 20, weight: 400, sample: 'Choose where to save your files.' },

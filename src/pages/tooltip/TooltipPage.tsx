@@ -1,11 +1,11 @@
 import { Tooltip } from '@/components/blocks/Tooltip'
 import { Button } from '@/components/primitives/Button'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { tooltipExample, tooltipPlacements, tooltipSource } from './tooltipPageData'
 
 export function TooltipPage() {
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Tooltip"
       description="Show a short hint when someone hovers over a control or focuses it with the keyboard."
       source={tooltipSource}
@@ -21,7 +21,7 @@ export function TooltipPage() {
         </div>
       </section>
       <div className="space-y-3">
-        <ButtonGallerySamples
+        <GallerySamples
           title="Placement"
           samples={tooltipPlacements}
           renderSample={({ label, side }) => (
@@ -35,6 +35,6 @@ export function TooltipPage() {
           WinUIProvider shares the hover delay across tooltips. After one hint opens, move to another button to see its hint immediately.
         </p>
       </div>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

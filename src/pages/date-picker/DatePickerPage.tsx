@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { DatePicker, type DatePickerRootProps, type DatePickerTriggerProps } from '@/components/blocks/DatePicker'
 import { Button } from '@/components/primitives/Button'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonSizes, buttonStates } from '@/pages/button/buttonPageData'
 import { appointmentWindow, datePickerPage, initialDate } from './datePickerPageData'
 
@@ -25,7 +25,7 @@ export function DatePickerPage() {
   const [date, setDate] = useState<Date | null>(null)
 
   return (
-    <ButtonGalleryLayout {...datePickerPage}>
+    <GalleryLayout {...datePickerPage}>
       <section aria-labelledby="date-picker-selection">
         <h2 id="date-picker-selection" className="mb-4 typography-subtitle">Select a date</h2>
         <div className={panel}>
@@ -53,7 +53,7 @@ export function DatePickerPage() {
         </form>
       </section>
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="States"
         samples={buttonStates}
         renderSample={({ preview, disabled }) => (
@@ -63,7 +63,7 @@ export function DatePickerPage() {
         )}
       />
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ label, value }) => (
@@ -72,6 +72,6 @@ export function DatePickerPage() {
           </div>
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

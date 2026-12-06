@@ -1,7 +1,8 @@
+import { GalleryHeader } from '@/pages/GalleryHeader'
 import { Link, matchPath, useLocation } from 'react-router'
 import { Breadcrumb } from '@/components/blocks/Breadcrumb'
 import { FolderIcon } from '@/components/icons/FolderIcon'
-import { CodeExample } from '@/pages/CodeExample'
+import { GalleryExample } from '@/pages/CodeExample'
 import { breadcrumbDemoItems, breadcrumbExample, breadcrumbSizes, breadcrumbSources } from './breadcrumbPageData'
 
 const surface = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
@@ -16,15 +17,11 @@ export function BreadcrumbPage() {
 
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">Breadcrumb</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Show the path to the current page and let users jump to a parent destination.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 typography-body">
-          {breadcrumbSources.map(({ label, href }) => <a key={href} className={textLink} href={href}>{label}</a>)}
-        </div>
-      </header>
+      <GalleryHeader
+        title="Breadcrumb"
+        description="Show the path to the current page and let users jump to a parent destination."
+        sources={breadcrumbSources}
+      />
 
       <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2">
         {[false, true].map((withIcons) => {
@@ -65,10 +62,7 @@ export function BreadcrumbPage() {
         </dl>
       </section>
 
-      <details className={`${surface} typography-body`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">React example</summary>
-        <CodeExample className="mx-4 mb-4">{breadcrumbExample}</CodeExample>
-      </details>
+      <GalleryExample>{breadcrumbExample}</GalleryExample>
     </div>
   )
 }

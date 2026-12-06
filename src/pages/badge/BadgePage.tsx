@@ -1,6 +1,6 @@
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { Badge } from '@/components/primitives/Badge'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { badgeColors, badgeExample, badgeShapes, badgeSizes, badgeSource, badgeVariants } from './badgePageData'
 
 const contentSamples = [
@@ -13,7 +13,7 @@ const contentSamples = [
 
 export function BadgePage() {
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Badge"
       description="Show a short status, count, or category beside the content it describes."
       source={badgeSource}
@@ -46,9 +46,9 @@ export function BadgePage() {
         </div>
       </section>
 
-      <ButtonGallerySamples title="Sizes" samples={badgeSizes} renderSample={({ size }) => <Badge size={size}>New</Badge>} />
-      <ButtonGallerySamples title="Shapes" samples={badgeShapes} renderSample={({ shape }) => <Badge shape={shape}>New</Badge>} />
-      <ButtonGallerySamples title="Content" samples={contentSamples} renderSample={({ preview }) => preview} />
-    </ButtonGalleryLayout>
+      <GallerySamples title="Sizes" samples={badgeSizes} renderSample={({ size }) => <Badge size={size}>New</Badge>} />
+      <GallerySamples title="Shapes" samples={badgeShapes} renderSample={({ shape }) => <Badge shape={shape}>New</Badge>} />
+      <GallerySamples title="Content" samples={contentSamples} renderSample={({ preview }) => preview} />
+    </GalleryLayout>
   )
 }

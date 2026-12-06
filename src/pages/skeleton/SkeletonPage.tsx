@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { Button } from '@/components/primitives/Button'
 import { RadioButton } from '@/components/primitives/RadioButton'
 import { Skeleton, type SkeletonAnimation } from '@/components/primitives/Skeleton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { skeletonAnimations, skeletonExample, skeletonShapes, skeletonSource } from './skeletonPageData'
 
 export function SkeletonPage() {
@@ -11,7 +11,7 @@ export function SkeletonPage() {
   const animationGroup = useId()
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Skeleton"
       description="Reserve space for content while it loads. Match the shape and size of each placeholder to the content that will appear there."
       source={skeletonSource}
@@ -57,13 +57,13 @@ export function SkeletonPage() {
         </div>
       </section>
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="Shapes"
         samples={skeletonShapes}
         renderSample={({ variant, className }) => (
           <Skeleton variant={variant} animation="none" className={className} />
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

@@ -1,12 +1,12 @@
 import { Menu } from '@base-ui/react/menu'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { motion, useReducedMotion } from 'motion/react'
+import { PopupMotion } from '@/components/blocks/PopupMotion'
 import { ScrollView } from '@/components/primitives/ScrollView'
 
 const contentStyles = cva([
   'flex max-h-(--available-height) min-w-[min(10rem,var(--available-width))] origin-(--transform-origin) flex-col',
-  'rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none',
+  'rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none data-closed:pointer-events-none',
   'forced-colors:border-SystemColorButtonTextColor',
 ])
 
@@ -24,10 +24,9 @@ export function MenuBarContent({
   sideOffset = 4,
   children,
   onScroll,
+  onScrollCapture,
   ...props
 }: MenuBarContentProps) {
-  const reduceMotion = useReducedMotion()
-
   return (
     <Menu.Portal container={container}>
       <Menu.Positioner
@@ -39,18 +38,11 @@ export function MenuBarContent({
         <Menu.Popup
           {...props}
           className={cn(contentStyles(), className)}
-          render={
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                scale: { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] },
-                opacity: { type: 'tween', duration: 0.083, ease: 'linear' },
-              }}
-            />
-          }
+          render={(elementProps, { open }) => (
+            <PopupMotion elementProps={elementProps} open={open} />
+          )}
         >
-          <ScrollView tabIndex={-1} onScroll={onScroll} viewportClassName="overscroll-contain">
+          <ScrollView orientation="vertical" tabIndex={-1} onScroll={onScroll} onScrollCapture={onScrollCapture} viewportClassName="overscroll-contain">
             {children}
           </ScrollView>
         </Menu.Popup>

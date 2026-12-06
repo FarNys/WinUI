@@ -2,7 +2,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 import { Dialog, DialogFooter } from "@/components/blocks/Dialog";
 import { Button } from "@/components/primitives/Button";
 import { TextBox } from "@/components/primitives/TextBox";
-import { ButtonGalleryLayout } from "@/pages/button/ButtonGalleryLayout";
+import { GalleryLayout } from "@/pages/GalleryLayout";
 import { dialogExample, dialogSource } from "./dialogPageData";
 
 export function DialogPage() {
@@ -28,7 +28,7 @@ export function DialogPage() {
   }
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Dialog"
       description="Open a ContentDialog-inspired modal to show information, offer actions, or collect input."
       source={dialogSource}
@@ -131,6 +131,6 @@ export function DialogPage() {
           </p>
         </div>
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/primitives/Button";
 import { InfoBar } from "@/components/primitives/InfoBar";
-import { ButtonGalleryLayout } from "@/pages/button/ButtonGalleryLayout";
+import { GalleryLayout } from "@/pages/GalleryLayout";
 import {
   infoBarExample,
   infoBarSeverities,
@@ -24,7 +24,7 @@ export function InfoBarPage() {
   }
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="InfoBar"
       description="Display an inline status message with an optional action and dismiss button."
       source={infoBarSource}
@@ -92,6 +92,6 @@ export function InfoBarPage() {
           message="The app will be unavailable on Saturday from 8 to 9 AM."
         />
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

@@ -1,10 +1,10 @@
 import { Combobox } from '@base-ui/react/combobox'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
+import { useReducedMotion } from 'motion/react'
 import { createContext, useContext, useImperativeHandle, useRef, useState, type ComponentPropsWithRef, type RefObject } from 'react'
 import { DismissIcon } from '@/components/icons/DismissIcon'
-import { ScrollView } from '@/components/primitives/ScrollView'
+import { ComboboxSuggestions, suggestionItemStyles } from '@/components/blocks/ComboboxSuggestions'
 import { fieldEditorStyles, textFieldStyles, type TextFieldStyleProps } from '@/components/primitives/textFieldStyles'
 import { useInputFormReset } from '@/components/primitives/useInputFormReset'
 
@@ -190,11 +190,6 @@ export function TagPickerInput({
   )
 }
 
-const popupTransition = {
-  scale: { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] },
-  opacity: { type: 'tween', duration: 0.083, ease: 'linear' },
-} satisfies HTMLMotionProps<'div'>['transition']
-
 export type TagPickerContentProps = {
   className?: string
   emptyLabel?: string
@@ -205,46 +200,21 @@ export function TagPickerContent({
   className, emptyLabel = 'No tags found', createLabel = (label) => `Create “${label}”`,
 }: TagPickerContentProps) {
   const context = useContext(TagPickerContext)
-  const reduceMotion = useReducedMotion()
   if (!context) throw new Error('TagPicker.Content must be inside TagPicker.Root')
   const { actionsRef, createItem } = context
 
   return (
-    <Combobox.Portal>
-      <Combobox.Positioner sideOffset={4} align="start" className="z-50 w-[min(var(--anchor-width),var(--available-width))] data-closed:pointer-events-none">
-        <Combobox.Popup
-          className={cn('flex max-h-[min(16rem,var(--available-height))] origin-(--transform-origin) flex-col rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none forced-colors:border-SystemColorButtonTextColor', className)}
-          render={(popupProps, { open }) => (
-            <motion.div
-              {...popupProps as HTMLMotionProps<'div'>}
-              inert={!open}
-              initial={!reduceMotion && open ? { opacity: 0, scale: 0.96 } : false}
-              animate={{ opacity: open ? 1 : 0, scale: open || reduceMotion ? 1 : 0.96 }}
-              transition={reduceMotion ? { duration: 0 } : popupTransition}
-              onAnimationComplete={() => {
-                if (!open) actionsRef.current?.unmount()
-              }}
-            />
-          )}
-        >
-          <ScrollView orientation="vertical" tabIndex={-1} viewportClassName="overscroll-contain" onMouseDown={(event) => {
-            if (event.target === event.currentTarget || event.target === event.currentTarget.firstElementChild) {
-              event.preventDefault()
-            }
-          }}>
-            <Combobox.Empty className="flex min-h-control-medium items-center px-3 typography-body text-TextFillColorSecondary empty:hidden" onMouseDown={(event) => event.preventDefault()}>
-              {emptyLabel}
-            </Combobox.Empty>
-            <Combobox.List>
-              {(item: TagPickerItem) => (
-                <Combobox.Item key={item.value} value={item} className="flex min-h-control-medium min-w-0 cursor-default items-center rounded-sm px-3 py-1 typography-body text-TextFillColorPrimary outline-none data-highlighted:bg-SubtleFillColorSecondary active:bg-SubtleFillColorTertiary active:text-TextFillColorSecondary forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-SystemColorHighlightColor">
-                  <span className="min-w-0 wrap-anywhere">{item === createItem ? createLabel(item.label) : item.label}</span>
-                </Combobox.Item>
-              )}
-            </Combobox.List>
-          </ScrollView>
-        </Combobox.Popup>
-      </Combobox.Positioner>
-    </Combobox.Portal>
+    <ComboboxSuggestions className={className} onExitComplete={() => actionsRef.current?.unmount()}>
+      <Combobox.Empty className="flex min-h-control-medium items-center px-3 typography-body text-TextFillColorSecondary empty:hidden" onMouseDown={(event) => event.preventDefault()}>
+        {emptyLabel}
+      </Combobox.Empty>
+      <Combobox.List>
+        {(item: TagPickerItem) => (
+          <Combobox.Item key={item.value} value={item} className={suggestionItemStyles}>
+            <span className="min-w-0 wrap-anywhere">{item === createItem ? createLabel(item.label) : item.label}</span>
+          </Combobox.Item>
+        )}
+      </Combobox.List>
+    </ComboboxSuggestions>
   )
 }

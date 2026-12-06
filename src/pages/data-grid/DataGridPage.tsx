@@ -4,7 +4,7 @@ import { Dialog } from '@/components/blocks/Dialog'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { Badge, type BadgeProps } from '@/components/primitives/Badge'
 import { Button } from '@/components/primitives/Button'
-import { ButtonGalleryLayout } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout } from '@/pages/GalleryLayout'
 import { dataGridExample, dataGridSource, dataGridStates, workItems, type WorkItem } from './dataGridPageData'
 
 const statusColors: Record<WorkItem['status'], BadgeProps['color']> = {
@@ -98,7 +98,7 @@ export function DataGridPage() {
   ] satisfies readonly DataGridColumn<WorkItem>[]
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="DataGrid"
       description="Display data in columns with optional custom cells and row selection."
       source={dataGridSource}
@@ -153,6 +153,6 @@ export function DataGridPage() {
           onSelectedRowIdsChange={setSelectedIds}
         />
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

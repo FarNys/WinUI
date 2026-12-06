@@ -4,9 +4,9 @@ import { ProgressRing } from "@/components/primitives/ProgressRing";
 import { Slider } from "@/components/primitives/Slider";
 import { ToggleSwitch } from "@/components/primitives/ToggleSwitch";
 import {
-  ButtonGalleryLayout,
-  ButtonGallerySamples,
-} from "@/pages/button/ButtonGalleryLayout";
+  GalleryLayout,
+  GallerySamples,
+} from "@/pages/GalleryLayout";
 import {
   progressRingExample,
   progressRingSizes,
@@ -18,7 +18,7 @@ export function ProgressRingPage() {
   const [active, setActive] = useState(true);
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="ProgressRing"
       description="Use a circular indicator to show task progress or to signal that an operation is still running."
       source={progressRingSource}
@@ -51,7 +51,7 @@ export function ProgressRingPage() {
         </div>
       </section>
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={progressRingSizes}
         renderSample={({ label, size }) => (
@@ -69,6 +69,6 @@ export function ProgressRingPage() {
           <LoadingButton size="xsmall" isLoading>Saving…</LoadingButton>
         </div>
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

@@ -3,6 +3,7 @@ import { cn } from 'cn'
 import type { ComponentPropsWithRef } from 'react'
 import { Link, type To } from 'react-router'
 import type { ButtonProps } from './Button'
+import { buttonSizeStyles } from './buttonSizing'
 
 const hyperlinkStyles = cva([
   'relative inline-flex max-w-full items-center justify-center rounded-sm border border-transparent text-center font-normal underline underline-offset-2 wrap-anywhere',
@@ -14,14 +15,7 @@ const hyperlinkStyles = cva([
   '[&:is(:focus-visible,[data-preview-state=focus])]:shadow-[0_0_0_1px_var(--color-FocusStrokeColorInner)]',
   'forced-colors:text-SystemColorHotlightColor forced-colors:aria-disabled:text-SystemColorGrayTextColor',
 ], {
-  variants: {
-    size: {
-      xsmall: 'min-h-control-xsmall px-2 py-[3px] text-xs',
-      small: 'min-h-control-small px-2 py-[3px] text-sm',
-      medium: 'min-h-control-medium px-3 py-[5px] text-sm',
-      large: 'min-h-control-large px-4 py-[9px] text-sm',
-    },
-  },
+  variants: { size: buttonSizeStyles },
   defaultVariants: { size: 'medium' },
 })
 

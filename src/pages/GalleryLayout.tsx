@@ -1,8 +1,8 @@
-import { CodeExample } from "@/pages/CodeExample";
+import { GalleryExample } from "@/pages/CodeExample";
 import type { ReactNode } from "react";
-import { HyperlinkButton } from "@/components/primitives/HyperlinkButton";
+import { GalleryHeader } from "@/pages/GalleryHeader";
 
-type ButtonGalleryLayoutProps = {
+type GalleryLayoutProps = {
   title: string;
   description: string;
   source: string;
@@ -14,39 +14,26 @@ type ButtonGalleryLayoutProps = {
 const panelStyle =
   "rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault";
 
-export function ButtonGalleryLayout({
+export function GalleryLayout({
   title,
   description,
   source,
   sourceLabel = "WinUI Gallery",
   example,
   children,
-}: ButtonGalleryLayoutProps) {
+}: GalleryLayoutProps) {
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large wrap-anywhere">{title}</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          {description}
-        </p>
-        <HyperlinkButton href={source} className="mt-3">
-          {sourceLabel}
-        </HyperlinkButton>
-      </header>
+      <GalleryHeader title={title} description={description} sources={[{ label: sourceLabel, href: source }]} />
 
       {children}
 
-      <details className={`${panelStyle} text-sm`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          React example
-        </summary>
-        <CodeExample className="mx-4 mb-4">{example}</CodeExample>
-      </details>
+      <GalleryExample>{example}</GalleryExample>
     </div>
   );
 }
 
-export function ButtonGallerySamples<Sample extends { label: string }>({
+export function GallerySamples<Sample extends { label: string }>({
   title,
   samples,
   renderSample,

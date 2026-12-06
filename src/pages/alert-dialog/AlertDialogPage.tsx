@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { AlertDialog } from "@/components/blocks/AlertDialog";
 import { StatusIcon } from "@/components/icons/StatusIcon";
 import { Button } from "@/components/primitives/Button";
-import { ButtonGalleryLayout } from "@/pages/button/ButtonGalleryLayout";
+import { GalleryLayout } from "@/pages/GalleryLayout";
 import { alertDialogExample, alertDialogSource } from "./alertDialogPageData";
 
 export function AlertDialogPage() {
@@ -10,7 +10,7 @@ export function AlertDialogPage() {
   const cancelButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="AlertDialog"
       description="Ask for a response to an important message in a centered modal. Clicking outside keeps the alert open."
       source={alertDialogSource}
@@ -62,6 +62,6 @@ export function AlertDialogPage() {
           </p>
         </div>
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

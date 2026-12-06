@@ -1,11 +1,10 @@
-import type { Popover as BasePopover } from '@base-ui/react/popover'
 import { cn } from 'cn'
-import { createContext, useContext, useId, useMemo, useRef, useState, type ComponentPropsWithRef, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, useRef, type ReactNode } from 'react'
 import { Calendar, type CalendarProps } from '@/components/blocks/Calendar'
 import { Popover, type PopoverContentProps } from '@/components/blocks/Popover'
 import { CalendarIcon } from '@/components/icons/CalendarIcon'
-import { Button, type ButtonProps } from '@/components/primitives/Button'
-import { useInputFormReset } from '@/components/primitives/useInputFormReset'
+import { PickerLabel, PickerTrigger, type PickerLabelProps, type PickerTriggerProps } from '@/components/blocks/PickerField'
+import { usePickerField } from '@/components/blocks/usePickerField'
 
 type CalendarOptions = Pick<CalendarProps, 'minDate' | 'maxDate' | 'isDateDisabled' | 'weekStartsOn' | 'defaultMonth' | 'locale' | 'dir'>
 
@@ -49,33 +48,20 @@ export function DatePickerRoot({
   children, id, value, defaultValue = null, onValueChange, disabled = false, name, form,
   locale = 'en-US', ...calendarOptions
 }: DatePickerRootProps) {
-  const generatedId = useId()
-  const triggerId = id ?? generatedId
-  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
-  const selected = value === undefined ? uncontrolledValue : value
-  const [open, setOpen] = useState(false)
-  const actionsRef = useRef<BasePopover.Root.Actions>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const { triggerId, selected, setSelected, open, setOpen, actionsRef, inputRef, close } = usePickerField({ id, value, defaultValue, disabled, form })
   const formValue = selected ? serializeDate(selected) : ''
-
-  if (disabled && open) setOpen(false)
-
-  useInputFormReset(inputRef, form, () => {
-    if (value === undefined) setUncontrolledValue(defaultValue)
-    if (open) actionsRef.current?.close()
-  })
 
   function selectDate(date: Date) {
     if (serializeDate(date) !== formValue) {
-      if (value === undefined) setUncontrolledValue(date)
+      setSelected(date)
       onValueChange?.(new Date(date))
     }
-    actionsRef.current?.close()
+    close()
   }
 
   return (
     <DatePickerContext.Provider value={{ triggerId, value: selected, disabled, calendarOptions: { ...calendarOptions, locale }, selectDate }}>
-      <Popover.Root open={open && !disabled} onOpenChange={setOpen} triggerId={triggerId} actionsRef={actionsRef}>
+      <Popover.Root open={open} onOpenChange={setOpen} triggerId={triggerId} actionsRef={actionsRef}>
         {children}
       </Popover.Root>
       <input ref={inputRef} type="hidden" name={name} form={form} value={formValue} disabled={disabled} />
@@ -83,45 +69,31 @@ export function DatePickerRoot({
   )
 }
 
-export type DatePickerLabelProps = Omit<ComponentPropsWithRef<'label'>, 'htmlFor'>
+export type DatePickerLabelProps = PickerLabelProps
 
-export function DatePickerLabel({ className, ...props }: DatePickerLabelProps) {
+export function DatePickerLabel(props: DatePickerLabelProps) {
   const { triggerId } = useDatePicker()
-  return <label {...props} htmlFor={triggerId} className={cn('mb-2 block typography-body', className)} />
+  return <PickerLabel {...props} triggerId={triggerId} />
 }
 
-export type DatePickerTriggerProps = Omit<ButtonProps,
-  'id' | 'disabled' | 'children' | 'type' | 'variant' | 'icon' | 'startIcon' | 'endIcon' | 'name' | 'form' | 'value'
-> & {
-  placeholder?: string
-}
+export type DatePickerTriggerProps = PickerTriggerProps
 
-export function DatePickerTrigger({
-  className, placeholder = 'Select a date', 'aria-describedby': describedBy, ...props
-}: DatePickerTriggerProps) {
+export function DatePickerTrigger({ placeholder = 'Select a date', ...props }: DatePickerTriggerProps) {
   const { triggerId, disabled, value, calendarOptions: { locale, dir } } = useDatePicker()
-  const valueId = useId()
   const formatter = useMemo(() => new Intl.DateTimeFormat(locale, {
     calendar: 'gregory', year: 'numeric', month: 'numeric', day: 'numeric',
   }), [locale])
 
   return (
-    <Popover.Trigger
-      id={triggerId}
+    <PickerTrigger
+      dir={dir}
+      {...props}
+      triggerId={triggerId}
       disabled={disabled}
-      render={
-        <Button
-          dir={dir}
-          {...props}
-          className={cn('w-full min-w-0 justify-between text-start enabled:data-placeholder:text-TextFillColorSecondary', className)}
-          endIcon={<CalendarIcon />}
-          data-placeholder={value ? undefined : ''}
-          aria-describedby={value ? [describedBy, valueId].filter(Boolean).join(' ') : describedBy}
-        />
-      }
-    >
-      <span id={valueId} className="min-w-0 truncate">{value ? formatter.format(value) : placeholder}</span>
-    </Popover.Trigger>
+      value={value ? formatter.format(value) : ''}
+      placeholder={placeholder}
+      endIcon={<CalendarIcon />}
+    />
   )
 }
 

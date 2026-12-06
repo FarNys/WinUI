@@ -1,20 +1,25 @@
 import { cn } from 'cn'
 import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
-import { useLayoutEffect, useRef, useState, type ComponentPropsWithRef } from 'react'
+import { useImperativeHandle, useLayoutEffect, useRef, useState, type ComponentPropsWithRef } from 'react'
 import { fieldContentStyles, fieldEditorStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
+import { useInputFormReset } from './useInputFormReset'
 
 export type TextareaBoxProps = Omit<ComponentPropsWithRef<'textarea'>, 'wrap' | 'spellCheck' | 'autoCorrect'> & TextFieldStyleProps
 
 const wrappingStyles = 'whitespace-pre-wrap [overflow-wrap:anywhere]'
 
 export function TextareaBox({
-  className, style, size, rows = 1, value, defaultValue, onInput, form, dir, 'data-preview-state': previewState, ...props
+  className, style, size, rows = 1, value, defaultValue, onInput, form, dir, ref, 'data-preview-state': previewState, ...props
 }: TextareaBoxProps) {
-  const fieldRef = useRef<HTMLDivElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
   const mirrorRef = useRef<HTMLDivElement>(null)
   const [text, setText] = useState(() => String(defaultValue ?? ''))
   const height = useMotionValue<number | 'auto'>('auto')
   const reducedMotion = useReducedMotion()
+  useImperativeHandle(ref, () => textareaRef.current!, [])
+  useInputFormReset(textareaRef, form, () => {
+    if (value === undefined && textareaRef.current) setText(textareaRef.current.value)
+  })
 
   useLayoutEffect(() => {
     const mirror = mirrorRef.current!
@@ -42,27 +47,8 @@ export function TextareaBox({
     }
   }, [height, reducedMotion])
 
-  useLayoutEffect(() => {
-    const textarea = fieldRef.current?.querySelector('textarea')
-    const owner = textarea?.form
-    if (!textarea || !owner || value !== undefined) return
-
-    let frame = 0
-    const syncAfterReset = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => setText(textarea.value))
-    }
-
-    owner.addEventListener('reset', syncAfterReset)
-    return () => {
-      owner.removeEventListener('reset', syncAfterReset)
-      cancelAnimationFrame(frame)
-    }
-  }, [form, value])
-
   return (
     <motion.div
-      ref={fieldRef}
       className={cn(textFieldStyles({ size }), className)}
       style={{ ...style, height }}
       dir={dir}
@@ -80,6 +66,7 @@ export function TextareaBox({
       </div>
       <textarea
         {...props}
+        ref={textareaRef}
         form={form}
         rows={rows}
         dir={dir}

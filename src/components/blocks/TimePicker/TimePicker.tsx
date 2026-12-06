@@ -1,13 +1,13 @@
-import type { Popover as BasePopover } from '@base-ui/react/popover'
 import { cn } from 'cn'
 import {
   createContext, useContext, useId, useLayoutEffect, useRef, useState,
-  type ComponentPropsWithRef, type KeyboardEvent, type ReactNode, type RefObject,
+  type KeyboardEvent, type ReactNode, type RefObject,
 } from 'react'
 import { Popover, type PopoverContentProps } from '@/components/blocks/Popover'
 import { ClockIcon } from '@/components/icons/ClockIcon'
-import { Button, type ButtonProps } from '@/components/primitives/Button'
-import { useInputFormReset } from '@/components/primitives/useInputFormReset'
+import { Button } from '@/components/primitives/Button'
+import { PickerLabel, PickerTrigger, type PickerLabelProps, type PickerTriggerProps } from '@/components/blocks/PickerField'
+import { usePickerField } from '@/components/blocks/usePickerField'
 import { ScrollView } from '@/components/primitives/ScrollView'
 
 const hourCount = 24
@@ -49,22 +49,9 @@ function useTimePicker() {
 export function TimePickerRoot({
   children, id, value, defaultValue = null, onValueChange, disabled = false, name, form,
 }: TimePickerRootProps) {
-  const generatedId = useId()
-  const triggerId = id ?? generatedId
-  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
-  const current = value === undefined ? uncontrolledValue : value
+  const { triggerId, selected: current, setSelected, open, setOpen, actionsRef, inputRef, close } = usePickerField({ id, value, defaultValue, disabled, form })
   const selected = current && timePattern.test(current) ? current : ''
-  const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState<TimeParts>({ hour: 0, minute: 0 })
-  const actionsRef = useRef<BasePopover.Root.Actions>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  if (disabled && open) setOpen(false)
-
-  useInputFormReset(inputRef, form, () => {
-    if (value === undefined) setUncontrolledValue(defaultValue)
-    if (open) actionsRef.current?.close()
-  })
 
   function handleOpenChange(next: boolean) {
     if (next) setDraft({ hour: Number(selected.slice(0, 2)), minute: Number(selected.slice(3)) })
@@ -78,15 +65,15 @@ export function TimePickerRoot({
   function applyTime({ hour, minute }: TimeParts) {
     const next = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
     if (next !== selected) {
-      if (value === undefined) setUncontrolledValue(next)
+      setSelected(next)
       onValueChange?.(next)
     }
-    actionsRef.current?.close()
+    close()
   }
 
   return (
     <TimePickerContext.Provider value={{ triggerId, value: selected, disabled, draft, updateDraft, applyTime }}>
-      <Popover.Root open={open && !disabled} onOpenChange={handleOpenChange} triggerId={triggerId} actionsRef={actionsRef}>
+      <Popover.Root open={open} onOpenChange={handleOpenChange} triggerId={triggerId} actionsRef={actionsRef}>
         {children}
       </Popover.Root>
       <input ref={inputRef} type="hidden" name={name} form={form} value={selected} disabled={disabled} />
@@ -94,41 +81,28 @@ export function TimePickerRoot({
   )
 }
 
-export type TimePickerLabelProps = Omit<ComponentPropsWithRef<'label'>, 'htmlFor'>
+export type TimePickerLabelProps = PickerLabelProps
 
-export function TimePickerLabel({ className, ...props }: TimePickerLabelProps) {
+export function TimePickerLabel(props: TimePickerLabelProps) {
   const { triggerId } = useTimePicker()
-  return <label {...props} htmlFor={triggerId} className={cn('mb-2 block typography-body', className)} />
+  return <PickerLabel {...props} triggerId={triggerId} />
 }
 
-export type TimePickerTriggerProps = Omit<ButtonProps,
-  'id' | 'disabled' | 'children' | 'type' | 'variant' | 'icon' | 'startIcon' | 'endIcon' | 'name' | 'form' | 'value'
-> & {
-  placeholder?: string
-}
+export type TimePickerTriggerProps = PickerTriggerProps
 
-export function TimePickerTrigger({
-  className, placeholder = 'Select a time', 'aria-describedby': describedBy, ...props
-}: TimePickerTriggerProps) {
+export function TimePickerTrigger({ placeholder = 'Select a time', ...props }: TimePickerTriggerProps) {
   const { triggerId, disabled, value } = useTimePicker()
-  const valueId = useId()
-
   return (
-    <Popover.Trigger
-      id={triggerId}
+    <PickerTrigger
+      {...props}
+      triggerId={triggerId}
       disabled={disabled}
-      render={
-        <Button
-          {...props}
-          className={cn('w-full min-w-0 justify-between text-start enabled:data-placeholder:text-TextFillColorSecondary', className)}
-          endIcon={<ClockIcon />}
-          data-placeholder={value ? undefined : ''}
-          aria-describedby={value ? [describedBy, valueId].filter(Boolean).join(' ') : describedBy}
-        />
-      }
-    >
-      <bdi id={valueId} className="min-w-0 truncate tabular-nums">{value || placeholder}</bdi>
-    </Popover.Trigger>
+      value={value}
+      placeholder={placeholder}
+      endIcon={<ClockIcon />}
+      valueAs="bdi"
+      valueClassName="tabular-nums"
+    />
   )
 }
 

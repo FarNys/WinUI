@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { AppBarButton } from '@/components/primitives/AppBarButton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonStates } from '@/pages/button/buttonPageData'
 import { appBarButtonExample, appBarButtonPositions, appBarButtonSource } from './appBarButtonPageData'
 
@@ -13,14 +13,14 @@ export function AppBarButtonPage() {
   }
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="AppBarButton"
       description="Run a toolbar command with an icon and a short label. Use the compact layout when space is limited."
       source={appBarButtonSource}
       example={appBarButtonExample}
     >
       <div className="space-y-3">
-        <ButtonGallerySamples
+        <GallerySamples
           title="Label placement"
           samples={appBarButtonPositions}
           renderSample={({ value }) => (
@@ -32,7 +32,7 @@ export function AppBarButtonPage() {
         </p>
       </div>
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="States"
         samples={buttonStates}
         renderSample={({ preview, disabled }) => (
@@ -47,6 +47,6 @@ export function AppBarButtonPage() {
           </div>
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

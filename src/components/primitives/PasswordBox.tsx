@@ -1,7 +1,8 @@
 import { cn } from 'cn'
 import { useEffect, useImperativeHandle, useRef, useState, type ComponentPropsWithRef, type KeyboardEvent } from 'react'
 import { EyeIcon } from '@/components/icons/EyeIcon'
-import { fieldActionStyles, fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
+import { TextFieldAction } from './TextFieldAction'
+import { fieldContentStyles, fieldEditorStyles, singleLineEditorStyles, singleLineFieldStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
 
 export type PasswordBoxProps = Omit<ComponentPropsWithRef<'input'>, 'size' | 'type' | 'spellCheck' | 'autoCorrect'> & TextFieldStyleProps & {
   revealLabel?: string
@@ -64,10 +65,9 @@ export function PasswordBox({
         className={cn(fieldContentStyles, fieldEditorStyles, singleLineEditorStyles)}
       />
       {canShowButton && (
-        <button
-          type="button"
+        <TextFieldAction
+          icon={<EyeIcon />}
           aria-label={revealLabel}
-          className={fieldActionStyles}
           onPointerDown={(event) => {
             if (!event.isPrimary || event.button !== 0) return
 
@@ -81,9 +81,7 @@ export function PasswordBox({
           onKeyDown={(event) => handlePeekKey(event, true)}
           onKeyUp={(event) => handlePeekKey(event, false)}
           onBlur={() => setIsPeeking(false)}
-        >
-          <EyeIcon />
-        </button>
+        />
       )}
     </div>
   )

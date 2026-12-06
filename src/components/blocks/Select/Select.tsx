@@ -1,7 +1,7 @@
 import { Select as BaseSelect } from '@base-ui/react/select'
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react'
+import { PopupMotion, optionPopupStyles } from '@/components/blocks/PopupMotion'
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from 'react'
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
 import { Button, type ButtonProps } from '@/components/primitives/Button'
@@ -23,11 +23,6 @@ const itemStyles = cva([
   'forced-colors:focus-visible:outline-SystemColorHighlightColor forced-colors:data-selected:before:forced-color-adjust-none',
   'forced-colors:data-selected:before:bg-SystemColorHighlightColor forced-colors:data-selected:data-disabled:before:bg-SystemColorGrayTextColor',
 ], { variants: { size: inputControlSizes } })
-
-const popupTransition = {
-  scale: { type: 'tween', duration: 0.167, ease: [0, 0, 0, 1] },
-  opacity: { type: 'tween', duration: 0.083, ease: 'linear' },
-} satisfies HTMLMotionProps<'div'>['transition']
 
 export type SelectRootProps<Value> = Omit<BaseSelect.Root.Props<Value>, 'multiple'> & {
   size?: SelectSize
@@ -81,9 +76,7 @@ export type SelectContentProps = Omit<ComponentPropsWithRef<typeof BaseSelect.Po
     container?: BaseSelect.Portal.Props['container']
   }
 
-export function SelectContent({ align = 'start', side, sideOffset = 4, className, container, children, onScroll, ...props }: SelectContentProps) {
-  const reduceMotion = useReducedMotion()
-
+export function SelectContent({ align = 'start', side, sideOffset = 4, className, container, children, onScroll, onScrollCapture, ...props }: SelectContentProps) {
   return (
     <BaseSelect.Portal container={container}>
       <BaseSelect.Positioner
@@ -95,22 +88,12 @@ export function SelectContent({ align = 'start', side, sideOffset = 4, className
       >
         <BaseSelect.Popup
           {...props}
-          className={cn(
-            'flex max-h-[min(16rem,var(--available-height))] origin-(--transform-origin) flex-col',
-            'rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault p-1 shadow-lg outline-none',
-            'forced-colors:border-SystemColorButtonTextColor',
-            className,
-          )}
-          render={(popupProps, { open }) => (
-            <motion.div
-              {...popupProps as HTMLMotionProps<'div'>}
-              initial={!reduceMotion && open ? { opacity: 0, scale: 0.96 } : false}
-              animate={{ opacity: open ? 1 : 0, scale: open || reduceMotion ? 1 : 0.96 }}
-              transition={reduceMotion ? { duration: 0 } : popupTransition}
-            />
+          className={cn(optionPopupStyles, className)}
+          render={(elementProps, { open }) => (
+            <PopupMotion elementProps={elementProps} open={open} />
           )}
         >
-          <BaseSelect.List onScroll={onScroll} render={<ScrollView tabIndex={-1} viewportClassName="overscroll-contain" />}>
+          <BaseSelect.List onScroll={onScroll} onScrollCapture={onScrollCapture} render={<ScrollView orientation="vertical" tabIndex={-1} viewportClassName="overscroll-contain" />}>
             {children}
           </BaseSelect.List>
         </BaseSelect.Popup>

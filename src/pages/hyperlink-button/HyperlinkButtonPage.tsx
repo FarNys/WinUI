@@ -1,8 +1,8 @@
 import { HyperlinkButton } from "@/components/primitives/HyperlinkButton";
 import {
-  ButtonGalleryLayout,
-  ButtonGallerySamples,
-} from "@/pages/button/ButtonGalleryLayout";
+  GalleryLayout,
+  GallerySamples,
+} from "@/pages/GalleryLayout";
 import { buttonSizes, buttonStates } from "@/pages/button/buttonPageData";
 import {
   hyperlinkButtonExample,
@@ -11,13 +11,13 @@ import {
 
 export function HyperlinkButtonPage() {
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="HyperlinkButton"
       description="Navigate to a page or website using a link with a button-sized target."
       source={hyperlinkButtonSource}
       example={hyperlinkButtonExample}
     >
-      <ButtonGallerySamples
+      <GallerySamples
         title="States"
         samples={buttonStates}
         renderSample={({ preview, disabled }) => (
@@ -36,7 +36,7 @@ export function HyperlinkButtonPage() {
           </div>
         )}
       />
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ value }) => (
@@ -45,6 +45,6 @@ export function HyperlinkButtonPage() {
           </HyperlinkButton>
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

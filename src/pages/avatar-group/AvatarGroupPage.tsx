@@ -1,18 +1,18 @@
 import { AvatarGroup } from '@/components/blocks/AvatarGroup'
 import { avatarSizes } from '@/pages/avatar/avatarPageData'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { avatarGroupExample, avatarGroupLayouts, avatarGroupMembers, avatarGroupSource } from './avatarGroupPageData'
 
 export function AvatarGroupPage() {
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="AvatarGroup"
       description="Show members side by side or in a compact stack. Open the count to see additional members."
       source={avatarGroupSource}
       sourceLabel="Fluent 2 Avatar group"
       example={avatarGroupExample}
     >
-      <ButtonGallerySamples
+      <GallerySamples
         title="Layouts"
         samples={avatarGroupLayouts}
         renderSample={({ label, layout }) => (
@@ -26,11 +26,11 @@ export function AvatarGroupPage() {
           />
         )}
       />
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={avatarSizes}
         renderSample={({ size }) => <AvatarGroup aria-label="Team members" items={avatarGroupMembers.slice(0, 2)} size={size} />}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

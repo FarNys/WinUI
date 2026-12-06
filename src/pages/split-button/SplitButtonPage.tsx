@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SplitButton, type SplitButtonRootProps } from '@/components/blocks/SplitButton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonMenuVariants, buttonSizes } from '@/pages/button/buttonPageData'
 import { alternativeExportFormats, defaultExportFormat, splitButtonExample, splitButtonSource } from './splitButtonPageData'
 
@@ -26,14 +26,14 @@ export function SplitButtonPage() {
   const [format, setFormat] = useState<ExportFormat>()
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="SplitButton"
       description="Run the primary action from the main button or open a menu of related actions with the arrow."
       source={splitButtonSource}
       example={splitButtonExample}
     >
       <div className="space-y-3">
-        <ButtonGallerySamples
+        <GallerySamples
           title="Variants"
           samples={buttonMenuVariants}
           renderSample={({ variant, disabled }) => <ExportButton variant={variant} disabled={disabled} onExport={setFormat} />}
@@ -42,11 +42,11 @@ export function SplitButtonPage() {
           {format ? `Last export action: ${format}` : 'Try Export PDF or choose another format from the menu.'}
         </p>
       </div>
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ value }) => <ExportButton size={value} onExport={setFormat} />}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

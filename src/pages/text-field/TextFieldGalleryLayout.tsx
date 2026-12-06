@@ -1,11 +1,10 @@
-import { CodeExample } from "@/pages/CodeExample";
+import { GalleryHeader } from '@/pages/GalleryHeader'
+import { GalleryExample } from "@/pages/CodeExample";
 import type { ReactNode } from "react";
 import type { TextFieldStyleProps } from "@/components/primitives/textFieldStyles";
 
 const panel =
   "rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault";
-const link =
-  "rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary";
 
 type TextFieldGalleryLayoutProps = {
   name: ReactNode;
@@ -28,15 +27,11 @@ export function TextFieldGalleryLayout({
 }: TextFieldGalleryLayoutProps) {
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="text-[40px]/[52px] font-semibold">{name}</h1>
-        <p className="mt-2 max-w-2xl text-lg/6 text-TextFillColorSecondary">
-          {description}
-        </p>
-        <a href={source} className={`${link} mt-4 inline-block text-sm`}>
-          WinUI Gallery
-        </a>
-      </header>
+      <GalleryHeader
+        title={name}
+        description={description}
+        sources={[{ label: "WinUI Gallery", href: source }]}
+      />
 
       <section aria-labelledby="field-example-title">
         <h2 id="field-example-title" className="mb-3 text-xl font-semibold">
@@ -47,14 +42,7 @@ export function TextFieldGalleryLayout({
 
       {children}
 
-      <details className={`${panel} text-sm`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          React example
-        </summary>
-        <div className="px-4 pb-4">
-          <CodeExample>{example}</CodeExample>
-        </div>
-      </details>
+      <GalleryExample>{example}</GalleryExample>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { Button } from "@/components/primitives/Button";
 import { HyperlinkButton } from "@/components/primitives/HyperlinkButton";
 import { ProgressRing } from "@/components/primitives/ProgressRing";
 import { Toast } from "@/components/blocks/Toast";
-import { ButtonGalleryLayout } from "@/pages/button/ButtonGalleryLayout";
+import { GalleryLayout } from "@/pages/GalleryLayout";
 import {
   toastAppearances,
   toastExample,
@@ -78,7 +78,7 @@ export function ToastPage() {
   }
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Toast"
       description="Show temporary feedback about an action or a change in the app. Press F6 to move focus to visible toasts."
       source={toastSource}
@@ -162,6 +162,6 @@ export function ToastPage() {
       <HyperlinkButton href={toastFigmaSource}>
         Fluent 2 Web Figma reference
       </HyperlinkButton>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   );
 }

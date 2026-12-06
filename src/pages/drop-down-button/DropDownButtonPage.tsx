@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { DropDownButton, type DropDownButtonTriggerProps } from '@/components/blocks/DropDownButton'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonMenuVariants, buttonSizes } from '@/pages/button/buttonPageData'
 import { dropDownButtonActions, dropDownButtonExample, dropDownButtonSource } from './dropDownButtonPageData'
 
@@ -25,14 +25,14 @@ export function DropDownButtonPage() {
   const [action, setAction] = useState<Action>()
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="DropDownButton"
       description="Open a single command menu from a button. A MenuBar groups several top-level menus, such as File, Edit, and View."
       source={dropDownButtonSource}
       example={dropDownButtonExample}
     >
       <div className="space-y-3">
-        <ButtonGallerySamples
+        <GallerySamples
           title="Variants"
           samples={buttonMenuVariants}
           renderSample={({ variant, disabled }) => <ActionMenu variant={variant} disabled={disabled} onAction={setAction} />}
@@ -41,11 +41,11 @@ export function DropDownButtonPage() {
           {action ? `Last action: ${action}` : 'Choose an action from any menu.'}
         </p>
       </div>
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ value }) => <ActionMenu size={value} onAction={setAction} />}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

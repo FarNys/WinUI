@@ -8,10 +8,9 @@ import {
   type ComponentPropsWithRef,
   type ReactNode,
 } from "react";
-import { AnimatedCheckIcon } from "@/components/icons/AnimatedCheckIcon";
+import { CheckboxIndicator } from "@/components/primitives/CheckboxIndicator";
 import {
   selectionControlStyles,
-  selectionIndicator,
   type InputControlStyleProps,
 } from "@/components/primitives/inputControlStyles";
 import { useInputFormReset } from "@/components/primitives/useInputFormReset";
@@ -101,18 +100,7 @@ export function Checkbox({
         aria-checked={mixed ? "mixed" : undefined}
         onChange={handleChange}
       />
-      <span
-        aria-hidden
-        className={cn(
-          selectionIndicator,
-          "size-5 rounded-sm text-(--selection-ink) peer-checked:border-transparent peer-checked:bg-(--selection-accent) peer-indeterminate:border-transparent peer-indeterminate:bg-(--selection-accent)",
-          "motion-safe:transition-colors motion-safe:duration-[167ms] motion-safe:ease-[cubic-bezier(0.55,0.55,0,1)]",
-        )}
-      >
-        <AnimatedCheckIcon
-          state={mixed ? "indeterminate" : current ? "checked" : "unchecked"}
-        />
-      </span>
+      <CheckboxIndicator state={mixed ? "indeterminate" : current ? "checked" : "unchecked"} />
       {children != null && <span className="wrap-anywhere">{children}</span>}
     </label>
   );

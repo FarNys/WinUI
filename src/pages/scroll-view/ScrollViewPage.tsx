@@ -1,4 +1,5 @@
-import { CodeExample } from "@/pages/CodeExample";
+import { GalleryHeader } from '@/pages/GalleryHeader'
+import { GalleryExample } from "@/pages/CodeExample";
 import { useState } from "react";
 import { ScrollView } from "@/components/primitives/ScrollView";
 import { ToggleSwitch } from "@/components/primitives/ToggleSwitch";
@@ -11,8 +12,6 @@ import {
   workspaceFolders,
 } from "./scrollViewPageData";
 
-const linkStyle =
-  "rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary";
 const panelStyle =
   "min-w-0 rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault";
 const viewportStyle =
@@ -25,19 +24,11 @@ export function ScrollViewPage() {
 
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">ScrollView</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Scroll through content that extends beyond a viewport.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 typography-body">
-          {scrollViewSources.map(({ label, href }) => (
-            <a key={href} className={linkStyle} href={href}>
-              {label}
-            </a>
-          ))}
-        </div>
-      </header>
+      <GalleryHeader
+        title="ScrollView"
+        description="Scroll through content that extends beyond a viewport."
+        sources={scrollViewSources}
+      />
 
       <section aria-labelledby="scroll-view-examples">
         <h2 id="scroll-view-examples" className="typography-subtitle">
@@ -145,15 +136,16 @@ export function ScrollViewPage() {
         </div>
       </section>
 
-      <details className={`${panelStyle} typography-body`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          React example
-        </summary>
-        <p className="mx-4 mb-3 text-TextFillColorSecondary">
-          Set a height or max height to allow vertical scrolling.
-        </p>
-        <CodeExample className="mx-4 mb-4" preClassName="typography-caption">{scrollViewExample}</CodeExample>
-      </details>
+      <GalleryExample
+        preClassName="typography-caption"
+        notes={(
+          <p className="text-TextFillColorSecondary">
+            Set a height or max height to allow vertical scrolling.
+          </p>
+        )}
+      >
+        {scrollViewExample}
+      </GalleryExample>
     </div>
   );
 }

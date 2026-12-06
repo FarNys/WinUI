@@ -1,18 +1,15 @@
+import { GalleryHeader } from '@/pages/GalleryHeader'
 import { CodeExample } from '@/pages/CodeExample'
-import { typographyExample, typographyStyles } from './typographyPageData'
+import { typographyExample, typographySource, typographyStyles } from './typographyPageData'
 
 export function TypographyPage() {
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">Typography</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Apply a WinUI text style to any heading, label, or paragraph.
-        </p>
-        <a className="mt-4 inline-block rounded-sm typography-body text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary" href="https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography#type-ramp">
-          Windows typography guidance
-        </a>
-      </header>
+      <GalleryHeader
+        title="Typography"
+        description="Apply a WinUI text style to any heading, label, or paragraph."
+        sources={[{ label: "Windows typography guidance", href: typographySource }]}
+      />
 
       <section aria-labelledby="typography-scale">
         <h2 id="typography-scale" className="mb-4 typography-subtitle">Type scale</h2>

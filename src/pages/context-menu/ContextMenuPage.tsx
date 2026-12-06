@@ -1,3 +1,4 @@
+import { GalleryHeader } from '@/pages/GalleryHeader'
 import { cn } from 'cn'
 import { useState } from 'react'
 import { ContextMenu } from '@/components/blocks/ContextMenu'
@@ -6,10 +7,9 @@ import { GridIcon } from '@/components/icons/GridIcon'
 import { RefreshIcon } from '@/components/icons/RefreshIcon'
 import { SortIcon } from '@/components/icons/SortIcon'
 import { UndoIcon } from '@/components/icons/UndoIcon'
-import { CodeExample } from '@/pages/CodeExample'
+import { GalleryExample } from '@/pages/CodeExample'
 import { contextMenuExample, contextMenuSources, initialFolders, sortOptions, viewOptions } from './contextMenuPageData'
 
-const linkStyle = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 const iconStyle = 'text-AccentTextFillColorPrimary group-data-disabled:opacity-40 group-data-highlighted:forced-colors:text-inherit'
 
 export function ContextMenuPage() {
@@ -36,15 +36,11 @@ export function ContextMenuPage() {
 
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">ContextMenu</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Show commands related to an item or area.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {contextMenuSources.map(({ label, href }) => <a key={href} className={linkStyle} href={href}>{label}</a>)}
-        </div>
-      </header>
+      <GalleryHeader
+        title="ContextMenu"
+        description="Show commands related to an item or area."
+        sources={contextMenuSources}
+      />
 
       <section aria-labelledby="context-menu-example">
         <h2 id="context-menu-example" className="typography-subtitle">Workspace commands</h2>
@@ -132,12 +128,7 @@ export function ContextMenuPage() {
         <p role="status" className="mt-3 min-h-5 typography-body text-TextFillColorSecondary">{message}</p>
       </section>
 
-      <details className="rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault text-sm">
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          React example
-        </summary>
-        <CodeExample className="mx-4 mb-4">{contextMenuExample}</CodeExample>
-      </details>
+      <GalleryExample>{contextMenuExample}</GalleryExample>
     </div>
   )
 }

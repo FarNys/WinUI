@@ -1,9 +1,9 @@
-import { CodeExample } from '@/pages/CodeExample'
+import { GalleryHeader } from '@/pages/GalleryHeader'
+import { GalleryExample } from '@/pages/CodeExample'
 import { useState } from 'react'
 import { MenuBar } from '@/components/blocks/MenuBar'
 import { fileCommands, menuBarExample, menuBarSources, recentFiles, secondaryMenus } from './menuBarPageData'
 
-const linkStyle = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 const panelStyle = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
 
 export function MenuBarPage() {
@@ -11,15 +11,11 @@ export function MenuBarPage() {
 
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="text-[40px]/[52px] font-semibold">MenuBar</h1>
-        <p className="mt-2 max-w-2xl text-lg/6 text-TextFillColorSecondary">
-          Organize commands in a row of menus. Use groups for related commands and submenus for additional options.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          {menuBarSources.map(({ label, href }) => <a key={href} className={linkStyle} href={href}>{label}</a>)}
-        </div>
-      </header>
+      <GalleryHeader
+        title="MenuBar"
+        description="Organize commands in a row of menus. Use groups for related commands and submenus for additional options."
+        sources={menuBarSources}
+      />
 
       <section aria-labelledby="menu-bar-example">
         <h2 id="menu-bar-example" className="text-xl font-semibold">Document commands</h2>
@@ -69,12 +65,7 @@ export function MenuBarPage() {
         </div>
       </section>
 
-      <details className={`${panelStyle} text-sm`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          React example
-        </summary>
-        <CodeExample className="mx-4 mb-4">{menuBarExample}</CodeExample>
-      </details>
+      <GalleryExample>{menuBarExample}</GalleryExample>
     </div>
   )
 }

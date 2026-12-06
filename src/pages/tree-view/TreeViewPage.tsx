@@ -1,22 +1,18 @@
-import { CodeExample } from '@/pages/CodeExample'
+import { GalleryHeader } from '@/pages/GalleryHeader'
+import { GalleryExample } from '@/pages/CodeExample'
 import { TreeView } from '@/components/blocks/TreeView'
 import { projectFiles, sizeNodes, treeViewExample, treeViewSizes, treeViewSources } from './treeViewPageData'
 
 const surface = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
-const sourceLink = 'rounded-sm text-AccentTextFillColorPrimary underline underline-offset-2 hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 
 export function TreeViewPage() {
   return (
     <div className="space-y-10">
-      <header>
-        <h1 className="typography-title-large">TreeView</h1>
-        <p className="mt-2 max-w-2xl typography-body-large text-TextFillColorSecondary">
-          Browse and select items in a hierarchy. Expand a branch to see the items it contains.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 typography-body">
-          {treeViewSources.map(({ label, href }) => <a key={href} className={sourceLink} href={href}>{label}</a>)}
-        </div>
-      </header>
+      <GalleryHeader
+        title="TreeView"
+        description="Browse and select items in a hierarchy. Expand a branch to see the items it contains."
+        sources={treeViewSources}
+      />
 
       <section aria-labelledby="tree-view-example">
         <h2 id="tree-view-example" className="typography-subtitle">Project files</h2>
@@ -47,10 +43,7 @@ export function TreeViewPage() {
         </ul>
       </section>
 
-      <details className={`${surface} typography-body`}>
-        <summary className="cursor-pointer rounded-lg px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">React example</summary>
-        <CodeExample className="mx-4 mb-4">{treeViewExample}</CodeExample>
-      </details>
+      <GalleryExample>{treeViewExample}</GalleryExample>
     </div>
   )
 }

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { DismissIcon } from '@/components/icons/DismissIcon'
 import { StatusIcon } from '@/components/icons/StatusIcon'
+import { Button } from '@/components/primitives/Button'
 import { NotificationViewport, type NotificationPlacement } from '@/components/primitives/NotificationViewport'
 import { ProgressBar } from '@/components/primitives/ProgressBar'
 
@@ -75,12 +76,22 @@ function ToastSurface({
   const Description = dismiss ? BaseToast.Description : 'div'
   const inverted = appearance === 'inverted'
   const defaultIcon = intent && intentIcons[intent]
+  const dismissButton = dismissible && (
+    <Button
+      variant="subtle"
+      size="xsmall"
+      icon={<DismissIcon />}
+      aria-label={dismissLabel}
+      className="min-h-0 text-inherit data-[icon-only]:size-5 [&>[data-slot=button-icon]]:size-4"
+    />
+  )
 
   function renderAction({ label, onClick }: ToastAction) {
     return (
       <button
         key={label}
         type="button"
+        tabIndex={dismiss ? undefined : -1}
         className={cn(actionStyle, inverted && 'text-inherit underline active:text-inherit focus-visible:outline-current')}
         onClick={() => { if (dismiss) onClick(dismiss) }}
       >
@@ -105,16 +116,11 @@ function ToastSurface({
         <div className="col-start-3 row-start-1 flex max-w-28 flex-wrap items-start justify-end gap-1 ps-2">
           {metadata != null && <span className="py-0.5 typography-caption">{metadata}</span>}
           {titleAction && renderAction(titleAction)}
-          {dismissible && (
-            <button
-              type="button"
-              aria-label={dismissLabel}
-              className="inline-flex size-5 shrink-0 items-center justify-center rounded-sm hover:bg-SubtleFillColorSecondary active:bg-SubtleFillColorTertiary focus-visible:outline-2 focus-visible:outline-current"
-              onClick={dismiss}
-            >
-              <DismissIcon />
-            </button>
-          )}
+          {dismissButton && (dismiss ? (
+            <BaseToast.Close aria-hidden={false} render={dismissButton} />
+          ) : (
+            <span inert className="inline-flex">{dismissButton}</span>
+          ))}
         </div>
       )}
       {subtitle && <p className={cn('col-start-2 mt-1 typography-caption wrap-anywhere', !inverted && 'text-TextFillColorSecondary')}>{subtitle}</p>}

@@ -4,11 +4,11 @@ import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import { createContext, useContext, useImperativeHandle, useRef, type MouseEvent } from 'react'
 import type { SelectItemProps, SelectTriggerProps } from '@/components/blocks/Select'
-import { AnimatedCheckIcon } from '@/components/icons/AnimatedCheckIcon'
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
 import { DismissIcon } from '@/components/icons/DismissIcon'
 import { Button } from '@/components/primitives/Button'
-import { inputControlSizes, selectionIndicator } from '@/components/primitives/inputControlStyles'
+import { CheckboxIndicator } from '@/components/primitives/CheckboxIndicator'
+import { inputControlSizes } from '@/components/primitives/inputControlStyles'
 
 type MultiSelectSize = keyof typeof inputControlSizes
 
@@ -126,16 +126,9 @@ export function MultiSelectItem<Value>({ children, className, ...props }: Select
     <BaseSelect.Item {...props} className={cn(itemStyles({ size }), className)}>
       <BaseSelect.ItemIndicator
         keepMounted
-        className={cn(
-          selectionIndicator,
-          'size-5 rounded-sm text-(--selection-ink) group-data-disabled:border-ControlStrongStrokeColorDisabled forced-colors:group-data-disabled:border-SystemColorGrayTextColor',
-          'data-selected:border-transparent data-selected:bg-(--selection-accent)',
-          'motion-safe:transition-colors motion-safe:duration-[167ms] motion-safe:ease-[cubic-bezier(0.55,0.55,0,1)]',
-        )}
+        className="group-data-disabled:border-ControlStrongStrokeColorDisabled forced-colors:group-data-disabled:border-SystemColorGrayTextColor"
         render={(indicatorProps, { selected }) => (
-          <span {...indicatorProps}>
-            <AnimatedCheckIcon state={selected ? 'checked' : 'unchecked'} />
-          </span>
+          <CheckboxIndicator {...indicatorProps} state={selected ? 'checked' : 'unchecked'} />
         )}
       />
       <BaseSelect.ItemText className="min-w-0 truncate">{children}</BaseSelect.ItemText>

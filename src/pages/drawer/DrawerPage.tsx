@@ -1,6 +1,6 @@
 import { Drawer, type DrawerContentProps } from '@/components/blocks/Drawer'
 import { Button } from '@/components/primitives/Button'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { drawerActivity, drawerExample, drawerSides, drawerSizes, drawerSource } from './drawerPageData'
 
 function DrawerSample({ label, side, size }: Pick<DrawerContentProps, 'side' | 'size'> & { label: string }) {
@@ -29,23 +29,23 @@ function DrawerSample({ label, side, size }: Pick<DrawerContentProps, 'side' | '
 
 export function DrawerPage() {
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Drawer"
       description="Show supplemental information in a modal panel that slides in from the left, right, or bottom edge."
       source={drawerSource}
       sourceLabel="WinUI SplitView"
       example={drawerExample}
     >
-      <ButtonGallerySamples
+      <GallerySamples
         title="Placement"
         samples={drawerSides}
         renderSample={({ label, side }) => <DrawerSample label={label} side={side} />}
       />
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={drawerSizes}
         renderSample={({ label, size }) => <DrawerSample label={label} size={size} />}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

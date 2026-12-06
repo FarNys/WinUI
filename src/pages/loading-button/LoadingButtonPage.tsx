@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CheckIcon } from '@/components/icons/CheckIcon'
 import { LoadingButton } from '@/components/primitives/LoadingButton'
 import { ToggleSwitch } from '@/components/primitives/ToggleSwitch'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonSizes, buttonVariants } from '@/pages/button/buttonPageData'
 import { loadingButtonPage, loadingButtonPlacements } from './loadingButtonPageData'
 
@@ -10,10 +10,10 @@ export function LoadingButtonPage() {
   const [isLoading, setIsLoading] = useState(false)
 
   return (
-    <ButtonGalleryLayout {...loadingButtonPage}>
+    <GalleryLayout {...loadingButtonPage}>
       <div className="space-y-3">
         <ToggleSwitch checked={isLoading} onCheckedChange={setIsLoading}>Loading</ToggleSwitch>
-        <ButtonGallerySamples
+        <GallerySamples
           title="Icon placement"
           samples={loadingButtonPlacements}
           renderSample={({ label, placement }) => {
@@ -38,7 +38,7 @@ export function LoadingButtonPage() {
         />
       </div>
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="Variants"
         samples={buttonVariants}
         renderSample={({ value }) => (
@@ -50,11 +50,11 @@ export function LoadingButtonPage() {
         )}
       />
 
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ value }) => <LoadingButton size={value} isLoading>Save</LoadingButton>}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

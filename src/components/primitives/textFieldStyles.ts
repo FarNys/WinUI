@@ -36,5 +36,3 @@ export const fieldEditorStyles = 'appearance-none bg-transparent text-inherit ou
 export const singleLineFieldStyles = 'flex items-stretch [&:has(input:placeholder-shown)>button]:hidden [&:not(:focus-within)>button]:hidden [&:focus-within:has(>button):not(:has(input:placeholder-shown))>input]:pe-9'
 
 export const singleLineEditorStyles = 'w-full min-w-0 flex-1 [&::-ms-reveal]:hidden [&::-webkit-search-cancel-button]:hidden'
-
-export const fieldActionStyles = 'absolute inset-y-0.5 end-1 inline-flex w-6 touch-none items-center justify-center rounded-sm text-TextFillColorSecondary hover:bg-SubtleFillColorSecondary hover:text-TextFillColorPrimary active:bg-SubtleFillColorTertiary active:text-TextFillColorSecondary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter'

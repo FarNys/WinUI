@@ -8,7 +8,9 @@ import { MoreHorizontalIcon } from '@/components/icons/MoreHorizontalIcon'
 import { Button } from '@/components/primitives/Button'
 import { NotificationViewport } from '@/components/primitives/NotificationViewport'
 import { ProgressBar } from '@/components/primitives/ProgressBar'
+import { ButtonMenuRoot } from '@/components/blocks/ButtonMenuRoot'
 import { MenuBarContent } from '@/components/blocks/MenuBar/MenuBarContent'
+import { MenuBarItem } from '@/components/blocks/MenuBar/MenuBarItems'
 
 const cardStyles = cva(
   'overflow-hidden rounded-lg border border-SurfaceStrokeColorFlyout bg-AcrylicBackgroundFillColorDefault text-TextFillColorPrimary shadow-xl forced-colors:border-SystemColorWindowTextColor',
@@ -50,20 +52,20 @@ function AppNotificationCard({
         {appIcon && <img src={appIcon.src} alt={appIcon.alt ?? ''} className="size-4 shrink-0 object-contain" />}
         <span className="min-w-0 flex-1 typography-caption wrap-anywhere">{appName}</span>
         {menuItems && menuItems.length > 0 && (
-          <Menu.Root modal={false}>
+          <ButtonMenuRoot>
             <Menu.Trigger render={<Button variant="subtle" size="small" icon={<MoreHorizontalIcon />} aria-label={menuLabel} />} />
             <MenuBarContent align="end">
               {menuItems.map(({ label, onSelect }) => (
-                <Menu.Item
+                <MenuBarItem
                   key={label}
-                  className="cursor-default rounded-sm px-3 py-2 typography-body outline-none data-highlighted:bg-SubtleFillColorSecondary forced-colors:data-highlighted:outline-SystemColorHighlightColor"
+                  className="px-3 py-2"
                   onClick={() => onSelect(dismiss)}
                 >
                   {label}
-                </Menu.Item>
+                </MenuBarItem>
               ))}
             </MenuBarContent>
-          </Menu.Root>
+          </ButtonMenuRoot>
         )}
         <BaseToast.Close
           aria-hidden={false}

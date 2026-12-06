@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Select, type SelectRootProps, type SelectTriggerProps } from '@/components/blocks/Select'
-import { ButtonGalleryLayout, ButtonGallerySamples } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout, GallerySamples } from '@/pages/GalleryLayout'
 import { buttonSizes, buttonStates } from '@/pages/button/buttonPageData'
 import { selectExample, selectOptions, selectSource } from './selectPageData'
 
@@ -25,7 +25,7 @@ export function SelectPage() {
   const [theme, setTheme] = useState<string | null>(null)
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Select"
       description="Choose a single value from a list. The closed control displays the current selection or a placeholder."
       source={selectSource}
@@ -36,7 +36,7 @@ export function SelectPage() {
           <ThemeSelect label="Theme" value={theme} onValueChange={setTheme} />
         </div>
       </section>
-      <ButtonGallerySamples
+      <GallerySamples
         title="States"
         samples={buttonStates}
         renderSample={({ preview, disabled }) => (
@@ -45,7 +45,7 @@ export function SelectPage() {
           </div>
         )}
       />
-      <ButtonGallerySamples
+      <GallerySamples
         title="Sizes"
         samples={buttonSizes}
         renderSample={({ label, value }) => (
@@ -54,6 +54,6 @@ export function SelectPage() {
           </div>
         )}
       />
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }

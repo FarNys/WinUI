@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Pagination } from '@/components/blocks/Pagination'
-import { ButtonGalleryLayout } from '@/pages/button/ButtonGalleryLayout'
+import { GalleryLayout } from '@/pages/GalleryLayout'
 import {
   paginationExample,
   paginationReportCount,
@@ -18,7 +18,7 @@ export function PaginationPage() {
   const lastReport = Math.min(firstReport + paginationReportsPerPage - 1, paginationReportCount)
 
   return (
-    <ButtonGalleryLayout
+    <GalleryLayout
       title="Pagination"
       description="Navigate a list or table by page. Select a page number or move one page at a time."
       source={paginationSource}
@@ -66,6 +66,6 @@ export function PaginationPage() {
           <Pagination.Root aria-label="Disabled pagination" pageCount={3} defaultPage={2} disabled />
         </div>
       </section>
-    </ButtonGalleryLayout>
+    </GalleryLayout>
   )
 }
