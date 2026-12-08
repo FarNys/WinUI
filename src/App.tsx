@@ -12,6 +12,7 @@ const AuthPage = lazy(() => import('@/pages/auth/AuthPage').then(({ AuthPage }) 
 const PricingCardsPage = lazy(() => import('@/pages/pricing-cards/PricingCardsPage').then(({ PricingCardsPage }) => ({ default: PricingCardsPage })))
 const SidebarPage = lazy(() => import('@/pages/sidebar/SidebarPage').then(({ SidebarPage }) => ({ default: SidebarPage })))
 const TicketSupportPage = lazy(() => import('@/pages/ticket-support/TicketSupportPage').then(({ TicketSupportPage }) => ({ default: TicketSupportPage })))
+const LineChartPage = lazy(() => import('@/pages/line-chart/LineChartPage').then(({ LineChartPage }) => ({ default: LineChartPage })))
 const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
 const LoadingButtonPage = lazy(() => import('@/pages/loading-button/LoadingButtonPage').then(({ LoadingButtonPage }) => ({ default: LoadingButtonPage })))
 const PasswordBoxPage = lazy(() => import('@/pages/password-box/PasswordBoxPage').then(({ PasswordBoxPage }) => ({ default: PasswordBoxPage })))
@@ -185,6 +186,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/patterns/pricing-cards', label: 'Pricing Cards', Page: PricingCardsPage },
       { path: '/patterns/sidebar', label: 'Sidebar', Page: SidebarPage },
       { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
+      { path: '/patterns/line-chart', label: 'Line Chart', Page: LineChartPage },
     ],
   },
 ]

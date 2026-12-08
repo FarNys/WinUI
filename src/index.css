@@ -9,6 +9,18 @@
   --spacing-control-large: 40px;
 }
 
+@utility stroke-icon-accent {
+  stroke: var(--color-AccentTextFillColorTertiary);
+
+  :where(:disabled, [aria-disabled="true"], [data-disabled]) & {
+    stroke: currentColor;
+  }
+
+  @media (forced-colors: active) {
+    stroke: currentColor;
+  }
+}
+
 @utility typography-caption {
   font-family: "Segoe UI Variable Small", var(--font-sans);
   font-size: 0.75rem;

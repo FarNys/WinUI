@@ -2,6 +2,7 @@ import { GalleryHeader } from '@/pages/GalleryHeader'
 import { cn } from 'cn'
 import { useState } from 'react'
 import { ContextMenu } from '@/components/blocks/ContextMenu'
+import { AddFolderIcon } from '@/components/icons/AddFolderIcon'
 import { FolderIcon } from '@/components/icons/FolderIcon'
 import { GridIcon } from '@/components/icons/GridIcon'
 import { RefreshIcon } from '@/components/icons/RefreshIcon'
@@ -90,7 +91,7 @@ export function ContextMenuPage() {
                 </ContextMenu.Content>
               </ContextMenu.Sub>
               <ContextMenu.Sub>
-                <ContextMenu.SubTrigger startIcon={<SortIcon />}>Sort by</ContextMenu.SubTrigger>
+                <ContextMenu.SubTrigger startIcon={<SortIcon variant="duotone" />}>Sort by</ContextMenu.SubTrigger>
                 <ContextMenu.Content aria-label="Sort by" className="w-44">
                   <ContextMenu.RadioGroup value={sort} onValueChange={setSort}>
                     {sortOptions.map((option) => (
@@ -115,7 +116,7 @@ export function ContextMenuPage() {
               >
                 Undo new folder
               </ContextMenu.Item>
-              <ContextMenu.Item className="group" startIcon={<FolderIcon className={iconStyle} />} onClick={createFolder}>
+              <ContextMenu.Item startIcon={<AddFolderIcon />} onClick={createFolder}>
                 New folder
               </ContextMenu.Item>
             </ContextMenu.Group>

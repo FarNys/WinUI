@@ -9,14 +9,15 @@ export const contextMenuSources = [
 ]
 
 export const contextMenuExample = `import { ContextMenu } from '@/components/blocks/ContextMenu'
-import { FolderIcon } from '@/components/icons/FolderIcon'
+import { AddFolderIcon } from '@/components/icons/AddFolderIcon'
+import { SortIcon } from '@/components/icons/SortIcon'
 
 <ContextMenu.Root>
   <ContextMenu.Trigger role="region" aria-label="Workspace">
     Right-click, press and hold, or press Shift+F10
   </ContextMenu.Trigger>
   <ContextMenu.Content aria-label="Workspace commands">
-    <ContextMenu.Item startIcon={<FolderIcon />} onClick={createFolder}>
+    <ContextMenu.Item startIcon={<AddFolderIcon />} onClick={createFolder}>
       New folder
     </ContextMenu.Item>
     <ContextMenu.Item onClick={undo} disabled={!canUndo}>
@@ -27,11 +28,11 @@ import { FolderIcon } from '@/components/icons/FolderIcon'
       Show details
     </ContextMenu.CheckboxItem>
     <ContextMenu.Sub>
-      <ContextMenu.SubTrigger>View</ContextMenu.SubTrigger>
-      <ContextMenu.Content aria-label="View" className="w-44">
-        <ContextMenu.RadioGroup value={view} onValueChange={setView}>
-          <ContextMenu.RadioItem value="grid" closeOnClick>Grid</ContextMenu.RadioItem>
-          <ContextMenu.RadioItem value="list" closeOnClick>List</ContextMenu.RadioItem>
+      <ContextMenu.SubTrigger startIcon={<SortIcon variant="duotone" />}>Sort by</ContextMenu.SubTrigger>
+      <ContextMenu.Content aria-label="Sort by" className="w-44">
+        <ContextMenu.RadioGroup value={sort} onValueChange={setSort}>
+          <ContextMenu.RadioItem value="Name" closeOnClick>Name</ContextMenu.RadioItem>
+          <ContextMenu.RadioItem value="Date added" closeOnClick>Date added</ContextMenu.RadioItem>
         </ContextMenu.RadioGroup>
       </ContextMenu.Content>
     </ContextMenu.Sub>
