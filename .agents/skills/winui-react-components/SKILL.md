@@ -62,6 +62,11 @@ When choosing a visual treatment, interaction, layout, or UI copy for a componen
 - Show variants or colors and their relevant states together in a comparison grid. Give sizes their own section and use the component's default variant for every size. Keep both comparisons directly visible and adapt the layout to narrow screens.
 - Use the production component for gallery previews. Keep examples intended for interaction operable by mouse and keyboard. For visual-only states, share the component's state styles through a preview attribute such as `data-preview-state` and use an `inert` wrapper so the samples stay out of the tab order. Use the real disabled prop for the disabled sample.
 
+## Patterns
+
+- When building a Pattern, look for opportunities to use a brief, subtle animation wherever it helps clarify a state change or acknowledge an action. A short fade when a panel opens or a small transition when the selection changes is often enough. Follow the [Windows motion and easing reference](references/windows-motion.md), honor reduced-motion preferences, and keep the resulting state clear with motion reduced.
+- Use these references for inspiration when composing Pattern components and designing interactions. Adapt examples to the gallery's WinUI primitives, tokens, and interaction conventions. [ReUI](https://reui.io/) · [shadcn.io](https://www.shadcn.io/) · [Kibo UI Patterns](https://www.kibo-ui.com/patterns)
+
 ## Icons
 
 - Use PascalCase with the `[IconName]Icon` pattern for each icon's file name and named React export. For example, use `CheckIcon.tsx` and export `CheckIcon`. Reuse one component for each glyph across gallery examples. [CheckIcon source](../../../src/components/icons/CheckIcon.tsx)

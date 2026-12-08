@@ -67,8 +67,6 @@ const ProgressBarPage = lazy(() => import('@/pages/progress-bar/ProgressBarPage'
 const ProgressRingPage = lazy(() => import('@/pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
 const SkeletonPage = lazy(() => import('@/pages/skeleton/SkeletonPage').then(({ SkeletonPage }) => ({ default: SkeletonPage })))
 
-const profileCardPath = '/patterns/profile-card'
-
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType; subroutes?: boolean }[] }[] = [
   {
     title: 'Basic input',
@@ -178,7 +176,7 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
   {
     title: 'Examples',
     items: [
-      { path: profileCardPath, label: 'Profile Card', Page: PatternsPage },
+      { path: '/patterns/profile-card', label: 'Profile Card', Page: PatternsPage },
       { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
       { path: '/patterns/blog-card', label: 'Blog Card', Page: BlogCardPage },
       { path: '/patterns/chat-layout', label: 'Chat Layout', Page: ChatLayoutPage },
@@ -198,6 +196,7 @@ function getGallerySection(path: string) {
 const galleryPages = navigationGroups.flatMap(({ items }) => items)
 const blockPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'blocks')
 const componentPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'components')
+const patternPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'patterns')
 const landingLink = 'inline-block rounded-sm border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault px-4 py-3 text-sm font-semibold text-AccentTextFillColorPrimary hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 
 function GalleryLanding({ title, pages }: { title: string; pages: typeof galleryPages }) {
@@ -219,7 +218,6 @@ function LegacyBlockRedirect() {
 }
 
 function App() {
-  const { search, hash } = useLocation()
   const inBlocks = useMatch('/blocks/*') !== null
   const inPatterns = useMatch('/patterns/*') !== null
   const activeSection = inPatterns ? 'patterns' : inBlocks ? 'blocks' : 'components'
@@ -238,7 +236,7 @@ function App() {
               <Route path="/" element={<Navigate to="/components" replace />} />
               <Route path="/components" element={<GalleryLanding title="Primitives" pages={componentPages} />} />
               <Route path="/blocks" element={<GalleryLanding title="Blocks" pages={blockPages} />} />
-              <Route path="/patterns" element={<Navigate to={{ pathname: profileCardPath, search, hash }} replace />} />
+              <Route path="/patterns" element={<GalleryLanding title="Patterns" pages={patternPages} />} />
               {galleryPages.map(({ path, Page, subroutes }) => (
                 <Route key={path} path={subroutes ? `${path}/*` : path} element={<Page />} />
               ))}

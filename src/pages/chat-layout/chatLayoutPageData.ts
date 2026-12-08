@@ -5,7 +5,25 @@ export const chatLayoutSamples = [
   {
     variant: 'inbox',
     title: 'Conversation inbox',
-    description: 'Search conversations and open a thread. On compact screens, use Back to return to the list.',
+    description: 'Receive a sample message to see its conversation move to the top of the list.',
+    previewReplies: {
+      release: [
+        { author: 'Mina Park', text: 'I’ve added a link to the draft release notes.' },
+        { author: 'Mina Park', text: 'The demo is ready for our walkthrough.' },
+      ],
+      jordan: [
+        { author: 'Jordan Lee', text: 'I’ve finished checking the layout at 400 px.' },
+        { author: 'Jordan Lee', text: 'The keyboard shortcuts worked in the compact view too.' },
+      ],
+      research: [
+        { author: 'Sam Rivera', text: 'Two participants mentioned searching by name.' },
+        { author: 'Sam Rivera', text: 'I’ve added the session summary to the notes.' },
+      ],
+      ari: [
+        { author: 'Ari Bennett', text: 'I’ve sent a calendar invite for Thursday.' },
+        { author: 'Ari Bennett', text: 'The meeting room is available at 2 PM.' },
+      ],
+    },
     conversations: [
       {
         id: 'release',
@@ -51,7 +69,13 @@ export const chatLayoutSamples = [
   {
     variant: 'direct',
     title: 'Direct message',
-    description: 'Use message bubbles to distinguish incoming and outgoing messages.',
+    description: 'Incoming bubbles slide in from the side. Outgoing bubbles rise into place.',
+    previewReplies: {
+      sofia: [
+        { author: 'Sofia Nguyen', text: 'I’ve also uploaded a dark theme preview.' },
+        { author: 'Sofia Nguyen', text: 'Let me know if any icons need more contrast.' },
+      ],
+    },
     conversations: [
       {
         id: 'sofia',
@@ -68,7 +92,13 @@ export const chatLayoutSamples = [
   {
     variant: 'channel',
     title: 'Team channel',
-    description: 'Keep authors and timestamps in view as a group conversation grows.',
+    description: 'New posts fade in with the author and timestamp.',
+    previewReplies: {
+      design: [
+        { author: 'Leah Morgan', text: 'The revised screens are ready for a second pass.' },
+        { author: 'Dev Patel', text: 'I’ve checked the contrast and updated the review notes.' },
+      ],
+    },
     conversations: [
       {
         id: 'design',
@@ -93,6 +123,9 @@ export const chatLayoutExample = `import { ChatLayout } from '@/components/patte
 
 <ChatLayout
   variant="direct"
+  previewReplies={{
+    sofia: [{ author: 'Sofia Nguyen', text: 'I’ve uploaded a dark theme preview.' }],
+  }}
   conversations={[
     {
       id: 'sofia',
