@@ -7,9 +7,11 @@ import { GalleryNavbar } from '@/pages/GalleryNavbar'
 const PatternsPage = lazy(() => import('@/pages/patterns/PatternsPage').then(({ PatternsPage }) => ({ default: PatternsPage })))
 const AccountSettingsPage = lazy(() => import('@/pages/account-settings/AccountSettingsPage').then(({ AccountSettingsPage }) => ({ default: AccountSettingsPage })))
 const BlogCardPage = lazy(() => import('@/pages/blog-card/BlogCardPage').then(({ BlogCardPage }) => ({ default: BlogCardPage })))
+const BentoGridPage = lazy(() => import('@/pages/bento-grid/BentoGridPage').then(({ BentoGridPage }) => ({ default: BentoGridPage })))
 const ChatLayoutPage = lazy(() => import('@/pages/chat-layout/ChatLayoutPage').then(({ ChatLayoutPage }) => ({ default: ChatLayoutPage })))
 const AuthPage = lazy(() => import('@/pages/auth/AuthPage').then(({ AuthPage }) => ({ default: AuthPage })))
 const PricingCardsPage = lazy(() => import('@/pages/pricing-cards/PricingCardsPage').then(({ PricingCardsPage }) => ({ default: PricingCardsPage })))
+const StatsCardsPage = lazy(() => import('@/pages/stats-cards/StatsCardsPage').then(({ StatsCardsPage }) => ({ default: StatsCardsPage })))
 const SidebarPage = lazy(() => import('@/pages/sidebar/SidebarPage').then(({ SidebarPage }) => ({ default: SidebarPage })))
 const TicketSupportPage = lazy(() => import('@/pages/ticket-support/TicketSupportPage').then(({ TicketSupportPage }) => ({ default: TicketSupportPage })))
 const LineChartPage = lazy(() => import('@/pages/line-chart/LineChartPage').then(({ LineChartPage }) => ({ default: LineChartPage })))
@@ -18,6 +20,8 @@ const BarChartPage = lazy(() => import('@/pages/bar-chart/BarChartPage').then(({
 const PieChartPage = lazy(() => import('@/pages/pie-chart/PieChartPage').then(({ PieChartPage }) => ({ default: PieChartPage })))
 const AreaChartPage = lazy(() => import('@/pages/area-chart/AreaChartPage').then(({ AreaChartPage }) => ({ default: AreaChartPage })))
 const RadarChartPage = lazy(() => import('@/pages/radar-chart/RadarChartPage').then(({ RadarChartPage }) => ({ default: RadarChartPage })))
+const ScatterChartPage = lazy(() => import('@/pages/scatter-chart/ScatterChartPage').then(({ ScatterChartPage }) => ({ default: ScatterChartPage })))
+const HeatMapChartPage = lazy(() => import('@/pages/heat-map-chart/HeatMapChartPage').then(({ HeatMapChartPage }) => ({ default: HeatMapChartPage })))
 const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
 const LoadingButtonPage = lazy(() => import('@/pages/loading-button/LoadingButtonPage').then(({ LoadingButtonPage }) => ({ default: LoadingButtonPage })))
 const PasswordBoxPage = lazy(() => import('@/pages/password-box/PasswordBoxPage').then(({ PasswordBoxPage }) => ({ default: PasswordBoxPage })))
@@ -186,9 +190,11 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/patterns/profile-card', label: 'Profile Card', Page: PatternsPage },
       { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
       { path: '/patterns/blog-card', label: 'Blog Card', Page: BlogCardPage },
+      { path: '/patterns/bento-grid', label: 'BentoGrid', Page: BentoGridPage },
       { path: '/patterns/chat-layout', label: 'Chat Layout', Page: ChatLayoutPage },
       { path: '/patterns/auth', label: 'Auth', Page: AuthPage },
       { path: '/patterns/pricing-cards', label: 'Pricing Cards', Page: PricingCardsPage },
+      { path: '/patterns/stats-cards', label: 'Stats Cards', Page: StatsCardsPage },
       { path: '/patterns/sidebar', label: 'Sidebar', Page: SidebarPage },
       { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
       { path: '/patterns/line-chart', label: 'Line Chart', Page: LineChartPage },
@@ -197,6 +203,8 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/patterns/pie-chart', label: 'Pie Chart', Page: PieChartPage },
       { path: '/patterns/area-chart', label: 'Area Chart', Page: AreaChartPage },
       { path: '/patterns/radar-chart', label: 'Radar Chart', Page: RadarChartPage },
+      { path: '/patterns/scatter-chart', label: 'Scatter Chart', Page: ScatterChartPage },
+      { path: '/patterns/heat-map-chart', label: 'HeatMap Chart', Page: HeatMapChartPage },
     ],
   },
 ]
