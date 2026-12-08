@@ -1,8 +1,10 @@
 import { lazy, Suspense, type ComponentType } from 'react'
-import { Link, Navigate, Route, Routes } from 'react-router'
+import { Link, Navigate, Route, Routes, useLocation, useMatch } from 'react-router'
 import { NavigationView } from '@/components/blocks/NavigationView'
 import { ScrollView } from '@/components/primitives/ScrollView'
+import { GalleryNavbar } from '@/pages/GalleryNavbar'
 
+const PatternsPage = lazy(() => import('@/pages/patterns/PatternsPage').then(({ PatternsPage }) => ({ default: PatternsPage })))
 const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
 const LoadingButtonPage = lazy(() => import('@/pages/loading-button/LoadingButtonPage').then(({ LoadingButtonPage }) => ({ default: LoadingButtonPage })))
 const PasswordBoxPage = lazy(() => import('@/pages/password-box/PasswordBoxPage').then(({ PasswordBoxPage }) => ({ default: PasswordBoxPage })))
@@ -59,6 +61,8 @@ const ProgressBarPage = lazy(() => import('@/pages/progress-bar/ProgressBarPage'
 const ProgressRingPage = lazy(() => import('@/pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
 const SkeletonPage = lazy(() => import('@/pages/skeleton/SkeletonPage').then(({ SkeletonPage }) => ({ default: SkeletonPage })))
 
+const profileCardPath = '/patterns/profile-card'
+
 const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType; subroutes?: boolean }[] }[] = [
   {
     title: 'Basic input',
@@ -66,14 +70,14 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/components/button', label: 'Button', Page: ButtonPage },
       { path: '/components/loading-button', label: 'LoadingButton', Page: LoadingButtonPage },
       { path: '/components/hyperlink-button', label: 'HyperlinkButton', Page: HyperlinkButtonPage },
-      { path: '/components/split-button', label: 'SplitButton', Page: SplitButtonPage },
-      { path: '/components/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
+      { path: '/blocks/split-button', label: 'SplitButton', Page: SplitButtonPage },
+      { path: '/blocks/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
       { path: '/components/checkbox', label: 'Checkbox', Page: CheckboxPage },
       { path: '/components/checkbox-card', label: 'CheckboxCard', Page: CheckboxCardPage },
       { path: '/components/radio-button', label: 'RadioButton', Page: RadioButtonPage },
       { path: '/components/radio-card-button', label: 'RadioCardButton', Page: RadioCardButtonPage },
-      { path: '/components/select', label: 'Select', Page: SelectPage },
-      { path: '/components/multi-select', label: 'MultiSelect', Page: MultiSelectPage },
+      { path: '/blocks/select', label: 'Select', Page: SelectPage },
+      { path: '/blocks/multi-select', label: 'MultiSelect', Page: MultiSelectPage },
       { path: '/components/slider', label: 'Slider', Page: SliderPage },
       { path: '/components/toggle-switch', label: 'ToggleSwitch', Page: ToggleSwitchPage },
     ],
@@ -82,9 +86,9 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Text input',
     items: [
       { path: '/components/text-box', label: 'TextBox', Page: TextBoxPage },
-      { path: '/components/auto-complete', label: 'AutoComplete', Page: AutoCompletePage },
-      { path: '/components/async-auto-complete', label: 'AsyncAutoComplete', Page: AsyncAutoCompletePage },
-      { path: '/components/tag-picker', label: 'TagPicker', Page: TagPickerPage },
+      { path: '/blocks/auto-complete', label: 'AutoComplete', Page: AutoCompletePage },
+      { path: '/blocks/async-auto-complete', label: 'AsyncAutoComplete', Page: AsyncAutoCompletePage },
+      { path: '/blocks/tag-picker', label: 'TagPicker', Page: TagPickerPage },
       { path: '/components/password-box', label: 'PasswordBox', Page: PasswordBoxPage },
       { path: '/components/textarea-box', label: 'TextareaBox', Page: TextareaBoxPage },
     ],
@@ -92,62 +96,62 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
   {
     title: 'Date & time',
     items: [
-      { path: '/components/calendar', label: 'Calendar', Page: CalendarPage },
-      { path: '/components/date-picker', label: 'DatePicker', Page: DatePickerPage },
-      { path: '/components/time-picker', label: 'TimePicker', Page: TimePickerPage },
+      { path: '/blocks/calendar', label: 'Calendar', Page: CalendarPage },
+      { path: '/blocks/date-picker', label: 'DatePicker', Page: DatePickerPage },
+      { path: '/blocks/time-picker', label: 'TimePicker', Page: TimePickerPage },
     ],
   },
   {
     title: 'Collections',
     items: [
-      { path: '/components/list-view', label: 'ListView', Page: ListViewPage },
-      { path: '/components/tree-view', label: 'TreeView', Page: TreeViewPage },
-      { path: '/components/data-grid', label: 'DataGrid', Page: DataGridPage },
-      { path: '/components/timeline', label: 'Timeline', Page: TimelinePage },
+      { path: '/blocks/list-view', label: 'ListView', Page: ListViewPage },
+      { path: '/blocks/tree-view', label: 'TreeView', Page: TreeViewPage },
+      { path: '/blocks/data-grid', label: 'DataGrid', Page: DataGridPage },
+      { path: '/blocks/timeline', label: 'Timeline', Page: TimelinePage },
       { path: '/components/avatar', label: 'Avatar', Page: AvatarPage },
-      { path: '/components/avatar-group', label: 'AvatarGroup', Page: AvatarGroupPage },
+      { path: '/blocks/avatar-group', label: 'AvatarGroup', Page: AvatarGroupPage },
     ],
   },
   {
     title: 'Menus & toolbars',
     items: [
-      { path: '/components/menu-bar', label: 'MenuBar', Page: MenuBarPage },
-      { path: '/components/context-menu', label: 'ContextMenu', Page: ContextMenuPage },
+      { path: '/blocks/menu-bar', label: 'MenuBar', Page: MenuBarPage },
+      { path: '/blocks/context-menu', label: 'ContextMenu', Page: ContextMenuPage },
       { path: '/components/app-bar-button', label: 'AppBarButton', Page: AppBarButtonPage },
     ],
   },
   {
     title: 'Media',
     items: [
-      { path: '/components/audio-player', label: 'AudioPlayer', Page: AudioPlayerPage },
-      { path: '/components/video-player', label: 'VideoPlayer', Page: VideoPlayerPage },
+      { path: '/blocks/audio-player', label: 'AudioPlayer', Page: AudioPlayerPage },
+      { path: '/blocks/video-player', label: 'VideoPlayer', Page: VideoPlayerPage },
     ],
   },
   {
     title: 'Navigation',
     items: [
-      { path: '/components/tab', label: 'Tab', Page: TabPage },
-      { path: '/components/pagination', label: 'Pagination', Page: PaginationPage },
-      { path: '/components/breadcrumb', label: 'Breadcrumb', Page: BreadcrumbPage, subroutes: true },
-      { path: '/components/navigation-view', label: 'NavigationView', Page: NavigationViewPage, subroutes: true },
+      { path: '/blocks/tab', label: 'Tab', Page: TabPage },
+      { path: '/blocks/pagination', label: 'Pagination', Page: PaginationPage },
+      { path: '/blocks/breadcrumb', label: 'Breadcrumb', Page: BreadcrumbPage, subroutes: true },
+      { path: '/blocks/navigation-view', label: 'NavigationView', Page: NavigationViewPage, subroutes: true },
     ],
   },
   {
     title: 'Dialogs & overlays',
     items: [
-      { path: '/components/dialog', label: 'Dialog', Page: DialogPage },
-      { path: '/components/alert-dialog', label: 'AlertDialog', Page: AlertDialogPage },
-      { path: '/components/drawer', label: 'Drawer', Page: DrawerPage },
-      { path: '/components/popover', label: 'Popover', Page: PopoverPage },
-      { path: '/components/tooltip', label: 'Tooltip', Page: TooltipPage },
+      { path: '/blocks/dialog', label: 'Dialog', Page: DialogPage },
+      { path: '/blocks/alert-dialog', label: 'AlertDialog', Page: AlertDialogPage },
+      { path: '/blocks/drawer', label: 'Drawer', Page: DrawerPage },
+      { path: '/blocks/popover', label: 'Popover', Page: PopoverPage },
+      { path: '/blocks/tooltip', label: 'Tooltip', Page: TooltipPage },
     ],
   },
   {
     title: 'Status & notifications',
     items: [
       { path: '/components/info-bar', label: 'InfoBar', Page: InfoBarPage },
-      { path: '/components/app-notification', label: 'AppNotification', Page: AppNotificationPage },
-      { path: '/components/toast', label: 'Toast', Page: ToastPage },
+      { path: '/blocks/app-notification', label: 'AppNotification', Page: AppNotificationPage },
+      { path: '/blocks/toast', label: 'Toast', Page: ToastPage },
       { path: '/components/info-badge', label: 'InfoBadge', Page: InfoBadgePage },
       { path: '/components/badge', label: 'Badge', Page: BadgePage },
       { path: '/components/progress-bar', label: 'ProgressBar', Page: ProgressBarPage },
@@ -158,23 +162,33 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
   {
     title: 'Layout',
     items: [
-      { path: '/components/accordion', label: 'Accordion', Page: AccordionPage },
-      { path: '/components/card', label: 'Card', Page: CardPage },
+      { path: '/blocks/accordion', label: 'Accordion', Page: AccordionPage },
+      { path: '/blocks/card', label: 'Card', Page: CardPage },
       { path: '/components/scroll-view', label: 'ScrollView', Page: ScrollViewPage },
       { path: '/components/surface', label: 'Surface', Page: SurfacePage },
     ],
   },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
+  { title: 'Examples', items: [{ path: profileCardPath, label: 'Profile Card', Page: PatternsPage }] },
 ]
+
+function getGallerySection(path: string) {
+  if (path.startsWith('/patterns/')) return 'patterns'
+  if (path.startsWith('/blocks/')) return 'blocks'
+  return 'components'
+}
+
 const galleryPages = navigationGroups.flatMap(({ items }) => items)
+const blockPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'blocks')
+const componentPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'components')
 const landingLink = 'inline-block rounded-sm border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault px-4 py-3 text-sm font-semibold text-AccentTextFillColorPrimary hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 
-function GalleryLanding({ title }: { title: string }) {
+function GalleryLanding({ title, pages }: { title: string; pages: typeof galleryPages }) {
   return (
     <section aria-labelledby="gallery-title">
-      <h1 id="gallery-title" className="text-[40px]/[52px] font-semibold">{title}</h1>
+      <h1 id="gallery-title" className="typography-title-large">{title}</h1>
       <ul className="mt-5 flex flex-wrap gap-3">
-        {galleryPages.map(({ path, label }) => (
+        {pages.map(({ path, label }) => (
           <li key={path}><Link to={path} className={landingLink}>Explore {label}</Link></li>
         ))}
       </ul>
@@ -182,41 +196,66 @@ function GalleryLanding({ title }: { title: string }) {
   )
 }
 
+function LegacyBlockRedirect() {
+  const { pathname, search, hash } = useLocation()
+  return <Navigate to={{ pathname: pathname.replace(/^\/components\//i, '/blocks/'), search, hash }} replace />
+}
+
 function App() {
+  const { search, hash } = useLocation()
+  const inBlocks = useMatch('/blocks/*') !== null
+  const inPatterns = useMatch('/patterns/*') !== null
+  const activeSection = inPatterns ? 'patterns' : inBlocks ? 'blocks' : 'components'
+  const sectionLabel = inPatterns ? 'Patterns' : inBlocks ? 'Blocks' : 'Primitives'
+  const navigation = navigationGroups.map(({ title, items }) => ({
+    title,
+    items: items.filter(({ path }) => getGallerySection(path) === activeSection),
+  })).filter(({ items }) => items.length > 0)
+
+  const content = (
+    <ScrollView aria-label="Gallery page" orientation="vertical" className="flex-1 bg-SolidBackgroundFillColorTertiary">
+      <main className="min-w-0 px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:px-14">
+        <div className="mx-auto max-w-5xl">
+          <Suspense fallback={<p role="status">Loading page…</p>}>
+            <Routes>
+              <Route path="/" element={<Navigate to="/components" replace />} />
+              <Route path="/components" element={<GalleryLanding title="Primitives" pages={componentPages} />} />
+              <Route path="/blocks" element={<GalleryLanding title="Blocks" pages={blockPages} />} />
+              <Route path="/patterns" element={<Navigate to={{ pathname: profileCardPath, search, hash }} replace />} />
+              {galleryPages.map(({ path, Page, subroutes }) => (
+                <Route key={path} path={subroutes ? `${path}/*` : path} element={<Page />} />
+              ))}
+              {blockPages.map(({ path, subroutes }) => {
+                const legacyPath = path.replace('/blocks/', '/components/')
+                return <Route key={legacyPath} path={subroutes ? `${legacyPath}/*` : legacyPath} element={<LegacyBlockRedirect />} />
+              })}
+              <Route path="/components/selector-bar" element={<Navigate to="/blocks/tab" replace />} />
+              <Route path="*" element={<GalleryLanding title="Page not found" pages={galleryPages} />} />
+            </Routes>
+          </Suspense>
+        </div>
+      </main>
+    </ScrollView>
+  )
+
   return (
-    <NavigationView.Root
-      label="Gallery"
-      className="h-dvh"
-      header={
-        <Link to="/" className="rounded-sm typography-subtitle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter">
-          WinUI Gallery
-        </Link>
-      }
-      navigation={navigationGroups.map(({ title, items }) => (
-        <NavigationView.Group key={title} label={title}>
-          {items.map(({ path, label, subroutes }) => (
-            <NavigationView.Item key={path} to={path} end={!subroutes}>{label}</NavigationView.Item>
-          ))}
-        </NavigationView.Group>
-      ))}
-    >
-      <ScrollView aria-label="Gallery page" orientation="vertical" className="flex-1 bg-SolidBackgroundFillColorTertiary">
-        <main className="min-w-0 px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:px-14">
-          <div className="mx-auto max-w-5xl">
-            <Suspense fallback={<p role="status">Loading component…</p>}>
-              <Routes>
-                <Route path="/" element={<GalleryLanding title="Components" />} />
-                {galleryPages.map(({ path, Page, subroutes }) => (
-                  <Route key={path} path={subroutes ? `${path}/*` : path} element={<Page />} />
-                ))}
-                <Route path="/components/selector-bar" element={<Navigate to="/components/tab" replace />} />
-                <Route path="*" element={<GalleryLanding title="Page not found" />} />
-              </Routes>
-            </Suspense>
-          </div>
-        </main>
-      </ScrollView>
-    </NavigationView.Root>
+    <div className="flex h-dvh flex-col">
+      <GalleryNavbar activeSection={activeSection} />
+      <NavigationView.Root
+        label={sectionLabel}
+        className="flex-1"
+        header={<span className="typography-body-strong">Browse {sectionLabel.toLowerCase()}</span>}
+        navigation={navigation.map(({ title, items }) => (
+          <NavigationView.Group key={title} label={title}>
+            {items.map(({ path, label, subroutes }) => (
+              <NavigationView.Item key={path} to={path} end={!subroutes}>{label}</NavigationView.Item>
+            ))}
+          </NavigationView.Group>
+        ))}
+      >
+        {content}
+      </NavigationView.Root>
+    </div>
   )
 }
 

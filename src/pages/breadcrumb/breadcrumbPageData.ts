@@ -1,9 +1,9 @@
 import type { BreadcrumbSize } from '@/components/blocks/Breadcrumb'
 
 export const breadcrumbDemoItems = [
-  { to: '/components/breadcrumb/workspace', label: 'Workspace' },
-  { to: '/components/breadcrumb/workspace/projects', label: 'Projects' },
-  { to: '/components/breadcrumb', label: 'Brand assets' },
+  { to: '/blocks/breadcrumb/workspace', label: 'Workspace' },
+  { to: '/blocks/breadcrumb/workspace/projects', label: 'Projects' },
+  { to: '/blocks/breadcrumb', label: 'Brand assets' },
 ] as const
 
 export const breadcrumbSizes: readonly BreadcrumbSize[] = ['xsmall', 'small', 'medium', 'large']

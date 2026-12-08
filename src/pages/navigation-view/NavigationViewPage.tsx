@@ -8,7 +8,7 @@ import { GalleryExample } from '@/pages/CodeExample'
 import { navigationViewExample, navigationViewGroups, navigationViewSources } from './navigationViewPageData'
 
 const surface = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
-const demoPath = '/components/navigation-view'
+const demoPath = '/blocks/navigation-view'
 
 function Destination({ label, description }: { label: string; description: string }) {
   return (
