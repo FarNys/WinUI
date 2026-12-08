@@ -5,6 +5,12 @@ import { ScrollView } from '@/components/primitives/ScrollView'
 import { GalleryNavbar } from '@/pages/GalleryNavbar'
 
 const PatternsPage = lazy(() => import('@/pages/patterns/PatternsPage').then(({ PatternsPage }) => ({ default: PatternsPage })))
+const AccountSettingsPage = lazy(() => import('@/pages/account-settings/AccountSettingsPage').then(({ AccountSettingsPage }) => ({ default: AccountSettingsPage })))
+const BlogCardPage = lazy(() => import('@/pages/blog-card/BlogCardPage').then(({ BlogCardPage }) => ({ default: BlogCardPage })))
+const ChatLayoutPage = lazy(() => import('@/pages/chat-layout/ChatLayoutPage').then(({ ChatLayoutPage }) => ({ default: ChatLayoutPage })))
+const AuthPage = lazy(() => import('@/pages/auth/AuthPage').then(({ AuthPage }) => ({ default: AuthPage })))
+const PricingCardsPage = lazy(() => import('@/pages/pricing-cards/PricingCardsPage').then(({ PricingCardsPage }) => ({ default: PricingCardsPage })))
+const TicketSupportPage = lazy(() => import('@/pages/ticket-support/TicketSupportPage').then(({ TicketSupportPage }) => ({ default: TicketSupportPage })))
 const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
 const LoadingButtonPage = lazy(() => import('@/pages/loading-button/LoadingButtonPage').then(({ LoadingButtonPage }) => ({ default: LoadingButtonPage })))
 const PasswordBoxPage = lazy(() => import('@/pages/password-box/PasswordBoxPage').then(({ PasswordBoxPage }) => ({ default: PasswordBoxPage })))
@@ -169,7 +175,18 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     ],
   },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
-  { title: 'Examples', items: [{ path: profileCardPath, label: 'Profile Card', Page: PatternsPage }] },
+  {
+    title: 'Examples',
+    items: [
+      { path: profileCardPath, label: 'Profile Card', Page: PatternsPage },
+      { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
+      { path: '/patterns/blog-card', label: 'Blog Card', Page: BlogCardPage },
+      { path: '/patterns/chat-layout', label: 'Chat Layout', Page: ChatLayoutPage },
+      { path: '/patterns/auth', label: 'Auth', Page: AuthPage },
+      { path: '/patterns/pricing-cards', label: 'Pricing Cards', Page: PricingCardsPage },
+      { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
+    ],
+  },
 ]
 
 function getGallerySection(path: string) {
