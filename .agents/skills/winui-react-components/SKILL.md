@@ -65,7 +65,7 @@ When choosing a visual treatment, interaction, layout, or UI copy for a componen
 ## Patterns
 
 - When building a Pattern, look for opportunities to use a brief, subtle animation wherever it helps clarify a state change or acknowledge an action. A short fade when a panel opens or a small transition when the selection changes is often enough. Follow the [Windows motion and easing reference](references/windows-motion.md), honor reduced-motion preferences, and keep the resulting state clear with motion reduced.
-- Use these references for inspiration when composing Pattern components and designing interactions. Adapt examples to the gallery's WinUI primitives, tokens, and interaction conventions. [ReUI](https://reui.io/) · [shadcn.io](https://www.shadcn.io/) · [Kibo UI Patterns](https://www.kibo-ui.com/patterns)
+- Use these references for inspiration when composing Pattern components and designing interactions. Adapt examples to the gallery's WinUI primitives, tokens, and interaction conventions. [shadcn/ui](https://ui.shadcn.com/) · [ReUI](https://reui.io/) · [shadcn.io](https://www.shadcn.io/) · [Kibo UI Patterns](https://www.kibo-ui.com/patterns)
 
 ## Icons
 

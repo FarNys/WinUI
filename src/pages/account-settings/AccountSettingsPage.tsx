@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { AlertDialog } from '@/components/blocks/AlertDialog'
 import { Dialog, DialogFooter } from '@/components/blocks/Dialog'
+import { SignOutIcon } from '@/components/icons/SignOutIcon'
 import { AccountSettingsRow } from '@/components/patterns/AccountSettingsRow'
 import { Avatar } from '@/components/primitives/Avatar'
 import { Badge } from '@/components/primitives/Badge'
@@ -113,6 +114,9 @@ function DevicesExample() {
         </ul>
         <AlertDialog.Content initialFocus={cancel} finalFocus={() => signedIn ? true : heading.current}>
           <AlertDialog.Body>
+            <AlertDialog.Icon className="rounded-full bg-SubtleFillColorSecondary text-TextFillColorPrimary forced-colors:border forced-colors:border-current">
+              <SignOutIcon className="rtl:-scale-x-100" />
+            </AlertDialog.Icon>
             <AlertDialog.Title>Sign out of {other.name}?</AlertDialog.Title>
             <AlertDialog.Description>You’ll need to sign in again to use your account on that device.</AlertDialog.Description>
           </AlertDialog.Body>
