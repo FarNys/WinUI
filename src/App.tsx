@@ -13,6 +13,11 @@ const PricingCardsPage = lazy(() => import('@/pages/pricing-cards/PricingCardsPa
 const SidebarPage = lazy(() => import('@/pages/sidebar/SidebarPage').then(({ SidebarPage }) => ({ default: SidebarPage })))
 const TicketSupportPage = lazy(() => import('@/pages/ticket-support/TicketSupportPage').then(({ TicketSupportPage }) => ({ default: TicketSupportPage })))
 const LineChartPage = lazy(() => import('@/pages/line-chart/LineChartPage').then(({ LineChartPage }) => ({ default: LineChartPage })))
+const RadialChartPage = lazy(() => import('@/pages/radial-chart/RadialChartPage').then(({ RadialChartPage }) => ({ default: RadialChartPage })))
+const BarChartPage = lazy(() => import('@/pages/bar-chart/BarChartPage').then(({ BarChartPage }) => ({ default: BarChartPage })))
+const PieChartPage = lazy(() => import('@/pages/pie-chart/PieChartPage').then(({ PieChartPage }) => ({ default: PieChartPage })))
+const AreaChartPage = lazy(() => import('@/pages/area-chart/AreaChartPage').then(({ AreaChartPage }) => ({ default: AreaChartPage })))
+const RadarChartPage = lazy(() => import('@/pages/radar-chart/RadarChartPage').then(({ RadarChartPage }) => ({ default: RadarChartPage })))
 const ButtonPage = lazy(() => import('@/pages/button/ButtonPage').then(({ ButtonPage }) => ({ default: ButtonPage })))
 const LoadingButtonPage = lazy(() => import('@/pages/loading-button/LoadingButtonPage').then(({ LoadingButtonPage }) => ({ default: LoadingButtonPage })))
 const PasswordBoxPage = lazy(() => import('@/pages/password-box/PasswordBoxPage').then(({ PasswordBoxPage }) => ({ default: PasswordBoxPage })))
@@ -187,6 +192,11 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/patterns/sidebar', label: 'Sidebar', Page: SidebarPage },
       { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
       { path: '/patterns/line-chart', label: 'Line Chart', Page: LineChartPage },
+      { path: '/patterns/radial-chart', label: 'Radial Chart', Page: RadialChartPage },
+      { path: '/patterns/bar-chart', label: 'Bar Chart', Page: BarChartPage },
+      { path: '/patterns/pie-chart', label: 'Pie Chart', Page: PieChartPage },
+      { path: '/patterns/area-chart', label: 'Area Chart', Page: AreaChartPage },
+      { path: '/patterns/radar-chart', label: 'Radar Chart', Page: RadarChartPage },
     ],
   },
 ]

@@ -10,7 +10,7 @@ import { PersonIcon } from '@/components/icons/PersonIcon'
 type Destination = {
   id: string
   label: string
-  icon: ComponentType<SVGProps<SVGSVGElement>>
+  icon: ComponentType<SVGProps<SVGSVGElement> & { filled?: boolean }>
   description: string
   entries: readonly { label: string; detail: string }[]
 }
@@ -135,8 +135,8 @@ import { SidebarNavigation } from '@/components/patterns/SidebarNavigation'
 const groups = [{
   label: 'Workspace',
   items: [
-    { id: 'overview', label: 'Overview', icon: <GridIcon />, to: '/overview' },
-    { id: 'projects', label: 'Projects', icon: <FolderIcon />, to: '/projects' },
+    { id: 'overview', label: 'Overview', icon: <GridIcon />, selectedIcon: <GridIcon filled />, to: '/overview' },
+    { id: 'projects', label: 'Projects', icon: <FolderIcon />, selectedIcon: <FolderIcon filled />, to: '/projects' },
   ],
 }]
 

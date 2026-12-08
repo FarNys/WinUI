@@ -15,6 +15,8 @@ export function ChartLegend({ items, mode, onSelect }: {
   mode: ChartLegendMode
   onSelect: (key: string) => void
 }) {
+  if (items.length < 2) return null
+
   const interactive = mode !== 'static'
 
   return (

@@ -16,6 +16,7 @@ const seriesColors = {
   neutral: 'var(--color-TextFillColorSecondary)',
   success: 'var(--color-SystemFillColorSuccess)',
   caution: 'var(--color-SystemFillColorCaution)',
+  critical: 'var(--color-SystemFillColorCritical)',
 } as const
 
 type LineSeries<Key extends string> = {

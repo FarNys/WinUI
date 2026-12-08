@@ -2,7 +2,7 @@ import type { ComponentPropsWithRef } from 'react'
 
 // WinUI Gallery CheckMark (Segoe Fluent Icons U+E73E), centered in a 16 px viewBox.
 // https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/Iconography/IconsData.json#L677
-export function CheckIcon(props: ComponentPropsWithRef<'svg'>) {
+export function CheckIcon({ filled = false, ...props }: ComponentPropsWithRef<'svg'> & { filled?: boolean }) {
   return (
     <svg
       width="16"
@@ -14,6 +14,8 @@ export function CheckIcon(props: ComponentPropsWithRef<'svg'>) {
       {...props}
     >
       <path
+        stroke={filled ? 'currentColor' : undefined}
+        strokeWidth={filled ? 0.75 : undefined}
         d="M2 8.25
           Q2 8.04688 2.14844 7.89844 Q2.29688 7.75 2.5 7.75 Q2.70312 7.75 2.85156 7.89844
           L6 11.03906 13.14844 3.89844

@@ -4,7 +4,14 @@ import { LineChart } from '@/components/patterns/LineChart'
 import { Button } from '@/components/primitives/Button'
 import { GalleryExample } from '@/pages/CodeExample'
 import { GalleryHeader } from '@/pages/GalleryHeader'
-import { lineChartExample, lineChartSamples, lineChartSources, requestRanges, requestVolumeChart } from './lineChartPageData'
+import {
+  lineChartExample,
+  lineChartSamples,
+  lineChartSources,
+  requestRanges,
+  requestVolumeChart,
+  ticketBacklogChart,
+} from './lineChartPageData'
 
 export function LineChartPage() {
   const [weeks, setWeeks] = useState<(typeof requestRanges)[number]['weeks']>(8)
@@ -41,6 +48,15 @@ export function LineChartPage() {
           <LineChart {...requestVolumeChart} label={`Weekly support requests, last ${weeks} weeks`} data={requestVolumeChart.data.slice(-weeks)} />
         </Card.Content>
       </Card>
+      <Card>
+        <Card.Content className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="typography-subtitle">Ticket backlog by priority</h2>
+            <p className="text-TextFillColorSecondary">Select a legend item to hide or show its weekly ticket counts.</p>
+          </div>
+          <LineChart {...ticketBacklogChart} />
+        </Card.Content>
+      </Card>
       <div className="@container">
         <div className="grid gap-4 @min-[42rem]:grid-cols-2">
           {lineChartSamples.map(({ title, description, chart }) => (
@@ -57,7 +73,7 @@ export function LineChartPage() {
         </div>
       </div>
       <GalleryExample
-        notes={<p>Use <code>toggle</code> to hide or show series and <code>highlight</code> to emphasize one series. The default legend is static.</p>}
+        notes={<p>Charts with multiple series show a static legend by default. Use <code>toggle</code> to hide or show series and <code>highlight</code> to emphasize one series.</p>}
       >
         {lineChartExample}
       </GalleryExample>

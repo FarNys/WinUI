@@ -128,7 +128,7 @@ function SidebarPreview({ sample }: { sample: SidebarSample }) {
     items: items.map(({ id, label, icon: Icon }) => {
       const params = new URLSearchParams(search)
       params.set(sample.variant, id)
-      return { id, label, icon: <Icon />, to: { search: `?${params}` } }
+      return { id, label, icon: <Icon />, selectedIcon: <Icon filled />, to: { search: `?${params}` } }
     }),
   }))
 

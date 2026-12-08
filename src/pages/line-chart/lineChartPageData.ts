@@ -43,6 +43,31 @@ export const requestVolumeChart = {
   ],
 } satisfies LineChartProps<ChartPoint & { email: number; chat: number }>
 
+const ticketBacklogData = [
+  { week: 'Oct 5', critical: 9, high: 28, normal: 48, low: 21, untriaged: 13 },
+  { week: 'Oct 12', critical: 12, high: 35, normal: 44, low: 26, untriaged: 19 },
+  { week: 'Oct 19', critical: 8, high: 31, normal: 53, low: 30, untriaged: 15 },
+  { week: 'Oct 26', critical: 16, high: 41, normal: 61, low: 33, untriaged: 21 },
+  { week: 'Nov 2', critical: 14, high: 37, normal: 56, low: 28, untriaged: 25 },
+  { week: 'Nov 9', critical: 10, high: 34, normal: 49, low: 26, untriaged: 18 },
+  { week: 'Nov 16', critical: 17, high: 43, normal: 58, low: 32, untriaged: 22 },
+  { week: 'Nov 23', critical: 13, high: 39, normal: 54, low: 35, untriaged: 16 },
+]
+
+export const ticketBacklogChart = {
+  label: 'Weekly ticket backlog by priority',
+  data: ticketBacklogData,
+  xKey: 'week',
+  legendMode: 'toggle',
+  series: [
+    { dataKey: 'critical', label: 'Critical', color: 'critical' },
+    { dataKey: 'high', label: 'High', color: 'caution' },
+    { dataKey: 'normal', label: 'Normal', color: 'accent' },
+    { dataKey: 'low', label: 'Low', color: 'success', dashed: true },
+    { dataKey: 'untriaged', label: 'Untriaged', color: 'neutral', dashed: true },
+  ],
+} satisfies LineChartProps<(typeof ticketBacklogData)[number]>
+
 const retentionData = [
   { period: 'Jan', value: 68 },
   { period: 'Feb', value: 71 },
