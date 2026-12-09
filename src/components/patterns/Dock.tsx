@@ -20,22 +20,26 @@ const dockStyles = cva('min-w-0 max-w-full border-CardStrokeColorDefault', {
 })
 
 const itemsByVariant = {
-  floating: 'flex w-max min-w-full items-end justify-center gap-1 px-2 pt-3 pb-2',
+  floating: 'flex w-max min-w-full items-end justify-center gap-1 px-2 pt-1 pb-2',
   rail: 'flex flex-col gap-1 p-1',
   bar: 'flex w-max min-w-full! justify-around gap-1 p-1',
 } satisfies Record<DockVariant, string>
 
+const staticItemStyles = [
+  'enabled:hover:bg-SubtleFillColorSecondary enabled:active:bg-SubtleFillColorTertiary',
+  'aria-pressed:bg-SubtleFillColorSecondary',
+  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter',
+]
+
 const itemStyles = cva([
   'group/dock-item relative flex shrink-0 flex-col items-center justify-center rounded-md text-TextFillColorSecondary',
-  'enabled:hover:bg-SubtleFillColorSecondary enabled:active:bg-SubtleFillColorTertiary disabled:text-TextFillColorDisabled',
-  'aria-pressed:bg-SubtleFillColorSecondary aria-pressed:text-AccentTextFillColorPrimary data-active:text-AccentTextFillColorPrimary',
-  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-FocusStrokeColorOuter',
+  'disabled:text-TextFillColorDisabled aria-pressed:text-AccentTextFillColorPrimary data-active:text-AccentTextFillColorPrimary',
 ], {
   variants: {
     variant: {
-      floating: 'size-11 pb-1',
-      rail: 'size-10',
-      bar: 'min-h-12 min-w-14 flex-1 gap-1 px-1 pb-1',
+      floating: 'h-14 w-11 focus-visible:outline-none',
+      rail: ['size-10', staticItemStyles],
+      bar: ['min-h-12 min-w-14 flex-1 gap-1 px-1 pb-1', staticItemStyles],
     },
   },
 })
@@ -67,6 +71,26 @@ type DockItemProps = Omit<ComponentPropsWithRef<'button'>, 'children'> & {
 
 function DockItem({ label, icon, badge, className, type = 'button', disabled, ...props }: DockItemProps) {
   const variant = useContext(DockContext)
+  const iconContent = (
+    <span aria-hidden="true" className={cn(
+      'relative inline-flex items-center justify-center [&>svg]:size-full',
+      variant === 'floating' ? 'size-6' : 'size-5',
+    )}>
+      {icon}
+      {badge && <InfoBadge value={badge.value} className="absolute -end-3 -top-1.5" />}
+    </span>
+  )
+  const indicator = (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'pointer-events-none absolute rounded-full bg-AccentFillColorDefault opacity-0 group-aria-pressed/dock-item:opacity-100 group-data-active/dock-item:opacity-100',
+        'forced-colors:forced-color-adjust-none forced-colors:bg-SystemColorHighlightColor',
+        variant === 'rail' ? 'start-0 h-4 w-0.5' : 'bottom-0.5 h-0.5 w-3',
+      )}
+    />
+  )
+
   const button = (
     <button
       aria-label={badge ? `${label}, ${badge.label}` : label}
@@ -75,25 +99,29 @@ function DockItem({ label, icon, badge, className, type = 'button', disabled, ..
       type={type}
       className={cn(itemStyles({ variant }), className)}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          'relative inline-flex size-5 items-center justify-center [&>svg]:size-full',
-          variant === 'floating' && 'size-6 origin-bottom motion-safe:transition-transform motion-safe:duration-[167ms] motion-safe:ease-[cubic-bezier(0,0,0,1)] motion-safe:group-[:enabled:hover]/dock-item:-translate-y-1 motion-safe:group-[:enabled:hover]/dock-item:scale-125 motion-safe:group-focus-visible/dock-item:-translate-y-1 motion-safe:group-focus-visible/dock-item:scale-125',
-        )}
-      >
-        {icon}
-        {badge && <InfoBadge value={badge.value} className="absolute -end-3 -top-1.5" />}
-      </span>
-      {variant === 'bar' && <span className="typography-caption">{label}</span>}
-      <span
-        aria-hidden="true"
-        className={cn(
-          'pointer-events-none absolute rounded-full bg-AccentFillColorDefault opacity-0 group-aria-pressed/dock-item:opacity-100 group-data-active/dock-item:opacity-100',
-          'forced-colors:forced-color-adjust-none forced-colors:bg-SystemColorHighlightColor',
-          variant === 'rail' ? 'start-0 h-4 w-0.5' : 'bottom-0.5 h-0.5 w-3',
-        )}
-      />
+      {variant === 'floating' ? (
+        // The extra height on the button keeps the moving tile inside its pointer target.
+        <span
+          data-slot="dock-tile"
+          className={cn(
+            'pointer-events-none absolute inset-x-0 bottom-0 flex h-11 origin-bottom items-center justify-center rounded-md pb-1',
+            'group-aria-pressed/dock-item:bg-SubtleFillColorSecondary group-[:enabled:hover:not(:active)]/dock-item:bg-SubtleFillColorSecondary group-[:enabled:active]/dock-item:bg-SubtleFillColorTertiary',
+            'group-focus-visible/dock-item:outline-2 group-focus-visible/dock-item:-outline-offset-2 group-focus-visible/dock-item:outline-FocusStrokeColorOuter',
+            'motion-safe:transition-transform motion-safe:duration-[167ms] motion-safe:ease-[cubic-bezier(0,0,0,1)]',
+            'motion-safe:group-[:enabled:hover]/dock-item:-translate-y-2 motion-safe:group-[:enabled:hover]/dock-item:scale-[1.08]',
+            'motion-safe:group-focus-visible/dock-item:-translate-y-2 motion-safe:group-focus-visible/dock-item:scale-[1.08]',
+          )}
+        >
+          {iconContent}
+          {indicator}
+        </span>
+      ) : (
+        <>
+          {iconContent}
+          {variant === 'bar' && <span className="typography-caption">{label}</span>}
+          {indicator}
+        </>
+      )}
     </button>
   )
 

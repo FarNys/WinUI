@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { useId, useRef } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import { Card } from '@/components/blocks/Card'
 import { DismissIcon } from '@/components/icons/DismissIcon'
 import { EmptyState } from '@/components/patterns/EmptyState'
@@ -20,9 +20,14 @@ export type ShoppingCartProps = {
   onQuantityChange: (id: string, quantity: number) => void
   onRemove: (id: string) => void
   onCheckout: () => void
+  headingAs?: 'h2' | 'h3'
+  emptyAction?: ReactNode
 }
 
-export function ShoppingCart({ items, formatPrice, onQuantityChange, onRemove, onCheckout }: ShoppingCartProps) {
+export function ShoppingCart({
+  items, formatPrice, onQuantityChange, onRemove, onCheckout, headingAs: Heading = 'h2', emptyAction,
+}: ShoppingCartProps) {
+  const ItemHeading = Heading === 'h2' ? 'h3' : 'h4'
   const itemsTitleId = useId()
   const summaryTitleId = useId()
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -44,7 +49,7 @@ export function ShoppingCart({ items, formatPrice, onQuantityChange, onRemove, o
       <div className="grid items-start gap-4 @min-[40rem]:grid-cols-[minmax(0,1fr)_16rem] @min-[52rem]:grid-cols-[minmax(0,1fr)_18rem]">
         <Card role="region" aria-labelledby={itemsTitleId}>
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-4 py-4 @min-[28rem]:px-5">
-            <h2 id={itemsTitleId} ref={headingRef} tabIndex={-1} className="typography-subtitle">Cart items</h2>
+            <Heading id={itemsTitleId} ref={headingRef} tabIndex={-1} className="typography-subtitle">Cart items</Heading>
             <span className="typography-body tabular-nums text-TextFillColorSecondary">{itemCount}</span>
           </div>
           {items.length > 0 ? (
@@ -64,7 +69,7 @@ export function ShoppingCart({ items, formatPrice, onQuantityChange, onRemove, o
                     <div className="min-w-0 flex-1 space-y-3">
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
                         <div className="min-w-0 space-y-1 wrap-anywhere">
-                          <h3 className="typography-body-strong">{item.name}</h3>
+                          <ItemHeading className="typography-body-strong">{item.name}</ItemHeading>
                           <p className="typography-caption tabular-nums text-TextFillColorSecondary">
                             {item.detail && `${item.detail} · `}{formatPrice(item.unitPriceCents)} each
                           </p>
@@ -110,12 +115,18 @@ export function ShoppingCart({ items, formatPrice, onQuantityChange, onRemove, o
               })}
             </ul>
           ) : (
-            <EmptyState as="h3" title="Your cart is empty" description="Items you add will appear here." className="border-t border-DividerStrokeColorDefault" />
+            <EmptyState
+              as={ItemHeading}
+              title="Your cart is empty"
+              description="Items you add will appear here."
+              actions={emptyAction}
+              className="border-t border-DividerStrokeColorDefault"
+            />
           )}
         </Card>
 
         <Card role="region" aria-labelledby={summaryTitleId}>
-          <Card.Title id={summaryTitleId} className="px-5 pt-4 pb-0 typography-subtitle">Order summary</Card.Title>
+          <Card.Title as={Heading} id={summaryTitleId} className="px-5 pt-4 pb-0 typography-subtitle">Order summary</Card.Title>
           <Card.Content className="space-y-4 px-5 pt-4 pb-5">
             <div className="space-y-2 border-t border-DividerStrokeColorDefault pt-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">

@@ -263,7 +263,7 @@ function FacetFilter() {
                 <Button
                   key={filter}
                   aria-label={`Remove ${filter} filter`}
-                  className="rounded-full"
+                  className="rounded-none text-xs"
                   size="small"
                   endIcon={<DismissIcon />}
                   onClick={() => removeFilter(filter)}

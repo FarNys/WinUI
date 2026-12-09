@@ -73,9 +73,9 @@ export function UsageOverview({ periods }: { periods: readonly [UsagePeriod, ...
           </Select.Root>
         </div>
         <div className="grid gap-2 @min-[34rem]:grid-cols-3">
-          <StatsCard label="Total tokens" value={number.format(totals.tokens)} className="bg-SolidBackgroundFillColorSecondary" />
-          <StatsCard label="Requests" value={number.format(totals.requests)} className="bg-SolidBackgroundFillColorSecondary" />
-          <StatsCard label="Estimated cost" value={currency.format(totals.cost)} className="bg-SolidBackgroundFillColorSecondary" />
+          <StatsCard label="Total tokens" value={number.format(totals.tokens)} className="bg-SolidBackgroundFillColorQuarternary" />
+          <StatsCard label="Requests" value={number.format(totals.requests)} className="bg-SolidBackgroundFillColorQuarternary" />
+          <StatsCard label="Estimated cost" value={currency.format(totals.cost)} className="bg-SolidBackgroundFillColorQuarternary" />
         </div>
         <div className="rounded-lg border border-CardStrokeColorDefault p-3 sm:p-4">
           <h4 className="mb-3 typography-body-strong">Requests over time</h4>
@@ -105,7 +105,7 @@ export function UsageBudget({ spent, limit, cycle }: { spent: number; limit: num
           </div>
           <Badge size="xsmall" color={badgeColor} variant="tint">{status}</Badge>
         </div>
-        <div className="space-y-3 rounded-lg border border-CardStrokeColorDefault bg-SolidBackgroundFillColorSecondary p-4">
+        <div className="space-y-3 rounded-lg border border-CardStrokeColorDefault bg-SolidBackgroundFillColorQuarternary p-4">
           <p className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
             <span className="typography-title">{currency.format(spent)}</span>
             <span className="text-TextFillColorSecondary">of {currency.format(limit)}</span>

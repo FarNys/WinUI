@@ -27,6 +27,8 @@ export const shoppingCartItems: readonly ShoppingCartItem[] = [
   },
 ]
 
+export const drawerCartItems = shoppingCartItems.slice(0, 1)
+
 export const shoppingCartExample = `import { useState } from 'react'
 import { ShoppingCart, type ShoppingCartItem } from '@/components/patterns/ShoppingCart'
 
@@ -47,6 +49,39 @@ export function CartExample({ onCheckout }: { onCheckout: () => void }) {
       }}
       onRemove={id => setItems(current => current.filter(item => item.id !== id))}
       onCheckout={onCheckout}
+    />
+  )
+}`
+
+export const drawerCartExample = `import { Drawer } from '@/components/blocks/Drawer'
+import { ShoppingCart, type ShoppingCartProps } from '@/components/patterns/ShoppingCart'
+import { Button } from '@/components/primitives/Button'
+
+export function CartDrawer(cart: ShoppingCartProps) {
+  const count = cart.items.reduce((total, item) => total + item.quantity, 0)
+  const itemCount = count + (count === 1 ? ' item' : ' items')
+
+  return (
+    <Drawer.Root>
+      <Drawer.Trigger render={<Button />}>View cart ({itemCount})</Drawer.Trigger>
+      <Drawer.Content side="right" size="medium">
+        <Drawer.Header title="Shopping cart" closeLabel="Close cart" />
+        <Drawer.Body aria-label="Cart details">
+          <ShoppingCart {...cart} />
+        </Drawer.Body>
+      </Drawer.Content>
+    </Drawer.Root>
+  )
+}`
+
+export const emptyCartExample = `import { ShoppingCart, type ShoppingCartProps } from '@/components/patterns/ShoppingCart'
+import { HyperlinkButton } from '@/components/primitives/HyperlinkButton'
+
+export function CartWithEmptyAction(cart: ShoppingCartProps) {
+  return (
+    <ShoppingCart
+      {...cart}
+      emptyAction={<HyperlinkButton to="/patterns/product-card">Browse products</HyperlinkButton>}
     />
   )
 }`

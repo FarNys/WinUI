@@ -1,48 +1,61 @@
 import { Tabs } from '@base-ui/react/tabs'
 import { motion, useReducedMotion } from 'motion/react'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { FolderIcon } from '@/components/icons/FolderIcon'
 import { Dock } from '@/components/patterns/Dock'
 import { GalleryExample } from '@/pages/CodeExample'
 import { GalleryHeader } from '@/pages/GalleryHeader'
-import { dockExample, dockSources, fileViews, launcherApps, workspaceFiles, workspaceTabs } from './dockPageData'
+import { dockExample, dockSources, fileViews, launcherSamples, workspaceFiles, workspaceTabs, type LauncherSample } from './dockPageData'
 
 const previewSurface = 'rounded-xl border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
 
-function FloatingLauncher() {
-  const [app, setApp] = useState<(typeof launcherApps)[number]>(launcherApps[0])
+function FloatingLauncher({ id, title, apps }: LauncherSample) {
+  const [app, setApp] = useState(apps[0])
+  const [readApps, setReadApps] = useState<string[]>([])
   const reduceMotion = useReducedMotion()
   const AppIcon = app.icon
 
   return (
-    <div className="flex flex-col items-center gap-5 rounded-xl border border-CardStrokeColorDefault bg-SolidBackgroundFillColorBase bg-radial-[ellipse_at_bottom] from-AccentFillColorDefault/16 to-transparent p-4 sm:p-6">
-      <div className="w-full max-w-sm rounded-lg border border-CardStrokeColorDefault bg-AcrylicBackgroundFillColorDefault shadow-sm">
-        <motion.div
-          key={app.id}
-          initial={reduceMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: reduceMotion ? 0 : 0.083, ease: 'linear' }}
-        >
-          <div className="flex items-center gap-3 border-b border-DividerStrokeColorDefault px-4 py-3">
-            <AppIcon className="size-5 text-AccentTextFillColorPrimary" />
-            <h3 className="typography-body-strong">{app.label}</h3>
-          </div>
-          <ul className="space-y-2 px-4 py-3 typography-body text-TextFillColorSecondary">
-            {app.entries.map(entry => <li key={entry}>{entry}</li>)}
-          </ul>
-        </motion.div>
+    <div className="min-w-0 space-y-2">
+      <h3 id={id} className="typography-body-strong">{title}</h3>
+      <div className="flex flex-col items-center gap-5 rounded-xl border border-CardStrokeColorDefault bg-SolidBackgroundFillColorBase bg-radial-[ellipse_at_bottom] from-AccentFillColorDefault/16 to-transparent p-3 sm:p-4">
+        <div className="w-full max-w-sm rounded-lg border border-CardStrokeColorDefault bg-AcrylicBackgroundFillColorDefault shadow-sm">
+          <motion.div
+            key={app.id}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.083, ease: 'linear' }}
+          >
+            <div className="flex items-center gap-3 border-b border-DividerStrokeColorDefault px-4 py-3">
+              <AppIcon className="size-5 text-AccentTextFillColorPrimary" />
+              <h4 className="typography-body-strong">{app.label}</h4>
+            </div>
+            <ul className="space-y-2 px-4 py-3 typography-body text-TextFillColorSecondary">
+              {app.entries.map(entry => <li key={entry}>{entry}</li>)}
+            </ul>
+          </motion.div>
+        </div>
+        <Dock role="group" aria-labelledby={id}>
+          {apps.map(item => {
+            const unread = readApps.includes(item.id) ? undefined : item.unread
+            return (
+              <Fragment key={item.id}>
+                {item.separatorBefore && <span role="separator" aria-orientation="vertical" className="mb-2 h-7 shrink-0 border-s border-DividerStrokeColorDefault" />}
+                <Dock.Item
+                  label={item.label}
+                  icon={<item.icon />}
+                  badge={unread ? { value: unread, label: `${unread} unread` } : undefined}
+                  aria-pressed={app.id === item.id}
+                  onClick={() => {
+                    setApp(item)
+                    if (unread) setReadApps(read => [...read, item.id])
+                  }}
+                />
+              </Fragment>
+            )
+          })}
+        </Dock>
       </div>
-      <Dock role="group" aria-label="Workspace apps">
-        {launcherApps.map(item => (
-          <Dock.Item
-            key={item.id}
-            label={item.label}
-            icon={<item.icon />}
-            aria-pressed={app.id === item.id}
-            onClick={() => setApp(item)}
-          />
-        ))}
-      </Dock>
     </div>
   )
 }
@@ -123,7 +136,10 @@ export function DockPage() {
       <div className="max-w-3xl space-y-6">
         <section aria-labelledby="dock-launcher" className="space-y-3">
           <h2 id="dock-launcher" className="typography-subtitle">Floating launcher</h2>
-          <FloatingLauncher />
+          <FloatingLauncher {...launcherSamples[0]} />
+          <div className="grid gap-4 lg:grid-cols-2">
+            {launcherSamples.slice(1).map(sample => <FloatingLauncher key={sample.id} {...sample} />)}
+          </div>
         </section>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)]">
           <section aria-labelledby="dock-navigation" className="min-w-0 space-y-3">

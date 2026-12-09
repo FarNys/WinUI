@@ -134,7 +134,12 @@ export function UploadFile({
               <div className="flex min-w-0 items-center gap-2 p-2">
                 {!showImagePreviews && <AttachIcon className="shrink-0 text-TextFillColorSecondary" />}
                 <div className="min-w-0 flex-1 wrap-anywhere">
-                  <p className="typography-body-strong">{file.name}</p>
+                  <p
+                    className={cn('typography-body-strong', showImagePreviews && 'truncate')}
+                    title={showImagePreviews ? file.name : undefined}
+                  >
+                    {file.name}
+                  </p>
                   <p className="typography-caption text-TextFillColorSecondary">{formatFileSize(file.size)}</p>
                 </div>
                 <Button
