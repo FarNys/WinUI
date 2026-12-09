@@ -5,15 +5,23 @@ import { ScrollView } from '@/components/primitives/ScrollView'
 import { GalleryNavbar } from '@/pages/GalleryNavbar'
 
 const PatternsPage = lazy(() => import('@/pages/patterns/PatternsPage').then(({ PatternsPage }) => ({ default: PatternsPage })))
+const RecentActivityPage = lazy(() => import('@/pages/recent-activity/RecentActivityPage').then(({ RecentActivityPage }) => ({ default: RecentActivityPage })))
 const AccountSettingsPage = lazy(() => import('@/pages/account-settings/AccountSettingsPage').then(({ AccountSettingsPage }) => ({ default: AccountSettingsPage })))
+const FooterPage = lazy(() => import('@/pages/footer/FooterPage').then(({ FooterPage }) => ({ default: FooterPage })))
+const EmptyStatePage = lazy(() => import('@/pages/empty-state/EmptyStatePage').then(({ EmptyStatePage }) => ({ default: EmptyStatePage })))
+const FeedbackCardPage = lazy(() => import('@/pages/feedback-card/FeedbackCardPage').then(({ FeedbackCardPage }) => ({ default: FeedbackCardPage })))
+const ActionListsPage = lazy(() => import('@/pages/action-lists/ActionListsPage').then(({ ActionListsPage }) => ({ default: ActionListsPage })))
+const TaskCheckboxPage = lazy(() => import('@/pages/task-checkbox/TaskCheckboxPage').then(({ TaskCheckboxPage }) => ({ default: TaskCheckboxPage })))
 const BlogCardPage = lazy(() => import('@/pages/blog-card/BlogCardPage').then(({ BlogCardPage }) => ({ default: BlogCardPage })))
 const BentoGridPage = lazy(() => import('@/pages/bento-grid/BentoGridPage').then(({ BentoGridPage }) => ({ default: BentoGridPage })))
 const ChatLayoutPage = lazy(() => import('@/pages/chat-layout/ChatLayoutPage').then(({ ChatLayoutPage }) => ({ default: ChatLayoutPage })))
+const PromptInputPage = lazy(() => import('@/pages/prompt-input/PromptInputPage').then(({ PromptInputPage }) => ({ default: PromptInputPage })))
 const AuthPage = lazy(() => import('@/pages/auth/AuthPage').then(({ AuthPage }) => ({ default: AuthPage })))
 const PricingCardsPage = lazy(() => import('@/pages/pricing-cards/PricingCardsPage').then(({ PricingCardsPage }) => ({ default: PricingCardsPage })))
 const StatsCardsPage = lazy(() => import('@/pages/stats-cards/StatsCardsPage').then(({ StatsCardsPage }) => ({ default: StatsCardsPage })))
 const SidebarPage = lazy(() => import('@/pages/sidebar/SidebarPage').then(({ SidebarPage }) => ({ default: SidebarPage })))
 const TicketSupportPage = lazy(() => import('@/pages/ticket-support/TicketSupportPage').then(({ TicketSupportPage }) => ({ default: TicketSupportPage })))
+const NotificationPage = lazy(() => import('@/pages/notification/NotificationPage').then(({ NotificationPage }) => ({ default: NotificationPage })))
 const LineChartPage = lazy(() => import('@/pages/line-chart/LineChartPage').then(({ LineChartPage }) => ({ default: LineChartPage })))
 const RadialChartPage = lazy(() => import('@/pages/radial-chart/RadialChartPage').then(({ RadialChartPage }) => ({ default: RadialChartPage })))
 const BarChartPage = lazy(() => import('@/pages/bar-chart/BarChartPage').then(({ BarChartPage }) => ({ default: BarChartPage })))
@@ -188,15 +196,23 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     title: 'Examples',
     items: [
       { path: '/patterns/profile-card', label: 'Profile Card', Page: PatternsPage },
+      { path: '/patterns/recent-activity', label: 'Recent Activity', Page: RecentActivityPage },
       { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
+      { path: '/patterns/empty-state', label: 'EmptyState', Page: EmptyStatePage },
+      { path: '/patterns/feedback-card', label: 'FeedbackCard', Page: FeedbackCardPage },
+      { path: '/patterns/action-lists', label: 'Action Lists', Page: ActionListsPage },
+      { path: '/patterns/task-checkbox', label: 'TaskCheckbox', Page: TaskCheckboxPage },
       { path: '/patterns/blog-card', label: 'Blog Card', Page: BlogCardPage },
       { path: '/patterns/bento-grid', label: 'BentoGrid', Page: BentoGridPage },
       { path: '/patterns/chat-layout', label: 'Chat Layout', Page: ChatLayoutPage },
+      { path: '/patterns/prompt-input', label: 'PromptInput', Page: PromptInputPage },
       { path: '/patterns/auth', label: 'Auth', Page: AuthPage },
       { path: '/patterns/pricing-cards', label: 'Pricing Cards', Page: PricingCardsPage },
       { path: '/patterns/stats-cards', label: 'Stats Cards', Page: StatsCardsPage },
       { path: '/patterns/sidebar', label: 'Sidebar', Page: SidebarPage },
+      { path: '/patterns/footer', label: 'Footer', Page: FooterPage },
       { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
+      { path: '/patterns/notification', label: 'Notification', Page: NotificationPage },
       { path: '/patterns/line-chart', label: 'Line Chart', Page: LineChartPage },
       { path: '/patterns/radial-chart', label: 'Radial Chart', Page: RadialChartPage },
       { path: '/patterns/bar-chart', label: 'Bar Chart', Page: BarChartPage },

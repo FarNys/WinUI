@@ -4,12 +4,27 @@ import { useImperativeHandle, useLayoutEffect, useRef, useState, type ComponentP
 import { fieldContentStyles, fieldEditorStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
 import { useInputFormReset } from './useInputFormReset'
 
-export type TextareaBoxProps = Omit<ComponentPropsWithRef<'textarea'>, 'wrap' | 'spellCheck' | 'autoCorrect'> & TextFieldStyleProps
+export type TextareaBoxProps = Omit<ComponentPropsWithRef<'textarea'>, 'wrap' | 'spellCheck' | 'autoCorrect'> & TextFieldStyleProps & {
+  /** Reports the active end of the selection in viewport coordinates. */
+  onCaretMove?: (rect: DOMRect) => void
+}
 
 const wrappingStyles = 'whitespace-pre-wrap [overflow-wrap:anywhere]'
 
+function getCaretRect(editor: HTMLTextAreaElement, mirror: HTMLDivElement) {
+  const activeEnd = editor.selectionDirection === 'backward' ? editor.selectionStart : editor.selectionEnd
+  const text = mirror.firstChild
+  if (!text?.nodeValue || activeEnd >= text.nodeValue.length) return
+
+  const range = mirror.ownerDocument.createRange()
+  range.setStart(text, activeEnd)
+  range.collapse(true)
+  return range.getBoundingClientRect()
+}
+
 export function TextareaBox({
-  className, style, size, rows = 1, value, defaultValue, onInput, form, dir, ref, 'data-preview-state': previewState, ...props
+  className, style, size, rows = 1, value, defaultValue, onInput, onSelect, onCaretMove,
+  form, dir, ref, 'data-preview-state': previewState, ...props
 }: TextareaBoxProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const mirrorRef = useRef<HTMLDivElement>(null)
@@ -20,6 +35,14 @@ export function TextareaBox({
   useInputFormReset(textareaRef, form, () => {
     if (value === undefined && textareaRef.current) setText(textareaRef.current.value)
   })
+
+  useLayoutEffect(() => {
+    if (!onCaretMove) return
+    const editor = textareaRef.current!
+    if (editor !== editor.ownerDocument.activeElement) return
+    const rect = getCaretRect(editor, mirrorRef.current!)
+    if (rect) onCaretMove(rect)
+  }, [value, text, onCaretMove])
 
   useLayoutEffect(() => {
     const mirror = mirrorRef.current!
@@ -78,6 +101,12 @@ export function TextareaBox({
         onInput={(event) => {
           if (value === undefined) setText(event.currentTarget.value)
           onInput?.(event)
+        }}
+        onSelect={(event) => {
+          onSelect?.(event)
+          if (!onCaretMove) return
+          const rect = getCaretRect(event.currentTarget, mirrorRef.current!)
+          if (rect) onCaretMove(rect)
         }}
       />
     </motion.div>
