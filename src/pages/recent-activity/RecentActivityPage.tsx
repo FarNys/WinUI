@@ -8,7 +8,11 @@ import {
   activityListExample,
   activityTimelineExample,
   activityTimelineGroups,
+  deploymentHistory,
+  deploymentHistoryExample,
   recentUpdates,
+  workspaceEvents,
+  workspaceEventsExample,
 } from './recentActivityPageData'
 
 export function RecentActivityPage() {
@@ -28,6 +32,14 @@ export function RecentActivityPage() {
         <div className="min-w-0 space-y-3">
           <RecentActivityTimeline title="Workspace timeline" groups={activityTimelineGroups} />
           <GalleryExample summary="Grouped timeline example">{activityTimelineExample}</GalleryExample>
+        </div>
+        <div className="min-w-0 space-y-3">
+          <RecentActivityList title="Workspace events" items={workspaceEvents} />
+          <GalleryExample summary="Workspace events example">{workspaceEventsExample}</GalleryExample>
+        </div>
+        <div className="min-w-0 space-y-3">
+          <RecentActivityTimeline title="Deployment history" groups={deploymentHistory} />
+          <GalleryExample summary="Deployment history example">{deploymentHistoryExample}</GalleryExample>
         </div>
       </div>
       <div className="space-y-3">

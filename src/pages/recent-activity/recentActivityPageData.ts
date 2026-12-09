@@ -1,4 +1,12 @@
-import type { RecentActivityInboxProps, RecentActivityTimelineProps } from '@/components/patterns/RecentActivity'
+import { createElement } from 'react'
+import { AddFolderIcon } from '@/components/icons/AddFolderIcon'
+import { CalendarIcon } from '@/components/icons/CalendarIcon'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { FolderIcon } from '@/components/icons/FolderIcon'
+import { PlayIcon } from '@/components/icons/PlayIcon'
+import { RefreshIcon } from '@/components/icons/RefreshIcon'
+import { UndoIcon } from '@/components/icons/UndoIcon'
+import type { RecentActivityInboxProps, RecentActivityListProps, RecentActivityTimelineProps } from '@/components/patterns/RecentActivity'
 
 export const activityInboxItems = [
   {
@@ -84,6 +92,127 @@ export const activityTimelineGroups = [
     ],
   },
 ] satisfies RecentActivityTimelineProps['groups']
+
+export const workspaceEvents = [
+  {
+    id: 'folder-created',
+    title: 'Project folder created',
+    description: 'Design system · Release assets',
+    time: { label: '10:34 AM', dateTime: '2026-12-09T10:34:00' },
+    icon: createElement(AddFolderIcon, { className: 'size-4' }),
+  },
+  {
+    id: 'files-synced',
+    title: 'Workspace files synced',
+    description: 'Design system · 12 files updated',
+    time: { label: '9:50 AM', dateTime: '2026-12-09T09:50:00' },
+    icon: createElement(RefreshIcon, { className: 'size-4' }),
+  },
+  {
+    id: 'review-scheduled',
+    title: 'Design review scheduled',
+    description: 'Release planning · Dec 11',
+    time: { label: 'Dec 8', dateTime: '2026-12-08T15:40:00' },
+    icon: createElement(CalendarIcon),
+  },
+  {
+    id: 'folder-archived',
+    title: 'Drafts folder archived',
+    description: 'Onboarding · November drafts',
+    time: { label: 'Dec 8', dateTime: '2026-12-08T13:15:00' },
+    icon: createElement(FolderIcon),
+  },
+] satisfies RecentActivityListProps['items']
+
+export const deploymentHistory = [
+  {
+    id: 'dec-9',
+    label: 'December 9',
+    items: [
+      {
+        id: 'deploy-succeeded',
+        title: 'Deployment succeeded',
+        description: 'Production · Version 2.4.1',
+        time: { label: '10:48 AM', dateTime: '2026-12-09T10:48:00' },
+        icon: createElement(CheckIcon, { className: 'text-SystemFillColorSuccess' }),
+      },
+      {
+        id: 'rollout-started',
+        title: 'Rollout started',
+        description: 'Production · Version 2.4.1',
+        time: { label: '10:42 AM', dateTime: '2026-12-09T10:42:00' },
+        icon: createElement(PlayIcon, { className: 'size-4 text-AccentTextFillColorPrimary' }),
+      },
+    ],
+  },
+  {
+    id: 'dec-8',
+    label: 'December 8',
+    items: [
+      {
+        id: 'deploy-rolled-back',
+        title: 'Deployment rolled back',
+        description: 'Production · Version 2.3.8 restored',
+        time: { label: '4:26 PM', dateTime: '2026-12-08T16:26:00' },
+        icon: createElement(UndoIcon, { className: 'size-4 text-SystemFillColorCaution' }),
+      },
+    ],
+  },
+] satisfies RecentActivityTimelineProps['groups']
+
+export const workspaceEventsExample = `import { AddFolderIcon } from '@/components/icons/AddFolderIcon'
+import { CalendarIcon } from '@/components/icons/CalendarIcon'
+import { RecentActivityList } from '@/components/patterns/RecentActivity'
+
+<RecentActivityList
+  title="Workspace events"
+  items={[
+    {
+      id: 'folder-created',
+      title: 'Project folder created',
+      description: 'Design system · Release assets',
+      time: { label: '10:34 AM', dateTime: '2026-12-09T10:34:00' },
+      icon: <AddFolderIcon className="size-4" />,
+    },
+    {
+      id: 'review-scheduled',
+      title: 'Design review scheduled',
+      description: 'Release planning · Dec 11',
+      time: { label: 'Dec 8', dateTime: '2026-12-08T15:40:00' },
+      icon: <CalendarIcon />,
+    },
+  ]}
+/>`
+
+export const deploymentHistoryExample = `import { CheckIcon } from '@/components/icons/CheckIcon'
+import { PlayIcon } from '@/components/icons/PlayIcon'
+import { RecentActivityTimeline } from '@/components/patterns/RecentActivity'
+
+<RecentActivityTimeline
+  title="Deployment history"
+  groups={[
+    {
+      id: 'dec-9',
+      label: 'December 9',
+      items: [
+        {
+          id: 'deploy-succeeded',
+          title: 'Deployment succeeded',
+          description: 'Production · Version 2.4.1',
+          time: { label: '10:48 AM', dateTime: '2026-12-09T10:48:00' },
+          icon: <CheckIcon className="text-SystemFillColorSuccess" />,
+        },
+        {
+          id: 'rollout-started',
+          title: 'Rollout started',
+          description: 'Production · Version 2.4.1',
+          time: { label: '10:42 AM', dateTime: '2026-12-09T10:42:00' },
+          icon: <PlayIcon className="size-4 text-AccentTextFillColorPrimary" />,
+        },
+      ],
+    },
+  ]}
+/>`
 
 export const activityListExample = `import { RecentActivityList } from '@/components/patterns/RecentActivity'
 

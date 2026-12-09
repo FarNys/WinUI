@@ -1,195 +1,108 @@
-import { motion } from 'motion/react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { AppNotification } from '@/components/blocks/AppNotification'
-import { Toast } from '@/components/blocks/Toast'
-import { FolderIcon } from '@/components/icons/FolderIcon'
-import { RefreshIcon } from '@/components/icons/RefreshIcon'
-import { NotificationCenter } from '@/components/patterns/NotificationCenter'
+import { useState } from 'react'
+import { CheckIcon } from '@/components/icons/CheckIcon'
+import { GridIcon } from '@/components/icons/GridIcon'
+import { StatusIcon } from '@/components/icons/StatusIcon'
+import { NotificationCenter, type NotificationCenterItem } from '@/components/patterns/NotificationCenter'
+import { Avatar } from '@/components/primitives/Avatar'
+import { Badge } from '@/components/primitives/Badge'
 import { Button } from '@/components/primitives/Button'
 import { InfoBadge } from '@/components/primitives/InfoBadge'
-import { InfoBar } from '@/components/primitives/InfoBar'
 import { GalleryExample } from '@/pages/CodeExample'
 import { GalleryHeader } from '@/pages/GalleryHeader'
-import { exportNotification, notificationCenterExample, notificationSources, sampleNotifications } from './notificationPageData'
+import { exportNotification, notificationCenterExample, notificationSources, operationsNotifications, sampleNotifications, teamNotifications } from './notificationPageData'
 
-const archiveToastId = 'notification-pattern-report-archived'
-const exportPopupId = 'notification-pattern-report-exported'
+const demoSurface = 'min-w-0 rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault'
 
-function NotificationExample({ id, title, description, children }: {
-  id: string
-  title: string
-  description: string
-  children: ReactNode
-}) {
+function useNotificationItems(initialItems: readonly NotificationCenterItem[]) {
+  const [items, setItems] = useState(initialItems)
+
+  function onReadChange(id: string, read: boolean) {
+    setItems((current) => current.map((item) => item.id === id ? { ...item, read } : item))
+  }
+
+  function onMarkAllRead() {
+    setItems((current) => current.map((item) => item.read ? item : { ...item, read: true }))
+  }
+
+  return { items, setItems, onReadChange, onMarkAllRead }
+}
+
+function WorkspaceExample() {
+  const { setItems, ...notifications } = useNotificationItems(sampleNotifications)
+
+  function simulateExport() {
+    setItems((current) => [exportNotification, ...current.filter(({ id }) => id !== exportNotification.id)])
+  }
+
   return (
-    <section aria-labelledby={id} className="min-w-0 space-y-3">
-      <div>
-        <h2 id={id} className="typography-subtitle">{title}</h2>
-        <p className="mt-1 typography-body text-TextFillColorSecondary">{description}</p>
+    <section aria-labelledby="workspace-notifications" className="space-y-3">
+      <h2 id="workspace-notifications" className="typography-subtitle">Workspace</h2>
+      <div className={demoSurface}>
+        <header className="flex min-h-14 items-center justify-between gap-3 rounded-t-lg border-b border-DividerStrokeColorDefault bg-SolidBackgroundFillColorBase px-4 py-2">
+          <p className="typography-body-strong">Workspace</p>
+          <NotificationCenter {...notifications} />
+        </header>
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <p className="typography-body text-TextFillColorSecondary">Weekly report</p>
+          <Button size="small" onClick={simulateExport}>Simulate completed export</Button>
+        </div>
       </div>
-      {children}
     </section>
   )
 }
 
-const demoSurface = 'rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault p-4'
+const teamItems = teamNotifications.map(({ sender, ...item }) => ({
+  ...item,
+  leading: <Avatar size="small" name={sender} />,
+}))
 
-function SyncStatusExample() {
-  const [offline, setOffline] = useState(false)
-  const simulateRef = useRef<HTMLButtonElement>(null)
+function TeamInboxExample() {
+  const { items, onReadChange, onMarkAllRead } = useNotificationItems(teamItems)
 
   return (
-    <NotificationExample
-      id="notification-sync-status"
-      title="Sync interruption"
-      description="Keep a workspace warning visible until the connection returns."
-    >
+    <section aria-labelledby="team-notifications" className="min-w-0 space-y-3">
+      <h2 id="team-notifications" className="typography-subtitle">Team inbox</h2>
       <div className={demoSurface}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="typography-body-strong">Workspace sync</p>
-            <p role="status" className="mt-1 flex items-center gap-2 typography-caption text-TextFillColorSecondary">
-              <InfoBadge color={offline ? 'caution' : 'success'} />
-              {offline ? 'Paused' : 'Connected'}
-            </p>
+        <header className="flex min-h-16 items-center justify-between gap-3 rounded-lg bg-SystemFillColorAttentionBackground px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Avatar size="small" shape="rounded" name="Design Studio" aria-hidden="true" />
+            <p className="typography-body-strong wrap-anywhere">Design Studio</p>
           </div>
-          <Button
-            ref={simulateRef}
-            size="small"
-            aria-disabled={offline}
-            className="aria-disabled:text-TextFillColorDisabled"
-            onClick={() => setOffline(true)}
-          >
-            Simulate connection loss
-          </Button>
-        </div>
-        <motion.div
-          className={offline ? 'relative mt-3' : 'relative'}
-          initial={false}
-          animate={{ opacity: offline ? 1 : 0 }}
-          transition={{ duration: 0.083, ease: 'linear' }}
-        >
-          <InfoBar
-            open={offline}
-            severity="warning"
-            title="Sync paused"
-            message="Your changes will sync when you reconnect."
-            closable={false}
-            action={(
-              <Button size="small" startIcon={<RefreshIcon />} onClick={() => {
-                setOffline(false)
-                simulateRef.current?.focus()
-              }}>
-                Reconnect
-              </Button>
-            )}
-          />
-        </motion.div>
+          <NotificationCenter variant="cards" items={items} onReadChange={onReadChange} onMarkAllRead={onMarkAllRead} />
+        </header>
       </div>
-    </NotificationExample>
+    </section>
   )
 }
 
-function ArchiveExample() {
-  const [archived, setArchived] = useState(false)
-  const archiveButtonRef = useRef<HTMLButtonElement>(null)
-  const { show, dismiss } = Toast.useManager()
-
-  useEffect(() => () => dismiss(archiveToastId), [dismiss])
-
-  function toggleArchive() {
-    if (archived) {
-      setArchived(false)
-      dismiss(archiveToastId)
-      return
-    }
-
-    setArchived(true)
-    show({
-      id: archiveToastId,
-      title: 'Report archived',
-      body: 'The weekly report moved to Archive.',
-      intent: 'success',
-      dismissible: true,
-      footerActions: [{
-        label: 'Undo',
-        onClick: (dismissToast) => {
-          setArchived(false)
-          dismissToast()
-          archiveButtonRef.current?.focus()
-        },
-      }],
-    })
-  }
-
-  return (
-    <NotificationExample
-      id="notification-archive"
-      title="Archive with Undo"
-      description="Confirm a completed action and let the user reverse it from the toast."
-    >
-      <div className={demoSurface}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="grid size-8 shrink-0 place-items-center rounded-sm bg-SubtleFillColorSecondary text-TextFillColorSecondary">
-              <FolderIcon />
-            </span>
-            <div>
-              <p className="typography-body-strong">Weekly report</p>
-              <p role="status" className="mt-1 typography-caption text-TextFillColorSecondary">{archived ? 'In Archive' : 'In Projects'}</p>
-            </div>
-          </div>
-          <Button ref={archiveButtonRef} size="small" onClick={toggleArchive}>
-            {archived ? 'Restore report' : 'Archive report'}
-          </Button>
-        </div>
-      </div>
-    </NotificationExample>
-  )
+const operationIcons = {
+  success: <CheckIcon />,
+  caution: <StatusIcon symbol="warning" />,
+  informational: <StatusIcon symbol="information" />,
 }
 
-function NotificationCenterExample() {
-  const [items, setItems] = useState(sampleNotifications)
-  const centerHeadingRef = useRef<HTMLHeadingElement>(null)
-  const { show, dismiss } = AppNotification.useManager()
+const operationItems = operationsNotifications.map(({ severity, ...item }) => ({
+  ...item,
+  leading: <InfoBadge color={severity} icon={operationIcons[severity]} />,
+}))
 
-  useEffect(() => () => dismiss(exportPopupId), [dismiss])
-
-  function simulateExport() {
-    setItems((current) => [exportNotification, ...current.filter(({ id }) => id !== exportNotification.id)])
-    show({
-      id: exportPopupId,
-      appName: 'Projects',
-      title: exportNotification.title,
-      message: exportNotification.message,
-      actions: (dismissPopup) => (
-        <Button size="small" onClick={() => {
-          dismissPopup()
-          centerHeadingRef.current?.focus()
-        }}>
-          View notifications
-        </Button>
-      ),
-    })
-  }
+function OperationsExample() {
+  const { items, onReadChange, onMarkAllRead } = useNotificationItems(operationItems)
 
   return (
-    <NotificationExample
-      id="notification-center"
-      title="Notification center"
-      description="Keep a history of updates so users can return to them after the pop-up is dismissed."
-    >
-      <Button onClick={simulateExport}>Simulate completed export</Button>
-      <NotificationCenter
-        items={items}
-        headingRef={centerHeadingRef}
-        onReadChange={(id, read) => setItems((current) => current.map((item) => (
-          item.id === id ? { ...item, read } : item
-        )))}
-        onMarkAllRead={() => setItems((current) => current.map((item) => ({ ...item, read: true })))}
-      />
-      <GalleryExample summary="Notification center React example">{notificationCenterExample}</GalleryExample>
-    </NotificationExample>
+    <section aria-labelledby="operations-notifications" className="min-w-0 space-y-3">
+      <h2 id="operations-notifications" className="typography-subtitle">Operations</h2>
+      <div className={demoSurface}>
+        <header className="flex min-h-16 flex-wrap items-center justify-between gap-3 rounded-lg bg-SolidBackgroundFillColorBaseAlt px-4 py-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <GridIcon className="size-4 shrink-0 text-TextFillColorSecondary" />
+            <p className="typography-body-strong">Monitoring</p>
+            <Badge variant="outline" color="informative" shape="rounded" size="xsmall">Production</Badge>
+          </div>
+          <NotificationCenter variant="compact" items={items} onReadChange={onReadChange} onMarkAllRead={onMarkAllRead} />
+        </header>
+      </div>
+    </section>
   )
 }
 
@@ -198,14 +111,15 @@ export function NotificationPage() {
     <div className="@container space-y-8">
       <GalleryHeader
         title="Notification"
-        description="Explore inline status, feedback with Undo, and a notification history. Press F6 to reach an open pop-up with the keyboard."
+        description="Open the bell in each header to see how different apps display recent notifications."
         sources={notificationSources}
       />
+      <WorkspaceExample />
       <div className="grid items-start gap-6 @min-[42rem]:grid-cols-2">
-        <SyncStatusExample />
-        <ArchiveExample />
+        <TeamInboxExample />
+        <OperationsExample />
       </div>
-      <NotificationCenterExample />
+      <GalleryExample summary="Header notifications React example">{notificationCenterExample}</GalleryExample>
     </div>
   )
 }

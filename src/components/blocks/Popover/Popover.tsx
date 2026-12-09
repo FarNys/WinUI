@@ -13,7 +13,7 @@ const contentStyles = cva([
 ])
 
 export type PopoverContentProps = Omit<ComponentPropsWithRef<typeof BasePopover.Popup>, 'className' | 'render'> &
-  Pick<BasePopover.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'> & {
+  Pick<BasePopover.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset' | 'collisionAvoidance'> & {
     className?: string
     container?: BasePopover.Portal.Props['container']
     viewportRef?: ScrollViewProps['ref']
@@ -21,12 +21,19 @@ export type PopoverContentProps = Omit<ComponentPropsWithRef<typeof BasePopover.
   }
 
 export function PopoverContent({
-  align = 'start', alignOffset, side = 'bottom', sideOffset = 4, container,
+  align = 'start', alignOffset, side = 'bottom', sideOffset = 4, collisionAvoidance, container,
   children, className, onScroll, onScrollCapture, viewportRef, contentClassName, ...props
 }: PopoverContentProps) {
   return (
     <BasePopover.Portal container={container}>
-      <BasePopover.Positioner align={align} alignOffset={alignOffset} side={side} sideOffset={sideOffset} className="z-50 outline-none">
+      <BasePopover.Positioner
+        align={align}
+        alignOffset={alignOffset}
+        side={side}
+        sideOffset={sideOffset}
+        collisionAvoidance={collisionAvoidance}
+        className="z-50 outline-none"
+      >
         <BasePopover.Popup
           {...props}
           className={cn(contentStyles(), className)}

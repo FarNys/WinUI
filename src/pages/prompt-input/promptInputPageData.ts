@@ -24,9 +24,9 @@ export const promptInputSamples: readonly PromptInputSample[] = [
   {
     id: 'quick-question',
     title: 'Quick question',
-    description: 'Compose a question or write a prompt across several lines.',
+    description: 'Send a quick question or compose a longer message.',
     label: 'Your question',
-    placeholder: 'What would you like to know?',
+    placeholder: 'Ask a question',
     example: `import { useState } from 'react'
 import { PromptInput } from '@/components/patterns/PromptInput'
 
@@ -36,7 +36,7 @@ export function QuickQuestion({ send }: { send: (prompt: string) => void }) {
   return (
     <PromptInput
       label="Your question"
-      placeholder="What would you like to know?"
+      placeholder="Ask a question"
       value={value}
       onValueChange={setValue}
       onSubmit={(prompt) => {
@@ -52,7 +52,7 @@ export function QuickQuestion({ send }: { send: (prompt: string) => void }) {
     title: 'Writing starters',
     description: 'Choose a suggestion, then edit the prompt before sending it.',
     label: 'Writing prompt',
-    placeholder: 'Describe what you want to write or revise',
+    placeholder: 'What are we writing?',
     suggestions: writingStarters,
     example: `import { useRef, useState } from 'react'
 import { PromptInput } from '@/components/patterns/PromptInput'
@@ -66,21 +66,9 @@ export function WritingStarters({ send }: { send: (prompt: string) => void }) {
 
   return (
     <div className="space-y-3">
-      <ul aria-label="Suggested prompts" className="flex flex-wrap gap-2">
-        {starters.map(({ label, prompt }) => (
-          <li key={label}>
-            <Button size="small" onClick={() => {
-              setValue(prompt)
-              editorRef.current?.focus()
-            }}>
-              {label}
-            </Button>
-          </li>
-        ))}
-      </ul>
       <PromptInput
         label="Writing prompt"
-        placeholder="Describe what you want to write or revise"
+        placeholder="What are we writing?"
         value={value}
         onValueChange={setValue}
         editorRef={editorRef}
@@ -89,6 +77,18 @@ export function WritingStarters({ send }: { send: (prompt: string) => void }) {
           setValue('')
         }}
       />
+      <ul aria-label="Suggested prompts" className="flex flex-wrap gap-2">
+        {starters.map(({ label, prompt }) => (
+          <li key={label}>
+            <Button size="small" className="rounded-full" onClick={() => {
+              setValue(prompt)
+              editorRef.current?.focus()
+            }}>
+              {label}
+            </Button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }`,
@@ -118,17 +118,6 @@ export function DocumentPrompt({ send }: { send: (prompt: string, file: File) =>
         if (selected) setFile(selected)
         event.currentTarget.value = ''
       }} />
-      {file && (
-        <div className="flex flex-wrap items-center gap-2">
-          <bdi className="typography-caption wrap-anywhere">{file.name}</bdi>
-          <Button size="xsmall" onClick={() => {
-            setFile(undefined)
-            attachButton.current?.focus()
-          }}>
-            Remove file
-          </Button>
-        </div>
-      )}
       <PromptInput
         label="Document instructions"
         placeholder="e.g. Summarize this document in three bullets"
@@ -136,8 +125,19 @@ export function DocumentPrompt({ send }: { send: (prompt: string, file: File) =>
         onValueChange={setValue}
         actionLabel="Submit prompt"
         submitDisabled={!file}
+        attachments={file && (
+          <div className="flex flex-wrap items-center gap-2">
+            <bdi className="typography-caption wrap-anywhere">{file.name}</bdi>
+            <Button size="xsmall" onClick={() => {
+              setFile(undefined)
+              attachButton.current?.focus()
+            }}>
+              Remove file
+            </Button>
+          </div>
+        )}
         actions={
-          <Button ref={attachButton} onClick={() => picker.current?.click()}>
+          <Button ref={attachButton} variant="subtle" onClick={() => picker.current?.click()}>
             {file ? 'Replace file' : 'Attach file'}
           </Button>
         }

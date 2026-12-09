@@ -1,8 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 
-export const textFieldStyles = cva([
-  'relative w-60 min-w-0 max-w-full rounded-sm border border-transparent',
-  'bg-ControlFillColorDefault text-TextFillColorPrimary [--text-field-stroke:var(--background-image-TextControlElevationBorderBrush)]',
+const fieldAppearance = [
+  'rounded-sm border border-transparent bg-ControlFillColorDefault [--text-field-stroke:var(--background-image-TextControlElevationBorderBrush)]',
   '[&:is(:hover,[data-preview-state=hover]):not(:focus-within,[data-preview-state=focus],:has(:disabled))]:bg-ControlFillColorSecondary',
   '[&:is(:focus-within,[data-preview-state=focus])]:bg-ControlFillColorInputActive',
   '[&:is(:focus-within,[data-preview-state=focus])]:[--text-field-stroke:var(--background-image-TextControlElevationBorderFocusedBrush)]',
@@ -13,8 +12,14 @@ export const textFieldStyles = cva([
   'before:[mask-image:linear-gradient(white_0_0),linear-gradient(white_0_0)] before:[mask-clip:content-box,border-box] before:mask-exclude',
   'forced-colors:border-SystemColorButtonTextColor forced-colors:has-disabled:border-SystemColorGrayTextColor',
   'forced-colors:[&:is(:focus-within,[data-preview-state=focus])]:outline-2 forced-colors:outline-SystemColorHighlightColor',
-], {
+]
+
+export const textFieldStyles = cva('relative w-60 min-w-0 max-w-full text-TextFillColorPrimary', {
   variants: {
+    appearance: {
+      field: fieldAppearance,
+      embedded: 'has-disabled:text-TextFillColorDisabled',
+    },
     size: {
       xsmall: 'min-h-control-xsmall text-xs [--text-field-padding-block:3px]',
       small: 'min-h-control-small text-sm [--text-field-padding-block:3px]',
@@ -22,10 +27,10 @@ export const textFieldStyles = cva([
       large: 'min-h-control-large text-sm [--text-field-padding-block:9px]',
     },
   },
-  defaultVariants: { size: 'medium' },
+  defaultVariants: { appearance: 'field', size: 'medium' },
 })
 
-export type TextFieldStyleProps = VariantProps<typeof textFieldStyles> & {
+export type TextFieldStyleProps = Omit<VariantProps<typeof textFieldStyles>, 'appearance'> & {
   'data-preview-state'?: 'hover' | 'focus'
 }
 

@@ -1,10 +1,10 @@
 import { cn } from 'cn'
-import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { useImperativeHandle, useLayoutEffect, useRef, useState, type ComponentPropsWithRef } from 'react'
 import { fieldContentStyles, fieldEditorStyles, textFieldStyles, type TextFieldStyleProps } from './textFieldStyles'
 import { useInputFormReset } from './useInputFormReset'
 
 export type TextareaBoxProps = Omit<ComponentPropsWithRef<'textarea'>, 'wrap' | 'spellCheck' | 'autoCorrect'> & TextFieldStyleProps & {
+  appearance?: 'field' | 'embedded'
   /** Reports the active end of the selection in viewport coordinates. */
   onCaretMove?: (rect: DOMRect) => void
 }
@@ -23,14 +23,12 @@ function getCaretRect(editor: HTMLTextAreaElement, mirror: HTMLDivElement) {
 }
 
 export function TextareaBox({
-  className, style, size, rows = 1, value, defaultValue, onInput, onSelect, onCaretMove,
+  appearance, className, style, size, rows = 1, value, defaultValue, onInput, onSelect, onCaretMove,
   form, dir, ref, 'data-preview-state': previewState, ...props
 }: TextareaBoxProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const mirrorRef = useRef<HTMLDivElement>(null)
   const [text, setText] = useState(() => String(defaultValue ?? ''))
-  const height = useMotionValue<number | 'auto'>('auto')
-  const reducedMotion = useReducedMotion()
   useImperativeHandle(ref, () => textareaRef.current!, [])
   useInputFormReset(textareaRef, form, () => {
     if (value === undefined && textareaRef.current) setText(textareaRef.current.value)
@@ -44,40 +42,14 @@ export function TextareaBox({
     if (rect) onCaretMove(rect)
   }, [value, text, onCaretMove])
 
-  useLayoutEffect(() => {
-    const mirror = mirrorRef.current!
-    let target = mirror.offsetHeight + 2
-    let animation: ReturnType<typeof animate> | undefined
-    height.jump(target)
-
-    const observer = new ResizeObserver(([entry]) => {
-      const nextHeight = entry.borderBoxSize[0].blockSize + 2
-      if (target === nextHeight) return
-
-      target = nextHeight
-      animation?.stop()
-      if (reducedMotion) {
-        height.jump(target)
-      } else {
-        animation = animate(height, target, { type: 'tween', duration: 0.167, ease: [0.55, 0.55, 0, 1] })
-      }
-    })
-
-    observer.observe(mirror, { box: 'border-box' })
-    return () => {
-      observer.disconnect()
-      animation?.stop()
-    }
-  }, [height, reducedMotion])
-
   return (
-    <motion.div
-      className={cn(textFieldStyles({ size }), className)}
-      style={{ ...style, height }}
+    <div
+      className={cn(textFieldStyles({ appearance, size }), className)}
+      style={style}
       dir={dir}
       data-preview-state={previewState}
     >
-      {/* Mirror line wrapping independently of the textarea's animated height. */}
+      {/* Keep the mirror in flow so the editor and its scroll viewport resize in the same layout. */}
       <div
         ref={mirrorRef}
         aria-hidden="true"
@@ -109,6 +81,6 @@ export function TextareaBox({
           if (rect) onCaretMove(rect)
         }}
       />
-    </motion.div>
+    </div>
   )
 }
