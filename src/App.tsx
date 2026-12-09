@@ -13,6 +13,7 @@ const FeedbackCardPage = lazy(() => import('@/pages/feedback-card/FeedbackCardPa
 const ActionListsPage = lazy(() => import('@/pages/action-lists/ActionListsPage').then(({ ActionListsPage }) => ({ default: ActionListsPage })))
 const TaskCheckboxPage = lazy(() => import('@/pages/task-checkbox/TaskCheckboxPage').then(({ TaskCheckboxPage }) => ({ default: TaskCheckboxPage })))
 const BlogCardPage = lazy(() => import('@/pages/blog-card/BlogCardPage').then(({ BlogCardPage }) => ({ default: BlogCardPage })))
+const ProductCardPage = lazy(() => import('@/pages/product-card/ProductCardPage').then(({ ProductCardPage }) => ({ default: ProductCardPage })))
 const BentoGridPage = lazy(() => import('@/pages/bento-grid/BentoGridPage').then(({ BentoGridPage }) => ({ default: BentoGridPage })))
 const ChatLayoutPage = lazy(() => import('@/pages/chat-layout/ChatLayoutPage').then(({ ChatLayoutPage }) => ({ default: ChatLayoutPage })))
 const PromptInputPage = lazy(() => import('@/pages/prompt-input/PromptInputPage').then(({ PromptInputPage }) => ({ default: PromptInputPage })))
@@ -86,7 +87,10 @@ const ProgressBarPage = lazy(() => import('@/pages/progress-bar/ProgressBarPage'
 const ProgressRingPage = lazy(() => import('@/pages/progress-ring/ProgressRingPage').then(({ ProgressRingPage }) => ({ default: ProgressRingPage })))
 const SkeletonPage = lazy(() => import('@/pages/skeleton/SkeletonPage').then(({ SkeletonPage }) => ({ default: SkeletonPage })))
 
-const navigationGroups: { title: string; items: { path: string; label: string; Page: ComponentType; subroutes?: boolean }[] }[] = [
+type GalleryPage = { path: string; label: string; Page: ComponentType; subroutes?: boolean }
+type GalleryGroup = { title: string; items: GalleryPage[] }
+
+const navigationGroups: GalleryGroup[] = [
   {
     title: 'Basic input',
     items: [
@@ -192,27 +196,24 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
     ],
   },
   { title: 'Design', items: [{ path: '/design/typography', label: 'Typography', Page: TypographyPage }] },
+]
+
+const patternGroups: GalleryGroup[] = [
   {
-    title: 'Examples',
+    title: 'Application',
     items: [
-      { path: '/patterns/profile-card', label: 'Profile Card', Page: PatternsPage },
-      { path: '/patterns/recent-activity', label: 'Recent Activity', Page: RecentActivityPage },
-      { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
-      { path: '/patterns/empty-state', label: 'EmptyState', Page: EmptyStatePage },
-      { path: '/patterns/feedback-card', label: 'FeedbackCard', Page: FeedbackCardPage },
+      { path: '/patterns/sidebar', label: 'Sidebar', Page: SidebarPage },
+      { path: '/patterns/bento-grid', label: 'BentoGrid', Page: BentoGridPage },
       { path: '/patterns/action-lists', label: 'Action Lists', Page: ActionListsPage },
       { path: '/patterns/task-checkbox', label: 'TaskCheckbox', Page: TaskCheckboxPage },
-      { path: '/patterns/blog-card', label: 'Blog Card', Page: BlogCardPage },
-      { path: '/patterns/bento-grid', label: 'BentoGrid', Page: BentoGridPage },
-      { path: '/patterns/chat-layout', label: 'Chat Layout', Page: ChatLayoutPage },
-      { path: '/patterns/prompt-input', label: 'PromptInput', Page: PromptInputPage },
-      { path: '/patterns/auth', label: 'Auth', Page: AuthPage },
-      { path: '/patterns/pricing-cards', label: 'Pricing Cards', Page: PricingCardsPage },
-      { path: '/patterns/stats-cards', label: 'Stats Cards', Page: StatsCardsPage },
-      { path: '/patterns/sidebar', label: 'Sidebar', Page: SidebarPage },
-      { path: '/patterns/footer', label: 'Footer', Page: FooterPage },
-      { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
+      { path: '/patterns/empty-state', label: 'EmptyState', Page: EmptyStatePage },
+      { path: '/patterns/recent-activity', label: 'Recent Activity', Page: RecentActivityPage },
       { path: '/patterns/notification', label: 'Notification', Page: NotificationPage },
+    ],
+  },
+  {
+    title: 'Charts & Metrics',
+    items: [
       { path: '/patterns/line-chart', label: 'Line Chart', Page: LineChartPage },
       { path: '/patterns/radial-chart', label: 'Radial Chart', Page: RadialChartPage },
       { path: '/patterns/bar-chart', label: 'Bar Chart', Page: BarChartPage },
@@ -221,6 +222,43 @@ const navigationGroups: { title: string; items: { path: string; label: string; P
       { path: '/patterns/radar-chart', label: 'Radar Chart', Page: RadarChartPage },
       { path: '/patterns/scatter-chart', label: 'Scatter Chart', Page: ScatterChartPage },
       { path: '/patterns/heat-map-chart', label: 'HeatMap Chart', Page: HeatMapChartPage },
+      { path: '/patterns/stats-cards', label: 'Stats Cards', Page: StatsCardsPage },
+    ],
+  },
+  {
+    title: 'Account',
+    items: [
+      { path: '/patterns/auth', label: 'Auth', Page: AuthPage },
+      { path: '/patterns/profile-card', label: 'Profile Card', Page: PatternsPage },
+      { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
+    ],
+  },
+  {
+    title: 'Communication & Support',
+    items: [
+      { path: '/patterns/chat-layout', label: 'Chat Layout', Page: ChatLayoutPage },
+      { path: '/patterns/feedback-card', label: 'FeedbackCard', Page: FeedbackCardPage },
+      { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
+    ],
+  },
+  {
+    title: 'Marketing',
+    items: [
+      { path: '/patterns/blog-card', label: 'Blog Card', Page: BlogCardPage },
+      { path: '/patterns/pricing-cards', label: 'Pricing Cards', Page: PricingCardsPage },
+      { path: '/patterns/footer', label: 'Footer', Page: FooterPage },
+    ],
+  },
+  {
+    title: 'AI',
+    items: [
+      { path: '/patterns/prompt-input', label: 'PromptInput', Page: PromptInputPage },
+    ],
+  },
+  {
+    title: 'Ecommerce',
+    items: [
+      { path: '/patterns/product-card', label: 'Product Card', Page: ProductCardPage },
     ],
   },
 ]
@@ -231,21 +269,42 @@ function getGallerySection(path: string) {
   return 'components'
 }
 
-const galleryPages = navigationGroups.flatMap(({ items }) => items)
+const galleryPages = [...navigationGroups, ...patternGroups].flatMap(({ items }) => items)
 const blockPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'blocks')
 const componentPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'components')
-const patternPages = galleryPages.filter(({ path }) => getGallerySection(path) === 'patterns')
 const landingLink = 'inline-block rounded-sm border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault px-4 py-3 text-sm font-semibold text-AccentTextFillColorPrimary hover:text-AccentTextFillColorSecondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-FocusStrokeColorOuter active:text-AccentTextFillColorTertiary'
 
-function GalleryLanding({ title, pages }: { title: string; pages: typeof galleryPages }) {
+function GalleryPageLinks({ pages }: { pages: GalleryPage[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-3">
+      {pages.map(({ path, label }) => (
+        <li key={path}><Link to={path} className={landingLink}>Explore {label}</Link></li>
+      ))}
+    </ul>
+  )
+}
+
+function GalleryLanding({ title, pages }: { title: string; pages: GalleryPage[] }) {
   return (
     <section aria-labelledby="gallery-title">
       <h1 id="gallery-title" className="typography-title-large">{title}</h1>
-      <ul className="mt-5 flex flex-wrap gap-3">
-        {pages.map(({ path, label }) => (
-          <li key={path}><Link to={path} className={landingLink}>Explore {label}</Link></li>
+      <GalleryPageLinks pages={pages} />
+    </section>
+  )
+}
+
+function PatternsLanding() {
+  return (
+    <section aria-labelledby="gallery-title">
+      <h1 id="gallery-title" className="typography-title-large">Patterns</h1>
+      <div className="mt-6 space-y-8">
+        {patternGroups.map(({ title, items }) => (
+          <section key={title}>
+            <h2 className="typography-subtitle">{title}</h2>
+            <GalleryPageLinks pages={items} />
+          </section>
         ))}
-      </ul>
+      </div>
     </section>
   )
 }
@@ -258,15 +317,21 @@ function LegacyBlockRedirect() {
 function App() {
   const inBlocks = useMatch('/blocks/*') !== null
   const inPatterns = useMatch('/patterns/*') !== null
+  const onPatternsLanding = useMatch('/patterns') !== null
   const activeSection = inPatterns ? 'patterns' : inBlocks ? 'blocks' : 'components'
   const sectionLabel = inPatterns ? 'Patterns' : inBlocks ? 'Blocks' : 'Primitives'
-  const navigation = navigationGroups.map(({ title, items }) => ({
+  const navigation = inPatterns ? patternGroups : navigationGroups.map(({ title, items }) => ({
     title,
     items: items.filter(({ path }) => getGallerySection(path) === activeSection),
   })).filter(({ items }) => items.length > 0)
 
   const content = (
-    <ScrollView aria-label="Gallery page" orientation="vertical" className="flex-1 bg-SolidBackgroundFillColorTertiary">
+    <ScrollView
+      key={onPatternsLanding ? 'patterns-landing' : 'gallery-page'}
+      aria-label="Gallery page"
+      orientation="vertical"
+      className="flex-1 bg-SolidBackgroundFillColorTertiary"
+    >
       <main className="min-w-0 px-5 py-8 sm:px-8 md:px-10 md:py-10 lg:px-14">
         <div className="mx-auto max-w-5xl">
           <Suspense fallback={<p role="status">Loading page…</p>}>
@@ -274,7 +339,7 @@ function App() {
               <Route path="/" element={<Navigate to="/components" replace />} />
               <Route path="/components" element={<GalleryLanding title="Primitives" pages={componentPages} />} />
               <Route path="/blocks" element={<GalleryLanding title="Blocks" pages={blockPages} />} />
-              <Route path="/patterns" element={<GalleryLanding title="Patterns" pages={patternPages} />} />
+              <Route path="/patterns" element={<PatternsLanding />} />
               {galleryPages.map(({ path, Page, subroutes }) => (
                 <Route key={path} path={subroutes ? `${path}/*` : path} element={<Page />} />
               ))}
