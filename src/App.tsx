@@ -9,15 +9,29 @@ const RecentActivityPage = lazy(() => import('@/pages/recent-activity/RecentActi
 const AccountSettingsPage = lazy(() => import('@/pages/account-settings/AccountSettingsPage').then(({ AccountSettingsPage }) => ({ default: AccountSettingsPage })))
 const FooterPage = lazy(() => import('@/pages/footer/FooterPage').then(({ FooterPage }) => ({ default: FooterPage })))
 const EmptyStatePage = lazy(() => import('@/pages/empty-state/EmptyStatePage').then(({ EmptyStatePage }) => ({ default: EmptyStatePage })))
+const SearchResultsPage = lazy(() => import('@/pages/search-results/SearchResultsPage').then(({ SearchResultsPage }) => ({ default: SearchResultsPage })))
+const FilteringPage = lazy(() => import('@/pages/filtering/FilteringPage').then(({ FilteringPage }) => ({ default: FilteringPage })))
+const UploadFilePage = lazy(() => import('@/pages/upload-file/UploadFilePage').then(({ UploadFilePage }) => ({ default: UploadFilePage })))
+const TransferQueuePage = lazy(() => import('@/pages/transfer-queue/TransferQueuePage').then(({ TransferQueuePage }) => ({ default: TransferQueuePage })))
+const SetupWizardPage = lazy(() => import('@/pages/setup-wizard/SetupWizardPage').then(({ SetupWizardPage }) => ({ default: SetupWizardPage })))
+const DockPage = lazy(() => import('@/pages/dock/DockPage').then(({ DockPage }) => ({ default: DockPage })))
+const CarouselPage = lazy(() => import('@/pages/carousel/CarouselPage').then(({ CarouselPage }) => ({ default: CarouselPage })))
+const MusicPlayerPage = lazy(() => import('@/pages/music-player/MusicPlayerPage').then(({ MusicPlayerPage }) => ({ default: MusicPlayerPage })))
+const ExpandableCardPage = lazy(() => import('@/pages/expandable-card/ExpandableCardPage').then(({ ExpandableCardPage }) => ({ default: ExpandableCardPage })))
 const FeedbackCardPage = lazy(() => import('@/pages/feedback-card/FeedbackCardPage').then(({ FeedbackCardPage }) => ({ default: FeedbackCardPage })))
 const ActionListsPage = lazy(() => import('@/pages/action-lists/ActionListsPage').then(({ ActionListsPage }) => ({ default: ActionListsPage })))
+const CommandPalettePage = lazy(() => import('@/pages/command-palette/CommandPalettePage').then(({ CommandPalettePage }) => ({ default: CommandPalettePage })))
 const TaskCheckboxPage = lazy(() => import('@/pages/task-checkbox/TaskCheckboxPage').then(({ TaskCheckboxPage }) => ({ default: TaskCheckboxPage })))
 const BlogCardPage = lazy(() => import('@/pages/blog-card/BlogCardPage').then(({ BlogCardPage }) => ({ default: BlogCardPage })))
 const ProductCardPage = lazy(() => import('@/pages/product-card/ProductCardPage').then(({ ProductCardPage }) => ({ default: ProductCardPage })))
+const CategoryCardPage = lazy(() => import('@/pages/category-card/CategoryCardPage').then(({ CategoryCardPage }) => ({ default: CategoryCardPage })))
+const ShoppingCartPage = lazy(() => import('@/pages/shopping-cart/ShoppingCartPage').then(({ ShoppingCartPage }) => ({ default: ShoppingCartPage })))
 const BentoGridPage = lazy(() => import('@/pages/bento-grid/BentoGridPage').then(({ BentoGridPage }) => ({ default: BentoGridPage })))
 const ChatLayoutPage = lazy(() => import('@/pages/chat-layout/ChatLayoutPage').then(({ ChatLayoutPage }) => ({ default: ChatLayoutPage })))
 const PromptInputPage = lazy(() => import('@/pages/prompt-input/PromptInputPage').then(({ PromptInputPage }) => ({ default: PromptInputPage })))
+const AIUsagePage = lazy(() => import('@/pages/ai-usage/AIUsagePage').then(({ AIUsagePage }) => ({ default: AIUsagePage })))
 const AuthPage = lazy(() => import('@/pages/auth/AuthPage').then(({ AuthPage }) => ({ default: AuthPage })))
+const OtpSignInPage = lazy(() => import('@/pages/otp-sign-in/OtpSignInPage').then(({ OtpSignInPage }) => ({ default: OtpSignInPage })))
 const PricingCardsPage = lazy(() => import('@/pages/pricing-cards/PricingCardsPage').then(({ PricingCardsPage }) => ({ default: PricingCardsPage })))
 const StatsCardsPage = lazy(() => import('@/pages/stats-cards/StatsCardsPage').then(({ StatsCardsPage }) => ({ default: StatsCardsPage })))
 const SidebarPage = lazy(() => import('@/pages/sidebar/SidebarPage').then(({ SidebarPage }) => ({ default: SidebarPage })))
@@ -40,6 +54,7 @@ const AutoCompletePage = lazy(() => import('@/pages/auto-complete/AutoCompletePa
 const AsyncAutoCompletePage = lazy(() => import('@/pages/async-auto-complete/AsyncAutoCompletePage').then(({ AsyncAutoCompletePage }) => ({ default: AsyncAutoCompletePage })))
 const TagPickerPage = lazy(() => import('@/pages/tag-picker/TagPickerPage').then(({ TagPickerPage }) => ({ default: TagPickerPage })))
 const ListViewPage = lazy(() => import('@/pages/list-view/ListViewPage').then(({ ListViewPage }) => ({ default: ListViewPage })))
+const DropzonePage = lazy(() => import('@/pages/dropzone/DropzonePage').then(({ DropzonePage }) => ({ default: DropzonePage })))
 const DataGridPage = lazy(() => import('@/pages/data-grid/DataGridPage').then(({ DataGridPage }) => ({ default: DataGridPage })))
 const TimelinePage = lazy(() => import('@/pages/timeline/TimelinePage').then(({ TimelinePage }) => ({ default: TimelinePage })))
 const AvatarPage = lazy(() => import('@/pages/avatar/AvatarPage').then(({ AvatarPage }) => ({ default: AvatarPage })))
@@ -99,6 +114,7 @@ const navigationGroups: GalleryGroup[] = [
       { path: '/components/hyperlink-button', label: 'HyperlinkButton', Page: HyperlinkButtonPage },
       { path: '/blocks/split-button', label: 'SplitButton', Page: SplitButtonPage },
       { path: '/blocks/drop-down-button', label: 'DropDownButton', Page: DropDownButtonPage },
+      { path: '/blocks/dropzone', label: 'Dropzone', Page: DropzonePage },
       { path: '/components/checkbox', label: 'Checkbox', Page: CheckboxPage },
       { path: '/components/checkbox-card', label: 'CheckboxCard', Page: CheckboxCardPage },
       { path: '/components/radio-button', label: 'RadioButton', Page: RadioButtonPage },
@@ -203,10 +219,20 @@ const patternGroups: GalleryGroup[] = [
     title: 'Application',
     items: [
       { path: '/patterns/sidebar', label: 'Sidebar', Page: SidebarPage },
+      { path: '/patterns/command-palette', label: 'Command Palette', Page: CommandPalettePage },
+      { path: '/patterns/dock', label: 'Dock', Page: DockPage },
+      { path: '/patterns/carousel', label: 'Carousel', Page: CarouselPage },
+      { path: '/patterns/music-player', label: 'MusicPlayer', Page: MusicPlayerPage },
       { path: '/patterns/bento-grid', label: 'BentoGrid', Page: BentoGridPage },
       { path: '/patterns/action-lists', label: 'Action Lists', Page: ActionListsPage },
       { path: '/patterns/task-checkbox', label: 'TaskCheckbox', Page: TaskCheckboxPage },
       { path: '/patterns/empty-state', label: 'EmptyState', Page: EmptyStatePage },
+      { path: '/patterns/search-results', label: 'Search Results', Page: SearchResultsPage },
+      { path: '/patterns/filtering', label: 'Filtering', Page: FilteringPage },
+      { path: '/patterns/upload-file', label: 'UploadFile', Page: UploadFilePage },
+      { path: '/patterns/transfer-queue', label: 'Transfer Queue', Page: TransferQueuePage },
+      { path: '/patterns/setup-wizard', label: 'Setup Wizard', Page: SetupWizardPage },
+      { path: '/patterns/expandable-card', label: 'ExpandableCard', Page: ExpandableCardPage },
       { path: '/patterns/recent-activity', label: 'Recent Activity', Page: RecentActivityPage },
       { path: '/patterns/notification', label: 'Notification', Page: NotificationPage },
     ],
@@ -229,6 +255,7 @@ const patternGroups: GalleryGroup[] = [
     title: 'Account',
     items: [
       { path: '/patterns/auth', label: 'Auth', Page: AuthPage },
+      { path: '/patterns/otp-sign-in', label: 'OTP Sign-in', Page: OtpSignInPage },
       { path: '/patterns/profile-card', label: 'Profile Card', Page: PatternsPage },
       { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
     ],
@@ -253,12 +280,15 @@ const patternGroups: GalleryGroup[] = [
     title: 'AI',
     items: [
       { path: '/patterns/prompt-input', label: 'PromptInput', Page: PromptInputPage },
+      { path: '/patterns/ai-usage', label: 'AI Usage', Page: AIUsagePage },
     ],
   },
   {
     title: 'Ecommerce',
     items: [
+      { path: '/patterns/category-card', label: 'CategoryCard', Page: CategoryCardPage },
       { path: '/patterns/product-card', label: 'Product Card', Page: ProductCardPage },
+      { path: '/patterns/shopping-cart', label: 'Shopping Cart', Page: ShoppingCartPage },
     ],
   },
 ]
