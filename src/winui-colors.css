@@ -163,8 +163,10 @@
   --color-SystemColorGrayTextColor: GrayText;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+@layer base {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
     /* Text */
     --color-TextFillColorPrimary: #FFFFFF;
     --color-TextFillColorSecondary: #FFFFFFC5;

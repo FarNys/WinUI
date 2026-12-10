@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router'
+import { ThemeToggle } from '@/components/blocks/ThemeToggle'
 
 const sections = [
   { id: 'components', to: '/components', label: 'Primitives' },
@@ -20,8 +21,8 @@ export function GalleryNavbar({ activeSection }: { activeSection: (typeof sectio
 
   return (
     <header className="shrink-0 border-b border-DividerStrokeColorDefault bg-SolidBackgroundFillColorBase">
-      <div className="flex min-h-14 flex-wrap items-center gap-x-8 gap-y-1 px-4 py-2 sm:px-8">
-        <Link to="/components" className={`flex min-h-control-large items-center rounded-sm typography-subtitle ${focusStyle}`}>
+      <div className="flex min-h-14 flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 sm:gap-x-8 sm:px-8">
+        <Link to="/components" className={`flex min-h-control-large items-center rounded-sm typography-subtitle max-[30rem]:w-full ${focusStyle}`}>
           WinUI Gallery
         </Link>
         <nav aria-label="Gallery sections">
@@ -43,6 +44,7 @@ export function GalleryNavbar({ activeSection }: { activeSection: (typeof sectio
             })}
           </ul>
         </nav>
+        <ThemeToggle className="ms-auto" />
       </div>
     </header>
   )

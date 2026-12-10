@@ -62,7 +62,7 @@ const buttonVariants = cva(baseStyles, {
     {
       size: 'small',
       variant: 'standard',
-      class: '[@media(prefers-color-scheme:light)]:[--button-standard-stroke:linear-gradient(to_top_in_srgb,var(--color-ControlStrokeColorSecondary),var(--color-ControlStrokeColorDefault)_1px)]',
+      class: '[:root[data-theme=light]_&]:[--button-standard-stroke:linear-gradient(to_top_in_srgb,var(--color-ControlStrokeColorSecondary),var(--color-ControlStrokeColorDefault)_1px)]',
     },
   ],
   defaultVariants: {
