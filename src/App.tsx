@@ -11,24 +11,34 @@ const FooterPage = lazy(() => import('@/pages/footer/FooterPage').then(({ Footer
 const EmptyStatePage = lazy(() => import('@/pages/empty-state/EmptyStatePage').then(({ EmptyStatePage }) => ({ default: EmptyStatePage })))
 const SearchResultsPage = lazy(() => import('@/pages/search-results/SearchResultsPage').then(({ SearchResultsPage }) => ({ default: SearchResultsPage })))
 const FilteringPage = lazy(() => import('@/pages/filtering/FilteringPage').then(({ FilteringPage }) => ({ default: FilteringPage })))
+const EventCalendarPage = lazy(() => import('@/pages/event-calendar/EventCalendarPage').then(({ EventCalendarPage }) => ({ default: EventCalendarPage })))
+const DataGridPatternsPage = lazy(() => import('@/pages/data-grid-patterns/DataGridPatternsPage').then(({ DataGridPatternsPage }) => ({ default: DataGridPatternsPage })))
 const UploadFilePage = lazy(() => import('@/pages/upload-file/UploadFilePage').then(({ UploadFilePage }) => ({ default: UploadFilePage })))
 const TransferQueuePage = lazy(() => import('@/pages/transfer-queue/TransferQueuePage').then(({ TransferQueuePage }) => ({ default: TransferQueuePage })))
 const SetupWizardPage = lazy(() => import('@/pages/setup-wizard/SetupWizardPage').then(({ SetupWizardPage }) => ({ default: SetupWizardPage })))
+const OnboardingPage = lazy(() => import('@/pages/onboarding/OnboardingPage').then(({ OnboardingPage }) => ({ default: OnboardingPage })))
 const DockPage = lazy(() => import('@/pages/dock/DockPage').then(({ DockPage }) => ({ default: DockPage })))
 const CarouselPage = lazy(() => import('@/pages/carousel/CarouselPage').then(({ CarouselPage }) => ({ default: CarouselPage })))
 const MusicPlayerPage = lazy(() => import('@/pages/music-player/MusicPlayerPage').then(({ MusicPlayerPage }) => ({ default: MusicPlayerPage })))
 const ExpandableCardPage = lazy(() => import('@/pages/expandable-card/ExpandableCardPage').then(({ ExpandableCardPage }) => ({ default: ExpandableCardPage })))
 const FeedbackCardPage = lazy(() => import('@/pages/feedback-card/FeedbackCardPage').then(({ FeedbackCardPage }) => ({ default: FeedbackCardPage })))
+const ReviewAndCommentPage = lazy(() => import('@/pages/review-and-comment/ReviewAndCommentPage').then(({ ReviewAndCommentPage }) => ({ default: ReviewAndCommentPage })))
 const ActionListsPage = lazy(() => import('@/pages/action-lists/ActionListsPage').then(({ ActionListsPage }) => ({ default: ActionListsPage })))
 const CommandPalettePage = lazy(() => import('@/pages/command-palette/CommandPalettePage').then(({ CommandPalettePage }) => ({ default: CommandPalettePage })))
 const TaskCheckboxPage = lazy(() => import('@/pages/task-checkbox/TaskCheckboxPage').then(({ TaskCheckboxPage }) => ({ default: TaskCheckboxPage })))
 const BlogCardPage = lazy(() => import('@/pages/blog-card/BlogCardPage').then(({ BlogCardPage }) => ({ default: BlogCardPage })))
 const ProductCardPage = lazy(() => import('@/pages/product-card/ProductCardPage').then(({ ProductCardPage }) => ({ default: ProductCardPage })))
+const ProductDetailPage = lazy(() => import('@/pages/product-detail/ProductDetailPage').then(({ ProductDetailPage }) => ({ default: ProductDetailPage })))
+const SidebarFiltersPage = lazy(() => import('@/pages/sidebar-filters/SidebarFiltersPage').then(({ SidebarFiltersPage }) => ({ default: SidebarFiltersPage })))
 const CategoryCardPage = lazy(() => import('@/pages/category-card/CategoryCardPage').then(({ CategoryCardPage }) => ({ default: CategoryCardPage })))
 const ShoppingCartPage = lazy(() => import('@/pages/shopping-cart/ShoppingCartPage').then(({ ShoppingCartPage }) => ({ default: ShoppingCartPage })))
+const InvoicePage = lazy(() => import('@/pages/invoice/InvoicePage').then(({ InvoicePage }) => ({ default: InvoicePage })))
 const BentoGridPage = lazy(() => import('@/pages/bento-grid/BentoGridPage').then(({ BentoGridPage }) => ({ default: BentoGridPage })))
 const ChatLayoutPage = lazy(() => import('@/pages/chat-layout/ChatLayoutPage').then(({ ChatLayoutPage }) => ({ default: ChatLayoutPage })))
 const PromptInputPage = lazy(() => import('@/pages/prompt-input/PromptInputPage').then(({ PromptInputPage }) => ({ default: PromptInputPage })))
+const AssistantResponsePage = lazy(() => import('@/pages/assistant-response/AssistantResponsePage').then(({ AssistantResponsePage }) => ({ default: AssistantResponsePage })))
+const SourcesAndCitationsPage = lazy(() => import('@/pages/sources-and-citations/SourcesAndCitationsPage').then(({ SourcesAndCitationsPage }) => ({ default: SourcesAndCitationsPage })))
+const PlanPage = lazy(() => import('@/pages/plan/PlanPage').then(({ PlanPage }) => ({ default: PlanPage })))
 const AIUsagePage = lazy(() => import('@/pages/ai-usage/AIUsagePage').then(({ AIUsagePage }) => ({ default: AIUsagePage })))
 const AuthPage = lazy(() => import('@/pages/auth/AuthPage').then(({ AuthPage }) => ({ default: AuthPage })))
 const OtpSignInPage = lazy(() => import('@/pages/otp-sign-in/OtpSignInPage').then(({ OtpSignInPage }) => ({ default: OtpSignInPage })))
@@ -229,9 +239,12 @@ const patternGroups: GalleryGroup[] = [
       { path: '/patterns/empty-state', label: 'EmptyState', Page: EmptyStatePage },
       { path: '/patterns/search-results', label: 'Search Results', Page: SearchResultsPage },
       { path: '/patterns/filtering', label: 'Filtering', Page: FilteringPage },
+      { path: '/patterns/event-calendar', label: 'Event Calendar', Page: EventCalendarPage },
+      { path: '/patterns/data-grid', label: 'DataGrid', Page: DataGridPatternsPage },
       { path: '/patterns/upload-file', label: 'UploadFile', Page: UploadFilePage },
       { path: '/patterns/transfer-queue', label: 'Transfer Queue', Page: TransferQueuePage },
       { path: '/patterns/setup-wizard', label: 'Setup Wizard', Page: SetupWizardPage },
+      { path: '/patterns/onboarding', label: 'Onboarding', Page: OnboardingPage },
       { path: '/patterns/expandable-card', label: 'ExpandableCard', Page: ExpandableCardPage },
       { path: '/patterns/recent-activity', label: 'Recent Activity', Page: RecentActivityPage },
       { path: '/patterns/notification', label: 'Notification', Page: NotificationPage },
@@ -265,6 +278,7 @@ const patternGroups: GalleryGroup[] = [
     items: [
       { path: '/patterns/chat-layout', label: 'Chat Layout', Page: ChatLayoutPage },
       { path: '/patterns/feedback-card', label: 'FeedbackCard', Page: FeedbackCardPage },
+      { path: '/patterns/review-and-comment', label: 'Review & Comment', Page: ReviewAndCommentPage },
       { path: '/patterns/ticket-support', label: 'Ticket Support', Page: TicketSupportPage },
     ],
   },
@@ -280,6 +294,9 @@ const patternGroups: GalleryGroup[] = [
     title: 'AI',
     items: [
       { path: '/patterns/prompt-input', label: 'PromptInput', Page: PromptInputPage },
+      { path: '/patterns/assistant-response', label: 'Assistant Response', Page: AssistantResponsePage },
+      { path: '/patterns/sources-and-citations', label: 'Sources & Citations', Page: SourcesAndCitationsPage },
+      { path: '/patterns/plan', label: 'Plan', Page: PlanPage },
       { path: '/patterns/ai-usage', label: 'AI Usage', Page: AIUsagePage },
     ],
   },
@@ -288,7 +305,10 @@ const patternGroups: GalleryGroup[] = [
     items: [
       { path: '/patterns/category-card', label: 'CategoryCard', Page: CategoryCardPage },
       { path: '/patterns/product-card', label: 'Product Card', Page: ProductCardPage },
+      { path: '/patterns/product-detail', label: 'Product Detail', Page: ProductDetailPage },
+      { path: '/patterns/sidebar-filters', label: 'Sidebar Filters', Page: SidebarFiltersPage },
       { path: '/patterns/shopping-cart', label: 'Shopping Cart', Page: ShoppingCartPage },
+      { path: '/patterns/invoice', label: 'Invoice', Page: InvoicePage },
     ],
   },
 ]

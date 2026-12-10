@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, CSSProperties, ReactNode } from 'react'
+import type { AriaAttributes, ComponentPropsWithRef, CSSProperties, ReactNode } from 'react'
 
 export type DataGridRowId = string | number
 export type DataGridMode = 'simple' | 'selection'
@@ -6,6 +6,8 @@ export type DataGridMode = 'simple' | 'selection'
 export type DataGridColumnLayout = {
   columnId: string
   header?: ReactNode
+  /** Exposes the sort state of a column whose order is managed by the caller. */
+  sortDirection?: AriaAttributes['aria-sort']
   align?: 'start' | 'center' | 'end'
   width?: CSSProperties['width']
 }

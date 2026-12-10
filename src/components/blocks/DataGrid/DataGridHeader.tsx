@@ -20,8 +20,8 @@ export function DataGridHeader() {
             />
           </DataGridCell>
         )}
-        {columns.map(({ columnId, header, align, width }) => (
-          <DataGridCell key={columnId} header align={align} width={width}>
+        {columns.map(({ columnId, header, align, width, sortDirection }) => (
+          <DataGridCell key={columnId} header align={align} width={width} sortDirection={sortDirection}>
             {header ?? columnId}
           </DataGridCell>
         ))}

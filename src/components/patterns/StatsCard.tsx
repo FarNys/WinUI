@@ -1,21 +1,26 @@
+import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import type { ReactNode } from 'react'
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Card } from '@/components/blocks/Card'
+import { ArrowUpIcon } from '@/components/icons/ArrowUpIcon'
 import { Badge } from '@/components/primitives/Badge'
 import { ProgressBar } from '@/components/primitives/ProgressBar'
-
-type StatsChartData = {
-  points: readonly { period: string; value: number }[]
-  range: string
-  formatValue?: (value: number) => string
-}
+import { StatsCardChart, type StatsChartData } from './StatsCardChart'
 
 type StatsCardVariant =
   | { variant?: 'simple' }
   | { variant: 'icon'; icon: ReactNode }
-  | { variant: 'comparison'; change: { value: string; period: string; tone: 'positive' | 'negative' | 'neutral' } }
-  | { variant: 'progress'; progress: { value: number; goal: string } }
+  | {
+      variant: 'comparison'
+      change: {
+        value: string
+        period: string
+        tone: 'positive' | 'negative' | 'neutral'
+        direction?: 'up' | 'down'
+        previousValue?: string
+      }
+    }
+  | { variant: 'progress'; progress: { value: number; goal: string; detail?: string } }
   | { variant: 'chart'; chart: StatsChartData }
 
 export type StatsCardProps = StatsCardVariant & {
@@ -25,97 +30,74 @@ export type StatsCardProps = StatsCardVariant & {
 }
 
 const changeColors = { positive: 'success', negative: 'danger', neutral: 'informative' } as const
-const accent = 'var(--color-AccentFillColorDefault)'
-const numberFormat = new Intl.NumberFormat()
-
-function StatsSparkline({ label, points, range, formatValue = numberFormat.format }: StatsChartData & { label: string }) {
-  if (points.length === 0) {
-    return <p className="typography-caption text-TextFillColorSecondary">No trend data available.</p>
-  }
-
-  return (
-    <figure className="min-w-0 space-y-2">
-      <div className="h-16 border-b border-DividerStrokeColorDefault [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:-outline-offset-2 [&_.recharts-surface:focus-visible]:outline-FocusStrokeColorOuter">
-        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
-          <AreaChart
-            data={points}
-            title={`${label} trend, ${range.toLowerCase()}`}
-            accessibilityLayer
-            baseValue="dataMin"
-            margin={{ top: 6, right: 4, bottom: 1, left: 4 }}
-          >
-            <XAxis dataKey="period" hide />
-            <YAxis domain={['auto', 'auto']} hide />
-            <Tooltip
-              isAnimationActive={false}
-              cursor={{ stroke: 'var(--color-ControlStrongStrokeColorDefault)', strokeDasharray: '3 4' }}
-              content={({ active, label: period, payload }) => {
-                const reading = payload[0]?.value
-                if (!active || typeof reading !== 'number') return null
-
-                return (
-                  <div className="rounded-md border border-SurfaceStrokeColorFlyout bg-SolidBackgroundFillColorBase px-2 py-1 typography-caption shadow-md" role="status">
-                    <p className="text-TextFillColorSecondary">{period}</p>
-                    <p className="font-semibold tabular-nums">{formatValue(reading)}</p>
-                  </div>
-                )
-              }}
-            />
-            <Area
-              dataKey="value"
-              type="monotone"
-              stroke={accent}
-              strokeWidth={2}
-              fill={accent}
-              fillOpacity={0.14}
-              dot={points.length === 1}
-              isAnimationActive="auto"
-              animationDuration={250}
-              animationEasing="ease-out"
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
-      <figcaption className="typography-caption text-TextFillColorSecondary">{range}</figcaption>
-    </figure>
-  )
-}
+const cardStyles = cva('flex min-w-0 flex-col gap-3 p-3 @md:p-4', {
+  variants: {
+    variant: {
+      simple: '',
+      icon: 'bg-LayerFillColorDefault',
+      comparison: 'pb-3 @md:pb-3',
+      progress: '',
+      chart: '',
+    },
+  },
+})
 
 export function StatsCard(props: StatsCardProps) {
   const { label, value, variant, className } = props
 
   return (
-    <Card className={cn('flex flex-col gap-3 p-4', className)}>
-      <div className="flex items-center gap-3">
-        {variant === 'icon' && (
-          <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-lg border border-CardStrokeColorDefault bg-SubtleFillColorSecondary text-AccentTextFillColorPrimary [&>svg]:size-5">
-            {props.icon}
-          </span>
-        )}
-        <dl className="min-w-0 space-y-1 wrap-anywhere">
-          <dt className="typography-body text-TextFillColorSecondary">{label}</dt>
-          <dd className="typography-title tabular-nums">{value}</dd>
-        </dl>
-      </div>
+    <Card className={cn(cardStyles({ variant }), className)}>
+      <dl className="min-w-0 space-y-2 wrap-anywhere">
+        <dt className={cn('typography-body-strong text-TextFillColorSecondary', variant === 'icon' && 'flex items-center gap-2')}>
+          {variant === 'icon' && (
+            <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-md bg-AccentFillColorDefault/10 text-AccentTextFillColorPrimary forced-colors:border [&>svg]:size-4">
+              {props.icon}
+            </span>
+          )}
+          <span className="min-w-0">{label}</span>
+        </dt>
+        <dd className={cn('typography-title tabular-nums', (variant === undefined || variant === 'simple') && '@3xl:typography-title-large')}>
+          {value}
+        </dd>
+      </dl>
 
       {variant === 'comparison' && (
-        <div className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1">
-          <Badge color={changeColors[props.change.tone]} size="xsmall" variant="tint">{props.change.value}</Badge>
-          <span className="typography-caption text-TextFillColorSecondary">{props.change.period}</span>
+        <div className="mt-auto flex flex-col items-start gap-2 rounded-md bg-SubtleFillColorSecondary px-2 py-1.5 @md:flex-row @md:flex-wrap @md:items-center @md:justify-between">
+          <span className="min-w-0 wrap-anywhere typography-caption text-TextFillColorSecondary">
+            {props.change.period}
+            {props.change.previousValue !== undefined && (
+              <strong className="block font-semibold text-TextFillColorPrimary tabular-nums">{props.change.previousValue}</strong>
+            )}
+          </span>
+          <Badge
+            color={changeColors[props.change.tone]}
+            size="xsmall"
+            variant="tint"
+            shape="rounded"
+            className="tabular-nums"
+            startIcon={props.change.direction && <ArrowUpIcon className={props.change.direction === 'down' ? 'rotate-180' : undefined} />}
+          >
+            {props.change.value}
+          </Badge>
         </div>
       )}
 
       {variant === 'progress' && (
-        <div className="mt-auto space-y-2">
-          <div className="flex flex-wrap justify-between gap-x-2 gap-y-1 typography-caption text-TextFillColorSecondary">
-            <span>Goal {props.progress.goal}</span>
-            <span className="tabular-nums">{props.progress.value}%</span>
+        <div className="mt-auto space-y-2 border-t border-DividerStrokeColorDefault pt-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 typography-caption text-TextFillColorSecondary">
+            <span className="min-w-0 wrap-anywhere">Goal {props.progress.goal}</span>
+            <strong className="font-semibold text-TextFillColorPrimary tabular-nums">{props.progress.value}%</strong>
           </div>
-          <ProgressBar value={props.progress.value} aria-label={`${label} progress toward ${props.progress.goal}`} />
+          <ProgressBar
+            value={props.progress.value}
+            aria-label={`${label} progress toward ${props.progress.goal}`}
+            aria-valuetext={`${props.progress.value}% of goal`}
+          />
+          {props.progress.detail && <p className="typography-caption text-TextFillColorSecondary">{props.progress.detail}</p>}
         </div>
       )}
 
-      {variant === 'chart' && <StatsSparkline label={label} {...props.chart} />}
+      {variant === 'chart' && <StatsCardChart label={label} chart={props.chart} />}
     </Card>
   )
 }

@@ -1,14 +1,14 @@
 import { cn } from 'cn'
 import { useId, useState, type ReactNode } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, type To } from 'react-router'
 import { Drawer } from '@/components/blocks/Drawer'
 import { NavigationMenuIcon } from '@/components/icons/NavigationMenuIcon'
-import { SidebarNavigation, type SidebarGroup } from '@/components/patterns/SidebarNavigation'
+import { SidebarNavigation, type SidebarGroup, type SidebarItem } from '@/components/patterns/SidebarNavigation'
 import { Button } from '@/components/primitives/Button'
 import { ScrollView } from '@/components/primitives/ScrollView'
 import { GalleryExample } from '@/pages/CodeExample'
 import { GalleryHeader } from '@/pages/GalleryHeader'
-import { sidebarExample, sidebarSamples, sidebarSources, type SidebarSample } from './sidebarPageData'
+import { sidebarExample, sidebarSamples, sidebarSources, type SidebarDestination, type SidebarSample, type SidebarSampleItem } from './sidebarPageData'
 
 function PreviewFrame({ sample, action, children }: { sample: SidebarSample; action?: ReactNode; children: ReactNode }) {
   const Icon = sample.icon
@@ -27,7 +27,7 @@ function PreviewFrame({ sample, action, children }: { sample: SidebarSample; act
   )
 }
 
-function DestinationPreview({ destination }: { destination: SidebarSample['groups'][number]['items'][number] }) {
+function DestinationPreview({ destination }: { destination: SidebarDestination }) {
   const titleId = useId()
 
   return (
@@ -116,20 +116,34 @@ function InlinePreview({ sample, groups, currentId, children }: {
   )
 }
 
+function getDestinations(items: readonly SidebarSampleItem[]): SidebarDestination[] {
+  return items.flatMap((item) => 'items' in item ? getDestinations(item.items) : [item])
+}
+
+function createSidebarItem(item: SidebarSampleItem, getDestinationTo: (id: string) => To): SidebarItem {
+  const { id, label, icon: Icon } = item
+
+  return 'items' in item
+    ? { id, label, icon: <Icon />, items: item.items.map((child) => createSidebarItem(child, getDestinationTo)) }
+    : { id, label, icon: <Icon />, selectedIcon: <Icon filled />, to: getDestinationTo(id) }
+}
+
 function SidebarPreview({ sample }: { sample: SidebarSample }) {
   const { search } = useLocation()
   const selectedId = new URLSearchParams(search).get(sample.variant)
-  const destinations = sample.groups.flatMap(({ items }) => items)
+  const destinations = sample.groups.flatMap(({ items }) => getDestinations(items))
   const destination = destinations.find(({ id }) => id === selectedId)
     ?? destinations.find(({ id }) => id === sample.defaultId)
     ?? destinations[0]
-  const groups = sample.groups.map(({ label, items }) => ({
-    label,
-    items: items.map(({ id, label, icon: Icon }) => {
-      const params = new URLSearchParams(search)
-      params.set(sample.variant, id)
-      return { id, label, icon: <Icon />, selectedIcon: <Icon filled />, to: { search: `?${params}` } }
-    }),
+  function getDestinationTo(id: string) {
+    const params = new URLSearchParams(search)
+    params.set(sample.variant, id)
+    return { search: `?${params}` }
+  }
+
+  const groups = sample.groups.map(({ items, ...group }) => ({
+    ...group,
+    items: items.map((item) => createSidebarItem(item, getDestinationTo)),
   }))
 
   const Preview = sample.variant === 'overlay' ? OverlayPreview : InlinePreview
@@ -145,7 +159,7 @@ export function SidebarPage() {
     <div className="space-y-8">
       <GalleryHeader
         title="Sidebar"
-        description="Explore three ways to keep app navigation within reach. Select a destination in any preview to see its content."
+        description="Organize app destinations in sidebars with groups, nested pages, a compact rail, or an overlay. Select a destination in any preview to see its content."
         sources={sidebarSources}
       />
       {sidebarSamples.map((sample) => (

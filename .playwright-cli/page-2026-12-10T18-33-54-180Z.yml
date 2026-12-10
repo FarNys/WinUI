@@ -1,0 +1,23 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "WinUI Gallery" [ref=e6] [cursor=pointer]:
+        - /url: /components
+      - navigation "Gallery sections" [ref=e7]:
+        - list [ref=e8]:
+          - listitem [ref=e9]:
+            - link "Primitives" [ref=e10] [cursor=pointer]:
+              - /url: /components
+          - listitem [ref=e11]:
+            - link "Blocks" [ref=e12] [cursor=pointer]:
+              - /url: /blocks
+          - listitem [ref=e13]:
+            - link "Patterns" [ref=e14] [cursor=pointer]:
+              - /url: /patterns
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - button "Open Patterns navigation" [ref=e17]
+      - generic [ref=e21]: Browse patterns
+    - region "Gallery page" [ref=e23]:
+      - main [ref=e24]:
+        - status [ref=e26]: Loading page…

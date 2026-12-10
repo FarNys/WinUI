@@ -19,16 +19,17 @@ const cellStyles = cva('border-DividerStrokeColorDefault align-middle', {
   defaultVariants: { align: 'start' },
 })
 
-export function DataGridCell({ header, align, width, className, children }: {
+export function DataGridCell({ header, align, width, sortDirection, className, children }: {
   header?: boolean
   align?: DataGridColumnLayout['align']
   width?: CSSProperties['width']
+  sortDirection?: DataGridColumnLayout['sortDirection']
   className?: string
   children: ReactNode
 }) {
   const { compact } = useDataGrid()
   const classes = cn(cellStyles({ compact, align }), className)
 
-  if (header) return <th scope="col" className={classes} style={{ width }}>{children}</th>
+  if (header) return <th scope="col" aria-sort={sortDirection} className={classes} style={{ width }}>{children}</th>
   return <td className={classes}>{children}</td>
 }
