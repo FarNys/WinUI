@@ -2,6 +2,8 @@ import type { SupportTicket } from '@/components/patterns/TicketSupport'
 
 export const ticketSupportSources = [
   { label: 'Windows list/details pattern', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/list-details' },
+  { label: 'Windows Expander', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/expander' },
+  { label: 'Windows TableView', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/table-view' },
   { label: 'Windows form guidelines', href: 'https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/forms' },
 ]
 
@@ -100,4 +102,20 @@ export const ticketSupportExample = `import {
   createdId={createdTicketId}
   onCreate={createTicket}
   onViewTicket={selectTicket}
+/>`
+
+export const ticketAccordionExample = `import { TicketAccordion } from '@/components/patterns/TicketSupport'
+
+<TicketAccordion
+  tickets={tickets}
+  onReply={sendReply}
+  onStatusChange={setTicketStatus}
+/>`
+
+export const ticketTableExample = `import { TicketTable } from '@/components/patterns/TicketSupport'
+
+<TicketTable
+  tickets={tickets}
+  onReply={sendReply}
+  onStatusChange={setTicketStatus}
 />`

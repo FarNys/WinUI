@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { NewTicketForm, TicketConversation, TicketQueue, type NewSupportTicket, type SupportTicket } from '@/components/patterns/TicketSupport'
+import { Tab } from '@/components/blocks/Tab'
+import { NewTicketForm, TicketAccordion, TicketConversation, TicketQueue, TicketTable, type NewSupportTicket, type SupportTicket, type TicketStatus } from '@/components/patterns/TicketSupport'
 import { Surface } from '@/components/primitives/Surface'
 import { GalleryExample } from '@/pages/CodeExample'
 import { GalleryHeader } from '@/pages/GalleryHeader'
-import { sampleTickets, ticketSupportExample, ticketSupportSources } from './ticketSupportPageData'
+import { sampleTickets, ticketAccordionExample, ticketSupportExample, ticketSupportSources, ticketTableExample } from './ticketSupportPageData'
 
 export function TicketSupportPage() {
   const [tickets, setTickets] = useState<readonly SupportTicket[]>(sampleTickets)
@@ -46,49 +47,71 @@ export function TicketSupportPage() {
     setCreatedId(id)
   }
 
-  function replyToTicket(body: string) {
+  function replyToTicket(id: string, body: string) {
     const message = { author: 'Support team', fromSupport: true, body, sentAt: new Date().toISOString() }
     setTickets((current) => current.map((ticket) => (
-      ticket.id === selected.id && ticket.status !== 'Resolved'
+      ticket.id === id && ticket.status !== 'Resolved'
         ? { ...ticket, status: 'Waiting', messages: [...ticket.messages, message] }
         : ticket
     )))
+  }
+
+  function setTicketStatus(id: string, status: TicketStatus) {
+    setTickets((current) => current.map((ticket) => ticket.id === id ? { ...ticket, status } : ticket))
   }
 
   return (
     <div className="@container space-y-6">
       <GalleryHeader
         title="Ticket Support"
-        description="Find a support request, reply to the customer, or open a new ticket. Try the full workflow with sample data in this gallery."
+        description="Browse, reply to, and resolve the same support tickets in a queue, an expandable list, or a sortable table."
         sources={ticketSupportSources}
       />
 
-      <Surface
-        material="mica"
-        className="grid min-w-0 overflow-clip rounded-lg border border-CardStrokeColorDefault @min-[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-      >
-        <TicketQueue
-          tickets={tickets}
-          selectedId={selected.id}
-          onSelect={viewTicket}
-          onNewTicket={() => requesterRef.current?.focus()}
-        />
-        <div className="grid min-w-0 border-t border-CardStrokeColorDefault @min-[44rem]:border-s @min-[44rem]:border-t-0">
-          <TicketConversation
-            key={selected.id}
-            ticket={selected}
-            headingRef={conversationRef}
-            onReply={replyToTicket}
-            onStatusChange={(status) => setTickets((current) => (
-              current.map((ticket) => ticket.id === selected.id ? { ...ticket, status } : ticket)
-            ))}
-          />
-        </div>
-      </Surface>
+      <Tab.Root defaultValue="queue">
+        <Tab.List aria-label="Ticket support examples" className="border-b border-CardStrokeColorDefault @max-[24rem]:[&>[role=tab]]:px-2">
+          <Tab.Item value="queue">Queue</Tab.Item>
+          <Tab.Item value="accordion">Expandable list</Tab.Item>
+          <Tab.Item value="table">Table</Tab.Item>
+        </Tab.List>
 
-      <NewTicketForm requesterRef={requesterRef} createdId={createdId} onCreate={addTicket} onViewTicket={viewTicket} />
+        <Tab.Panel value="queue" keepMounted className="space-y-6">
+          <Surface
+            material="mica"
+            className="grid min-w-0 overflow-clip rounded-lg border border-CardStrokeColorDefault @min-[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+          >
+            <TicketQueue
+              tickets={tickets}
+              selectedId={selected.id}
+              onSelect={viewTicket}
+              onNewTicket={() => requesterRef.current?.focus()}
+            />
+            <div className="grid min-w-0 border-t border-CardStrokeColorDefault @min-[44rem]:border-s @min-[44rem]:border-t-0">
+              <TicketConversation
+                key={selected.id}
+                ticket={selected}
+                headingRef={conversationRef}
+                onReply={(body) => replyToTicket(selected.id, body)}
+                onStatusChange={(status) => setTicketStatus(selected.id, status)}
+              />
+            </div>
+          </Surface>
 
-      <GalleryExample>{ticketSupportExample}</GalleryExample>
+          <NewTicketForm requesterRef={requesterRef} createdId={createdId} onCreate={addTicket} onViewTicket={viewTicket} />
+
+          <GalleryExample>{ticketSupportExample}</GalleryExample>
+        </Tab.Panel>
+
+        <Tab.Panel value="accordion" keepMounted className="space-y-4">
+          <TicketAccordion tickets={tickets} onReply={replyToTicket} onStatusChange={setTicketStatus} />
+          <GalleryExample>{ticketAccordionExample}</GalleryExample>
+        </Tab.Panel>
+
+        <Tab.Panel value="table" keepMounted className="space-y-4">
+          <TicketTable tickets={tickets} onReply={replyToTicket} onStatusChange={setTicketStatus} />
+          <GalleryExample>{ticketTableExample}</GalleryExample>
+        </Tab.Panel>
+      </Tab.Root>
     </div>
   )
 }
