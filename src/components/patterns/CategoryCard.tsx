@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
 import { useId, type ReactNode } from 'react'
-import { Link, type To } from 'react-router'
+import { Link, type To } from '@/components/navigation'
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
 
 const cardStyles = cva([

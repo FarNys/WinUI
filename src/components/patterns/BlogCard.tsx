@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import { useId } from 'react'
-import { Link, type To } from 'react-router'
+import { Link, type To } from '@/components/navigation'
 import { Card, type CardTitleProps } from '@/components/blocks/Card'
 import { Badge } from '@/components/primitives/Badge'
 

@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { motion, useReducedMotion } from 'motion/react'
 import { useId, useRef, useState, type ComponentType } from 'react'
-import { Link } from 'react-router'
+import { Link } from '@/components/navigation'
 import { Card } from '@/components/blocks/Card'
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
 import { SearchIcon } from '@/components/icons/SearchIcon'

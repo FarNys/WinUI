@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { NavLink, type NavLinkProps } from "react-router";
+import { NavLink, type NavLinkProps } from "@/components/navigation";
 import { listViewItemStyles, type ListViewItemVariants } from "./listViewItemStyles";
 
 export type ListViewLinkProps = Omit<NavLinkProps, "className"> &

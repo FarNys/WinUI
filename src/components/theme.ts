@@ -2,9 +2,13 @@ type Theme = 'light' | 'dark'
 type ThemePreference = Theme | 'system'
 
 const storageKey = 'winui-theme'
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
 const themeListeners = new Set<() => void>()
-let themePreference = readThemePreference()
+let systemTheme: MediaQueryList | undefined
+let themePreference: ThemePreference | undefined
+
+function getSystemTheme() {
+  return systemTheme ??= window.matchMedia('(prefers-color-scheme: dark)')
+}
 
 function readThemePreference(): ThemePreference {
   try {
@@ -26,8 +30,21 @@ function applyTheme() {
 }
 
 export function getActiveTheme(): Theme {
-  const systemColorScheme = systemTheme.matches ? 'dark' : 'light'
+  if (typeof window === 'undefined') return getServerTheme()
+  themePreference ??= readThemePreference()
+  const systemColorScheme = getSystemTheme().matches ? 'dark' : 'light'
   return themePreference === 'system' ? systemColorScheme : themePreference
+}
+
+export function getServerTheme(): Theme {
+  return 'light'
+}
+
+export function initializeTheme() {
+  const media = getSystemTheme()
+  applyTheme()
+  media.addEventListener('change', applyTheme)
+  return () => media.removeEventListener('change', applyTheme)
 }
 
 export function subscribeToTheme(listener: () => void) {
@@ -46,5 +63,3 @@ export function toggleTheme() {
   }
 }
 
-applyTheme()
-systemTheme.addEventListener('change', applyTheme)

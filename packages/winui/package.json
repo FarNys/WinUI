@@ -1,0 +1,21 @@
+{
+  "name": "winui-react",
+  "version": "0.1.0",
+  "description": "Copy WinUI React components into a Next.js App Router project",
+  "type": "module",
+  "bin": {
+    "winui": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "components",
+    "install-dependencies.json"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FarNys/WinUI.git"
+  }
+}

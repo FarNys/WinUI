@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 import { createContext, useContext, type ComponentPropsWithRef, type ReactNode } from 'react'
-import { Link, type To } from 'react-router'
+import { Link, type To } from '@/components/navigation'
 import { ChevronDownIcon } from '@/components/icons/ChevronDownIcon'
 
 const itemStyles = cva(

@@ -1,13 +1,18 @@
+'use client'
+
 import { Tooltip } from '@base-ui/react/tooltip'
 import { MotionConfig } from 'motion/react'
 import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { AppNotificationProvider } from '@/components/blocks/AppNotification/manager'
 import { ToastProvider } from '@/components/blocks/Toast/manager'
+import { initializeTheme } from './theme'
 
 const AppNotificationViewport = lazy(() => import('@/components/blocks/AppNotification/AppNotification').then(({ AppNotificationViewport }) => ({ default: AppNotificationViewport })))
 const ToastViewport = lazy(() => import('@/components/blocks/Toast/Toast').then(({ ToastViewport }) => ({ default: ToastViewport })))
 
 export function WinUIProvider({ children }: { children: ReactNode }) {
+  useEffect(initializeTheme, [])
+
   useEffect(() => {
     const viewportSelector = '[data-slot="notification-viewport"]'
     let returnFocus: HTMLElement | undefined

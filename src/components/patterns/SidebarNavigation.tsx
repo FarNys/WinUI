@@ -1,7 +1,7 @@
 import { Collapsible } from '@base-ui/react/collapsible'
 import { cn } from 'cn'
 import { useId, useState, type ReactNode } from 'react'
-import { Link, type To } from 'react-router'
+import { Link, type To } from '@/components/navigation'
 import { DisclosureChevron, DisclosurePanel } from '@/components/blocks/disclosure'
 import { listViewItemStyles } from '@/components/blocks/ListView/listViewItemStyles'
 import { Tooltip } from '@/components/blocks/Tooltip'

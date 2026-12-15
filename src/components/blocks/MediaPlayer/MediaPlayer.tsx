@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority'
 import { cn } from 'cn'
-import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type SyntheticEvent } from 'react'
 import { FullScreenExitIcon } from '@/components/icons/FullScreenExitIcon'
 import { FullScreenIcon } from '@/components/icons/FullScreenIcon'
 import { MusicNoteIcon } from '@/components/icons/MusicNoteIcon'
@@ -48,6 +48,11 @@ const playerStyles = cva(
 const iconButtonClass = '[&>[data-slot=button-icon]]:size-5'
 const skipInterval = 10
 
+function subscribeToFullscreen(onChange: () => void) {
+  document.addEventListener('fullscreenchange', onChange)
+  return () => document.removeEventListener('fullscreenchange', onChange)
+}
+
 function formatTime(seconds: number) {
   const total = Math.floor(seconds)
   const hours = Math.floor(total / 3600)
@@ -79,14 +84,22 @@ function MediaPlayer(props: PlayerProps) {
   const [muted, setMuted] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [repeat, setRepeat] = useState(false)
-  const [fullscreen, setFullscreen] = useState(false)
+  const fullscreenStatus = useSyncExternalStore(
+    subscribeToFullscreen,
+    () => {
+      if (kind !== 'video' || !document.fullscreenEnabled) return 'unavailable'
+      return playerRef.current === document.fullscreenElement && document.fullscreenElement !== null ? 'active' : 'available'
+    },
+    () => 'unavailable',
+  )
+  const fullscreen = fullscreenStatus === 'active'
+  const canFullscreen = fullscreenStatus !== 'unavailable'
   const [loadFailed, setLoadFailed] = useState(false)
   const [actionError, setActionError] = useState('')
 
   const canPlay = Boolean(src) && !loadFailed
   const canSeek = canPlay && duration > 0
   const isSilent = muted || volume === 0
-  const canFullscreen = kind === 'video' && typeof document !== 'undefined' && document.fullscreenEnabled
 
   useEffect(() => {
     const media = mediaRef.current
@@ -107,17 +120,6 @@ function MediaPlayer(props: PlayerProps) {
       media.removeEventListener('loadedmetadata', syncTimeline)
     }
   }, [mediaRef])
-
-  useEffect(() => {
-    if (!canFullscreen) return
-
-    function syncFullscreen() {
-      setFullscreen(document.fullscreenElement === playerRef.current)
-    }
-
-    document.addEventListener('fullscreenchange', syncFullscreen)
-    return () => document.removeEventListener('fullscreenchange', syncFullscreen)
-  }, [canFullscreen])
 
   async function togglePlayback() {
     const media = mediaRef.current
