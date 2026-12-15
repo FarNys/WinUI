@@ -1,9 +1,11 @@
 import { cn } from 'cn'
-import { useLayoutEffect, useRef, useState } from 'react'
-import { DataGrid, type DataGridColumn, type DataGridRowId } from '@/components/blocks/DataGrid'
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { DataGrid, type DataGridColumn, type DataGridProps, type DataGridRowId } from '@/components/blocks/DataGrid'
 import { DropDownButton } from '@/components/blocks/DropDownButton'
 import { Pagination } from '@/components/blocks/Pagination'
+import { Select } from '@/components/blocks/Select'
 import { ArrowUpIcon } from '@/components/icons/ArrowUpIcon'
+import { CheckIcon } from '@/components/icons/CheckIcon'
 import { SortIcon } from '@/components/icons/SortIcon'
 import { Badge, type BadgeProps } from '@/components/primitives/Badge'
 import { Button } from '@/components/primitives/Button'
@@ -12,7 +14,9 @@ import { ToggleSwitch } from '@/components/primitives/ToggleSwitch'
 import { GalleryExample } from '@/pages/CodeExample'
 import { GalleryHeader } from '@/pages/GalleryHeader'
 import {
-  columnActionsExample, dataGridPatternsSources, densityExample, devices, invoices, releases, sortExample,
+  channelFilterExample, columnActionsExample, dataGridPatternsSources, densityExample,
+  deviceFilterExample, deviceLocationOptions, devices, deviceStatusOptions, invoiceAmountFilterExample,
+  invoiceAmountRanges, invoices, releaseChannels, releases, sortExample,
   type Device, type Invoice, type Release,
 } from './dataGridPatternsPageData'
 
@@ -47,16 +51,16 @@ function SortArrow({ direction }: { direction: SortDirection }) {
 }
 
 const releaseColumns = [
-  { columnId: 'name', label: 'Release' },
-  { columnId: 'channel', label: 'Channel' },
-  { columnId: 'shipDate', label: 'Ship date', renderCell: ({ shipDate }: Release) => dateFormat.format(new Date(shipDate)) },
-  { columnId: 'builds', label: 'Builds', align: 'end', width: '7rem' },
+  { columnId: 'name', header: 'Release' },
+  { columnId: 'channel', header: 'Channel' },
+  { columnId: 'shipDate', header: 'Ship date', renderCell: ({ shipDate }: Release) => dateFormat.format(new Date(shipDate)) },
+  { columnId: 'builds', header: 'Builds', align: 'end', width: '7rem' },
 ] as const
 
 function SortableReleases() {
   const [sort, setSort] = useState<Sort<typeof releaseColumns[number]['columnId']>>({ key: 'shipDate', direction: 'descending' })
   const columns = releaseColumns.map((column): DataGridColumn<Release> => {
-    const { columnId, label } = column
+    const { columnId, header } = column
     const direction = sort.key === columnId ? sort.direction : undefined
 
     return {
@@ -70,13 +74,18 @@ function SortableReleases() {
           endIcon={direction ? <SortArrow direction={direction} /> : <SortIcon className="text-TextFillColorSecondary" />}
           onClick={() => setSort({ key: columnId, direction: direction === 'ascending' ? 'descending' : 'ascending' })}
         >
-          {label}
+          {header}
         </Button>
       ),
     }
   })
 
   return <DataGrid aria-label="Release schedule" tableData={sortRows(releases, sort)} tableHeader={columns} />
+}
+
+const invoiceIdColumn: DataGridColumn<Invoice> = {
+  columnId: 'id', header: 'Invoice',
+  renderCell: ({ id }) => <span className="whitespace-nowrap font-semibold">{id}</span>,
 }
 
 const invoiceColumns = [
@@ -108,7 +117,7 @@ function InvoiceColumnActions() {
   }
 
   const columns: DataGridColumn<Invoice>[] = [
-    { columnId: 'id', header: 'Invoice', renderCell: ({ id }) => <span className="whitespace-nowrap font-semibold">{id}</span> },
+    invoiceIdColumn,
     ...invoiceColumns.filter(({ columnId }) => !hidden.includes(columnId)).map((column): DataGridColumn<Invoice> => {
       const { columnId, label } = column
       const direction = sort?.key === columnId ? sort.direction : undefined
@@ -238,12 +247,190 @@ function DeviceInventory() {
   )
 }
 
+function FilteredGrid<Row extends object>({
+  title, total, unit, controls, tableData, tableHeader, emptyComponent,
+}: Pick<DataGridProps<Row>, 'tableData' | 'tableHeader' | 'emptyComponent'> & {
+  title: string
+  total: number
+  unit: string
+  controls?: ReactNode
+}) {
+  const titleId = useId()
+
+  return (
+    <div className="min-w-0 rounded-lg border border-CardStrokeColorDefault bg-CardBackgroundFillColorDefault">
+      <div className="space-y-3 border-b border-DividerStrokeColorDefault px-4 py-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h3 id={titleId} className="typography-body-strong">{title}</h3>
+          <p role="status" className="typography-caption tabular-nums text-TextFillColorSecondary">
+            {tableData.length} of {total} {unit}
+          </p>
+        </div>
+        {controls}
+      </div>
+      <DataGrid
+        aria-labelledby={titleId}
+        className="rounded-t-none rounded-b-lg border-0 bg-transparent"
+        tableData={tableData}
+        tableHeader={tableHeader}
+        emptyComponent={emptyComponent}
+      />
+    </div>
+  )
+}
+
+function ReleaseChannelFilter() {
+  const [channel, setChannel] = useState<Release['channel'] | 'All'>('All')
+  const rows = releases.filter((release) => channel === 'All' || release.channel === channel)
+
+  return (
+    <FilteredGrid
+      title="Releases by channel"
+      unit="releases"
+      total={releases.length}
+      tableData={rows}
+      tableHeader={releaseColumns}
+      emptyComponent="No releases in this channel."
+      controls={(
+        <div role="group" aria-label="Release channel" className="flex flex-wrap gap-2">
+          {releaseChannels.map((option) => (
+            <Button
+              key={option}
+              size="small"
+              variant={channel === option ? 'accent' : 'standard'}
+              aria-pressed={channel === option}
+              className="rounded-full motion-safe:transition-colors motion-safe:duration-[83ms]"
+              onClick={() => setChannel(option)}
+            >
+              {option}
+            </Button>
+          ))}
+        </div>
+      )}
+    />
+  )
+}
+
+function DeviceFilterSelect({
+  label, items, value, onValueChange,
+}: {
+  label: string
+  items: readonly { value: string; label: string }[]
+  value: string
+  onValueChange: (value: string) => void
+}) {
+  return (
+    <div className="min-w-0 grow sm:grow-0">
+      <Select.Root items={items} value={value} onValueChange={(next) => onValueChange(next ?? '')}>
+        <Select.Trigger aria-label={label} />
+        <Select.Content>
+          {items.map((item) => <Select.Item key={item.value} value={item.value}>{item.label}</Select.Item>)}
+        </Select.Content>
+      </Select.Root>
+    </div>
+  )
+}
+
+function DeviceToolbarFilters() {
+  const searchRef = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState('')
+  const [status, setStatus] = useState('')
+  const [location, setLocation] = useState('')
+  const term = query.trim().toLowerCase()
+  const rows = devices.filter((device) =>
+    (!status || device.status === status) &&
+    (!location || device.location === location) &&
+    [device.name, device.id].some((value) => value.toLowerCase().includes(term)),
+  )
+
+  function clearFilters() {
+    setQuery('')
+    setStatus('')
+    setLocation('')
+    searchRef.current?.focus()
+  }
+
+  return (
+    <FilteredGrid
+      title="Filtered device inventory"
+      unit="devices"
+      total={devices.length}
+      tableData={rows}
+      tableHeader={deviceColumns}
+      emptyComponent="No devices match. Change or clear the filters."
+      controls={(
+        <div className="flex flex-wrap items-center gap-2">
+          <TextBox
+            ref={searchRef}
+            aria-label="Filter devices by name or asset ID"
+            clearLabel="Clear device filter search"
+            type="search"
+            placeholder="Search name or asset ID"
+            className="w-full sm:w-56"
+            value={query}
+            onChange={(event) => setQuery(event.currentTarget.value)}
+          />
+          <DeviceFilterSelect label="Device status" items={deviceStatusOptions} value={status} onValueChange={setStatus} />
+          <DeviceFilterSelect label="Device location" items={deviceLocationOptions} value={location} onValueChange={setLocation} />
+          <Button variant="subtle" disabled={!query && !status && !location} onClick={clearFilters}>
+            Clear filters
+          </Button>
+        </div>
+      )}
+    />
+  )
+}
+
+function InvoiceAmountFilter() {
+  const [range, setRange] = useState(invoiceAmountRanges[0])
+  const rows = invoices.filter(({ amount }) => amount >= range.min && amount < range.max)
+  const columns: DataGridColumn<Invoice>[] = [
+    invoiceIdColumn,
+    ...invoiceColumns.map((column): DataGridColumn<Invoice> => ({
+      ...column,
+      header: column.columnId === 'amount' ? (
+        <DropDownButton.Root>
+          <DropDownButton.Trigger
+            size="small"
+            variant="subtle"
+            aria-label={`Filter by amount: ${range.label}`}
+            className="-me-2 whitespace-nowrap font-semibold"
+          >
+            {range === invoiceAmountRanges[0] ? 'Amount' : `Amount · ${range.label}`}
+          </DropDownButton.Trigger>
+          <DropDownButton.Content align="end">
+            {invoiceAmountRanges.map((option) => (
+              <DropDownButton.Item key={option.label} aria-current={range === option || undefined} onClick={() => setRange(option)}>
+                <span aria-hidden="true" className="grid size-4 shrink-0 place-items-center">
+                  {range === option && <CheckIcon className="size-3" />}
+                </span>
+                {option.label}
+              </DropDownButton.Item>
+            ))}
+          </DropDownButton.Content>
+        </DropDownButton.Root>
+      ) : column.label,
+    })),
+  ]
+
+  return (
+    <FilteredGrid
+      title="Filtered invoices"
+      unit="invoices"
+      total={invoices.length}
+      tableData={rows}
+      tableHeader={columns}
+      emptyComponent="No invoices in this amount range."
+    />
+  )
+}
+
 export function DataGridPatternsPage() {
   return (
     <div className="min-w-0 space-y-8">
       <GalleryHeader
         title="DataGrid"
-        description="Make tabular data easier to scan and manage with sortable headers, column actions, and adjustable row density."
+        description="Make tabular data easier to scan and manage with sorting, column actions, adjustable row density, and filters."
         sources={dataGridPatternsSources}
       />
       <section aria-labelledby="sortable-releases" className="min-w-0 space-y-3">
@@ -269,6 +456,30 @@ export function DataGridPatternsPage() {
         </div>
         <DeviceInventory />
         <GalleryExample>{densityExample}</GalleryExample>
+      </section>
+      <section aria-labelledby="release-channel-filter" className="min-w-0 space-y-3">
+        <div>
+          <h2 id="release-channel-filter" className="typography-subtitle">Quick channel filter</h2>
+          <p className="typography-body text-TextFillColorSecondary">Choose a release channel to narrow the schedule, or choose All to show every release.</p>
+        </div>
+        <ReleaseChannelFilter />
+        <GalleryExample>{channelFilterExample}</GalleryExample>
+      </section>
+      <section aria-labelledby="device-toolbar-filters" className="min-w-0 space-y-3">
+        <div>
+          <h2 id="device-toolbar-filters" className="typography-subtitle">Combined toolbar filters</h2>
+          <p className="typography-body text-TextFillColorSecondary">Search by device name or asset ID and narrow the results by status and location.</p>
+        </div>
+        <DeviceToolbarFilters />
+        <GalleryExample>{deviceFilterExample}</GalleryExample>
+      </section>
+      <section aria-labelledby="invoice-amount-filter" className="min-w-0 space-y-3">
+        <div>
+          <h2 id="invoice-amount-filter" className="typography-subtitle">Column header filter</h2>
+          <p className="typography-body text-TextFillColorSecondary">Open the Amount header menu to show invoices within a specific range.</p>
+        </div>
+        <InvoiceAmountFilter />
+        <GalleryExample>{invoiceAmountFilterExample}</GalleryExample>
       </section>
     </div>
   )

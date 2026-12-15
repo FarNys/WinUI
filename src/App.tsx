@@ -7,6 +7,7 @@ import { GalleryNavbar } from '@/pages/GalleryNavbar'
 const PatternsPage = lazy(() => import('@/pages/patterns/PatternsPage').then(({ PatternsPage }) => ({ default: PatternsPage })))
 const RecentActivityPage = lazy(() => import('@/pages/recent-activity/RecentActivityPage').then(({ RecentActivityPage }) => ({ default: RecentActivityPage })))
 const AccountSettingsPage = lazy(() => import('@/pages/account-settings/AccountSettingsPage').then(({ AccountSettingsPage }) => ({ default: AccountSettingsPage })))
+const AccessPermissionsPage = lazy(() => import('@/pages/access-permissions/AccessPermissionsPage').then(({ AccessPermissionsPage }) => ({ default: AccessPermissionsPage })))
 const FooterPage = lazy(() => import('@/pages/footer/FooterPage').then(({ FooterPage }) => ({ default: FooterPage })))
 const EmptyStatePage = lazy(() => import('@/pages/empty-state/EmptyStatePage').then(({ EmptyStatePage }) => ({ default: EmptyStatePage })))
 const SearchResultsPage = lazy(() => import('@/pages/search-results/SearchResultsPage').then(({ SearchResultsPage }) => ({ default: SearchResultsPage })))
@@ -271,6 +272,7 @@ const patternGroups: GalleryGroup[] = [
       { path: '/patterns/otp-sign-in', label: 'OTP Sign-in', Page: OtpSignInPage },
       { path: '/patterns/profile-card', label: 'Profile Card', Page: PatternsPage },
       { path: '/patterns/account-settings', label: 'Account Settings', Page: AccountSettingsPage },
+      { path: '/patterns/access-permissions', label: 'Access & Permissions', Page: AccessPermissionsPage },
     ],
   },
   {

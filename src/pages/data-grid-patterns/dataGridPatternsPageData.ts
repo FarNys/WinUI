@@ -19,6 +19,8 @@ export const releases: readonly Release[] = [
   { id: '2.7.1', name: 'Ember', channel: 'Preview', shipDate: '2026-10-22', builds: 5 },
 ]
 
+export const releaseChannels = ['All', 'Stable', 'Preview', 'Internal'] as const satisfies readonly ('All' | Release['channel'])[]
+
 export type Invoice = {
   id: string
   client: string
@@ -32,6 +34,13 @@ export const invoices: readonly Invoice[] = [
   { id: 'INV-1050', client: 'Juniper Labs', issued: '2026-09-17', amount: 2750 },
   { id: 'INV-1051', client: 'Cinder Works', issued: '2026-09-20', amount: 890 },
   { id: 'INV-1052', client: 'Orbit Systems', issued: '2026-09-24', amount: 4200 },
+]
+
+export const invoiceAmountRanges = [
+  { label: 'All amounts', min: -Infinity, max: Infinity },
+  { label: 'Under $1,000', min: -Infinity, max: 1000 },
+  { label: '$1,000 to under $3,000', min: 1000, max: 3000 },
+  { label: '$3,000 and over', min: 3000, max: Infinity },
 ]
 
 export type Device = {
@@ -54,6 +63,19 @@ export const devices: readonly Device[] = [
   { id: 'DT-110', name: 'Loaner laptop', location: 'Reception', status: 'Maintenance' },
   { id: 'DT-111', name: 'Mobile test bench', location: 'Test lab', status: 'Online' },
   { id: 'DT-112', name: 'Lobby display', location: 'Reception', status: 'Online' },
+]
+
+const deviceStatuses = ['Online', 'Offline', 'Maintenance'] as const satisfies readonly Device['status'][]
+const deviceLocations = [...new Set(devices.map(({ location }) => location))].sort()
+
+export const deviceStatusOptions = [
+  { value: '', label: 'All statuses' },
+  ...deviceStatuses.map((status) => ({ value: status, label: status })),
+]
+
+export const deviceLocationOptions = [
+  { value: '', label: 'All locations' },
+  ...deviceLocations.map((location) => ({ value: location, label: location })),
 ]
 
 export const sortExample = `const [sortDirection, setSortDirection] = useState<'ascending' | 'descending'>('ascending')
@@ -110,3 +132,78 @@ const [selectedIds, setSelectedIds] = useState<DataGridRowId[]>([])
   selectedRowIds={selectedIds}
   onSelectedRowIdsChange={setSelectedIds}
 />`
+
+export const channelFilterExample = `const [channel, setChannel] = useState<(typeof releaseChannels)[number]>('All')
+const rows = releases.filter((row) => channel === 'All' || row.channel === channel)
+
+<div role="group" aria-label="Release channel">
+  {releaseChannels.map((option) => (
+    <Button
+      key={option}
+      variant={channel === option ? 'accent' : 'standard'}
+      aria-pressed={channel === option}
+      onClick={() => setChannel(option)}
+    >
+      {option}
+    </Button>
+  ))}
+</div>
+<DataGrid aria-label="Releases by channel" tableData={rows} tableHeader={releaseColumns} />`
+
+export const deviceFilterExample = `const [query, setQuery] = useState('')
+const [status, setStatus] = useState('')
+const [location, setLocation] = useState('')
+const term = query.trim().toLowerCase()
+const rows = devices.filter((device) =>
+  (!status || device.status === status) &&
+  (!location || device.location === location) &&
+  [device.name, device.id].some((value) => value.toLowerCase().includes(term)),
+)
+
+<TextBox
+  aria-label="Filter devices by name or asset ID"
+  type="search"
+  value={query}
+  onChange={(event) => setQuery(event.currentTarget.value)}
+/>
+{[
+  { label: 'Device status', items: deviceStatusOptions, value: status, change: setStatus },
+  { label: 'Device location', items: deviceLocationOptions, value: location, change: setLocation },
+].map(({ label, items, value, change }) => (
+  <Select.Root key={label} items={items} value={value} onValueChange={(next) => change(next ?? '')}>
+    <Select.Trigger aria-label={label} />
+    <Select.Content>
+      {items.map((item) => <Select.Item key={item.value} value={item.value}>{item.label}</Select.Item>)}
+    </Select.Content>
+  </Select.Root>
+))}
+<p role="status">{rows.length} of {devices.length} devices</p>
+<DataGrid
+  aria-label="Filtered device inventory"
+  tableData={rows}
+  tableHeader={deviceColumns}
+  emptyComponent="No devices match. Change or clear the filters."
+/>`
+
+export const invoiceAmountFilterExample = `const [range, setRange] = useState(invoiceAmountRanges[0])
+const rows = invoices.filter(({ amount }) => amount >= range.min && amount < range.max)
+
+const amountColumn = {
+  columnId: 'amount',
+  header: (
+    <DropDownButton.Root>
+      <DropDownButton.Trigger aria-label={\`Filter by amount: \${range.label}\`}>
+        {range === invoiceAmountRanges[0] ? 'Amount' : \`Amount · \${range.label}\`}
+      </DropDownButton.Trigger>
+      <DropDownButton.Content align="end">
+        {invoiceAmountRanges.map((option) => (
+          <DropDownButton.Item key={option.label} aria-current={range === option || undefined} onClick={() => setRange(option)}>
+            {option.label}
+          </DropDownButton.Item>
+        ))}
+      </DropDownButton.Content>
+    </DropDownButton.Root>
+  ),
+} satisfies DataGridColumn<Invoice>
+
+<DataGrid aria-label="Filtered invoices" tableData={rows} tableHeader={[amountColumn]} />`
